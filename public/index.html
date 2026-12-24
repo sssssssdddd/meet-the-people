@@ -192,25 +192,57 @@ body.adminmode{font-family:"Nunito Sans","Public Sans",system-ui,-apple-system,"
 @media(max-width:900px){.adminshell{grid-template-columns:1fr}.adminside{height:auto;position:static}.adminnav{flex-direction:row;overflow-x:auto;padding:8px}.adminside .sub{display:none}.adminside .sysbox{display:none}
 .admintop{padding:0 14px}.adminsearch{display:none}#admincontent{padding:18px 14px 44px}.phx-status{margin-left:0;width:100%}.phx-status>div{flex:1;padding:10px 12px}
 .kpigrid{grid-template-columns:repeat(2,1fr);gap:12px}.phx-biggrid{grid-template-columns:1fr}.chartgrid{grid-template-columns:1fr}}
+
+.clickable{cursor:pointer}.clickable:hover{border-color:#3874ff;transform:translateY(-2px)}.card{transition:.15s}
+.demo{color:#fcd34d;border:1px solid #8a5a00;border-radius:99px;padding:1px 8px;font-size:11px}
+.avatarimg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#273449}
+.checkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0 14px}.checkgrid label{background:#141824;border:1px solid #2a3348;border-radius:10px;padding:9px}
+.footgrid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;text-align:left}
+footer{padding:42px 22px 26px}footer h4{color:#fff;margin:0 0 12px}footer .flinks a{display:block;margin:7px 0;color:#cbd5e1}
+.soc{display:flex;gap:10px;margin-top:14px}.soc a{width:38px;height:38px;border:1px solid #334155;border-radius:10px;display:grid;place-items:center;background:#1e293b;font-weight:800}
+.footbottom{max-width:1180px;margin:28px auto 0;padding-top:16px;border-top:1px solid #2a3348;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.artwrap{background:#fff;border-radius:12px;padding:8px}.artwrap canvas{width:100%;height:260px;touch-action:none;background:#fff}
+.quick{display:flex;gap:7px;flex-wrap:wrap;padding:8px;border-top:1px solid #2a3348;background:#1e293b}
+.partners{max-width:1180px;margin:34px auto 0;padding:24px 22px 6px;text-align:center}
+.partnerbox{background:#141824;border:1px solid #2a3348;border-radius:16px;padding:24px;min-height:150px;display:grid;place-items:center}
+.partnerlogo{font-size:34px;font-weight:900;letter-spacing:.02em;color:#fff}.partnerlogo img{max-height:72px;max-width:280px;object-fit:contain;background:#fff;border-radius:10px;padding:8px}
+.partnerdots{display:flex;gap:7px;justify-content:center;margin-top:14px}.partnerdots button{width:9px;height:9px;border-radius:50%;border:0;background:#475569;padding:0}.partnerdots button.on{background:#3874ff}
+@media(max-width:800px){.footgrid{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header>
   <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
   <button class="btn sm ghost burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
   <nav>
-    <a href="#/categories">Categories</a><a href="#/business">💼 Business</a><a href="#/people">People</a>
-    <a href="#/pitches">Pitch Cards</a><a href="#/sessions">Sessions</a><a href="#/ai">🤖 AI Consultant</a>
-    <a href="#/chats">Chats</a><a href="#/favorites">Favorites</a><a href="#/notifications">🔔 <span id="ncount"></span></a>
+    <a href="#/discover">Discover</a><a href="#/categories">Categories</a><a href="#/business">💼 Business</a><a href="#/people">People</a>
+    <a href="#/live">⚡ Live Chat</a><a href="#/pitches">Pitch Cards</a><a href="#/sessions">Sessions & Events</a><a href="#/ai">🤖 AI Consultant</a>
+    <a href="#/chats">My Chats</a><a href="#/favorites">Favorites</a><a href="#/notifications">🔔 <span id="ncount"></span></a>
   </nav><div class="sp"></div>
   <div class="scope"><button id="scBD" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button id="scGL" onclick="setScope('GLOBAL')">🌍 Global</button></div>
   <span id="authbtns"></span>
 </header>
 <div id="verifybar"></div><main id="app"><div class="splash"><img class="logoimg" src="/logo.png" alt="Meet the People"><div class="spin"></div><p class="mut">Loading…</p></div></main><div id="modalroot"></div>
-<footer>
-  <a class="flogo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
-  <div class="soc"><a href="#" title="Facebook">f</a><a href="#" title="YouTube">▶</a><a href="#" title="TikTok">♪</a><a href="#" title="X">𝕏</a></div>
-  <p><a href="#/about">About</a><a href="#/faq">FAQ</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><a href="#/safety">Safety</a><a href="#/guidelines">Guidelines</a><a href="#/premium">Premium</a><a href="#/contact">Contact</a></p>
-  <p class="mut" style="color:#b7a6d4">Meet the People · 18+ · Public identity by default, hidden mode when you need it · Free</p>
-</footer>
+<section class="partners" aria-label="Collaborating companies">
+<p class="mut" style="margin:0 0 6px">🤝 Collaborating companies</p>
+<h2 style="margin:0 0 14px">People hunt · Skill hunt · Skill sharing</h2>
+<div class="partnerbox" id="partnerbox" onmouseenter="partnerPause=true" onmouseleave="partnerPause=false"></div>
+<div class="partnerdots" id="partnerdots"></div>
+<p><a href="#/collaborate">Your company can collaborate →</a></p></section>
+<footer><div class="footgrid">
+<div><a class="flogo" href="#/"><img src="/logo.png" alt="Meet the People"></a>
+<p>Meet the right people for your purpose — business, startup and product ideas first, plus education, consultancy, adda and more. Public identity by default, hidden mode when you need it.</p>
+<div class="soc"><a href="#" title="Facebook" aria-label="Facebook">f</a><a href="#" title="YouTube" aria-label="YouTube">▶</a><a href="#" title="TikTok" aria-label="TikTok">♪</a><a href="#" title="X" aria-label="X">𝕏</a><a href="#" title="Instagram" aria-label="Instagram">◎</a></div></div>
+<div><h4>Recent Articles</h4><div class="flinks">
+<a href="#/article/demo-validate-idea">Demo: How to validate a startup idea <span class="demo">DEMO</span></a>
+<a href="#/article/demo-cofounder">Demo: Finding a co-founder safely <span class="demo">DEMO</span></a>
+<a href="#/article/demo-pitch">Demo: Write a 1-minute pitch <span class="demo">DEMO</span></a>
+<a href="#/articles">All articles →</a></div></div>
+<div><h4>Our Stories</h4><div class="flinks"><a href="#/stories">Success Stories</a><a href="#/discover">Live Activity</a><a href="#/leaderboard">Top Contributors</a><a href="#/battles">Idea Battle</a><a href="#/sessions">Sessions & Events</a></div></div>
+<div><h4>Useful Links</h4><div class="flinks"><a href="#/categories">All Categories</a><a href="#/live">Live Chat</a><a href="#/people">People</a><a href="#/pitches">Pitch Cards</a><a href="#/request-category">Request a Category</a><a href="#/invite">Invite Friends</a><a href="#/collaborate">Company Collaboration</a></div></div>
+</div>
+<div class="footbottom"><span><b style="color:#fff">About</b> · <a href="#/about">About Us</a> · <a href="#/company">About Company</a> · <a href="#/stories">About Our People</a> · <a href="#/faq">FAQ</a> · <a href="#/safety">Safety</a> · <a href="#/contact">Contact</a></span>
+<span><a href="#/terms">Terms</a> · <a href="#/privacy">Privacy</a></span></div>
+<div class="footbottom"><span>© Meet the People <span id="autoyear"></span> · Created by Meet the People Studio</span><span>18+ · Free to start</span></div>
+<script>document.getElementById('autoyear').textContent=new Date().getFullYear();</script></footer>
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
@@ -247,27 +279,30 @@ function sourceInfo(){try{const saved=JSON.parse(localStorage.getItem('mtp_sourc
 async function ensureGuest(){ if(me) return me; const j=await api('/api/guest',{scope,sourceInfo:sourceInfo()}); token=j.token;localStorage.setItem('mtp_token',token); await loadMe(); return me; }
 const catName=id=>{const c=cats.find(x=>x.id===id);return c?c.icon+' '+c.name:id};
 function personCard(u){
-  return `<div class="card"><div class="row"><span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${u.badge?`<span class="tag">✔ ${esc(u.badge)}</span>`:''}${u.helper?'<span class="tag">Helper</span>':''}</div>
+  return `<div class="card"><div class="row">${u.photo?`<img class="avatarimg" src="${u.photo}" alt="">`:''}<span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${u.demo?'<span class="demo">DEMO</span>':''}${u.badge?`<span class="tag">🏆 ${esc(u.badge)}</span>`:''}<span class="tag">${u.accountType==='provider'?'Provider':'Seeker'}</span><span class="tag">${u.intent==='teach'?'Teaches':u.intent==='both'?'Learn + Teach':'Learns'}</span></div>
+  <p class="mut">${esc(u.district||'')} ${u.points?'· ⭐ '+u.points+' pts':''} ${u.streak?'· 🔥 '+u.streak+' day streak':''}</p>
   <p class="mut">${esc(u.role||'')}${u.rating?' · ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
   <p>${esc(u.bio||'')}</p><div>${(u.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
   <div class="row" style="margin-top:10px"><button class="btn sm" onclick="requestTalk('${u.id}')">Request to Talk</button>
   <button class="btn sm ghost" onclick="requestTalk('${u.id}',true)">🕶 Hidden talk</button>
   <a href="#/user/${u.id}"><button class="btn sm ghost">Profile</button></a>
-  <button class="btn sm ghost" data-fav="${u.id}" onclick="fav('${u.id}')">${u.favorite?'❤️ Favorite':'🤍 Favorite'}</button></div></div>`;
+  <button class="btn sm ghost" data-fav="${u.id}" onclick="fav('${u.id}')">${u.favorite?'❤️ Favorite':'🤍 Favorite'}</button>
+  <button class="btn sm ghost" onclick="shareProfile('${u.id}')">Share</button></div></div>`;
 }
-async function fav(uid){await ensureGuest();const j=await api('/api/favorite',{userId:uid});
+function requireLogin(){if(!me||me.guest){toast('Please login or create an account to chat');location.hash='#/login';return false}return true}
+async function fav(uid){if(!requireLogin())return;const j=await api('/api/favorite',{userId:uid});
   if(me)me.favorites=j.favorites;
   const on=j.favorites.includes(uid);
   document.querySelectorAll(`[data-fav="${uid}"]`).forEach(b=>b.textContent=on?'❤️ Favorite':'🤍 Favorite');
   if(curChat&&curChat.partner.id===uid)curChat.partner.favorite=on;
   toast(on?'Added to favorites ❤️':'Removed from favorites')}
 async function requestTalk(uid,hidden){
-  await ensureGuest();
+  if(!requireLogin())return;
   try{const j=await api('/api/request-talk',{to:uid,hidden:!!hidden,category:sessionStorage.getItem('mtp_cat')||'business'});location.hash='#/chat/'+j.chat.id}
   catch(e){toast(e.message)}
 }
-async function talkNow(category,hidden){
-  await ensureGuest(); sessionStorage.setItem('mtp_cat',category);
+async function talkNow(category,hidden,avoid){
+  if(!requireLogin())return; sessionStorage.setItem('mtp_cat',category);
   if(me&&!me.guest&&me.emailVerified===false){toast('Please verify your email first');location.hash='#/verify';return}
   const c=cats.find(x=>x.id===category);
   if(c&&c.disclaimer){
@@ -280,7 +315,7 @@ async function talkNow(category,hidden){
   app.innerHTML=`<div class="hero"><h1>Finding your person…</h1><div class="spin"></div><p>${catName(category)} · ${scope==='BD'?'Bangladesh':'Global'}${hidden?' · 🕶 hidden mode':''}</p><p class="mut" id="talkwait">Waiting…</p><button class="btn ghost" onclick="cancelTalk()">Cancel</button></div>`;
   for(let i=0;i<12;i++){
     const w=$('#talkwait'); if(w)w.textContent='Waiting… '+(i*2)+'s (we stop after about 24s if no one is online)';
-    try{const j=await api('/api/talk-now',{category,scope,hidden:!!hidden});
+    try{const j=await api('/api/talk-now',{category,scope,hidden:!!hidden,avoid:avoid||''});
       if(j.chat){location.hash='#/chat/'+j.chat.id;return}
     }catch(e){toast(e.message);route();return}
     await new Promise(r=>setTimeout(r,2000));
@@ -325,8 +360,9 @@ async function route(){
       <div class="card"><div class="ico">🤝</div><h3>2. Meet a person</h3><p class="mut">Talk Now random match, or browse people and request.</p></div>
       <div class="card"><div class="ico">🕶</div><h3>3. Public or hidden</h3><p class="mut">Public by default. Hidden alias for sensitive topics, with consent.</p></div>
       <div class="card"><div class="ico">💡</div><h3>4. Pitch your idea</h3><p class="mut">Problem → Solution → Market → Revenue → Need.</p></div></div>
+    <div id="homefeed"><div class="skel"></div></div>
     <h2>More categories</h2><div class="grid">${rest.map(c=>catCard(c)).join('')}</div>
-    <p style="text-align:center"><a href="#/categories"><button class="btn ghost">See all ${cats.length} categories →</button></a></p>`;
+    <p style="text-align:center"><a href="#/categories"><button class="btn ghost">See all ${cats.length} categories →</button></a></p>`; loadDiscover('#homefeed');
   }
   else if(h==='categories'){
     const groups={}; cats.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c)});
@@ -336,7 +372,7 @@ async function route(){
   else if(parts[0]==='category'||h==='business'){
     const cid=h==='business'?'business':parts[1]; const c=cats.find(x=>x.id===cid)||cats[0];
     sessionStorage.setItem('mtp_cat',c.id);
-    const subs=cats.filter(x=>x.group===c.group&&x.id!==c.id);
+    const subs=cats.filter(x=>x.parent===c.id||(x.group===c.group&&x.id!==c.id&&!x.parent)); const disc=await api('/api/discover').catch(()=>({sessions:[],bestPitch:null}));
     const people=(await api('/api/people?category='+c.id+'&scope='+scope)).people.filter(u=>!me||u.id!==me.id);
     app.innerHTML=`<div class="hero" style="padding-top:16px"><div class="ico">${c.icon}</div><h1>${esc(c.name)}</h1>
     <p>${c.id==='business'?'Validate your startup idea, find a co-founder, get product feedback from real people.':'Meet people for '+esc(c.name)+'.'} · ${scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}</p>
@@ -346,12 +382,19 @@ async function route(){
     ${c.group==='Work & Business'?'<a href="#/pitch-new"><button class="btn ghost">💡 Create Pitch Card</button></a>':''}</div>
     ${c.disclaimer?'<div class="warn">⚠️ People here are peers, not verified professionals. This is not medical, legal or financial advice. Never send money to strangers. Fake investor asking a fee first = scam.</div>':''}
     ${c.id==='business'?'<div class="warn">💡 Idea safety: hidden mode is not an NDA. Share the main idea, keep your secret formula with yourself.</div>':''}
-    <h3>Subcategories</h3><div>${subs.map(s=>`<a href="#/category/${s.id}"><span class="tag">${s.icon} ${esc(s.name)}</span></a>`).join('')}</div>
+    <div class="card"><h3>About this category</h3><p>${esc(c.description||'Meet seekers and providers for '+c.name)}</p><p class="mut">🟢 ${c.online||0} online · ⚡ ${c.liveChats||0} live chats · ${c.members||0} members</p></div>
+    <h3>Subcategories</h3><div class="grid">${subs.map(s=>catCard(s)).join('')||'<div class="card">No subcategory yet. <a href="#/request-category">Request one</a></div>'}</div>
+    <h3>Sessions in this area</h3><div class="grid">${(disc.sessions||[]).filter(x=>x.category===c.id||x.category===c.parent).map(sessionCard).join('')||'<div class="card">No session yet — see <a href="#/sessions">all sessions</a>.</div>'}</div>
     <h3>People in this category (${scope})</h3>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No one listed here yet in this scope. Be the first — register, add this category to your profile, or Talk Now and wait in queue. <a href="#/register">Create account</a></div>'}`;
   }
   else if(h==='people'){
-    const people=(await api('/api/people?scope='+scope)).people.filter(u=>!me||u.id!==me.id);
-    app.innerHTML=`<h2>People · ${scope==='BD'?'Bangladesh':'Global'}</h2>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No people yet in this scope. Register and be the first.</div>'}`;
+    const q=new URLSearchParams(location.hash.split('?')[1]||'');
+    const people=(await api('/api/people?scope='+scope+'&type='+(q.get('type')||'')+'&district='+encodeURIComponent(q.get('district')||'')+'&skill='+encodeURIComponent(q.get('skill')||''))).people.filter(u=>!me||u.id!==me.id);
+    app.innerHTML=`<h2>People · ${scope==='BD'?'Bangladesh':'Global'}</h2>
+    <div class="row"><a href="#/people"><button class="btn sm ghost">All</button></a><a href="#/people?type=seeker"><button class="btn sm ghost">Seekers</button></a><a href="#/people?type=provider"><button class="btn sm ghost">Providers</button></a>
+    <input id="districtq" placeholder="District e.g. Dhaka" style="width:190px;margin:0"><button class="btn sm" onclick="location.hash='#/people?district='+encodeURIComponent(document.querySelector('#districtq').value)">District-wise meet</button></div>
+    <p class="mut">Demo profiles are clearly labelled DEMO and cannot be chatted with.</p>
+    ${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No people yet in this scope.</div>'}`;
   }
   else if(parts[0]==='user'){
     const j=await api('/api/user?id='+parts[1]);
@@ -360,19 +403,27 @@ async function route(){
     <p><button class="btn ghost sm" onclick="reportUser('${j.user.id}')">🚩 Report</button> <button class="btn ghost sm" onclick="blockUser('${j.user.id}')">⛔ Block</button></p>`;
   }
   else if(h==='register'){
-    app.innerHTML=`<div class="form"><h2>Create account</h2><p class="mut">Name is public. Phone & email are admin-only, never shown to others. <b>Email verification is required</b> before Talk Now / chat (guest entry stays open).</p>
+    const settings=(await api('/api/settings').catch(()=>({settings:{photoUpload:true}}))).settings;
+    app.innerHTML=`<div class="form"><h2>Create account</h2><p class="mut">Name is public. Phone & email are admin-only. <b>Login + email verification required for chat.</b></p>
+    <label>I am a</label><div class="row"><label><input type="radio" name="r_type" value="seeker" checked style="width:auto"> 🔎 Seeker — I am looking for co-founder / course / mentor / help</label>
+    <label><input type="radio" name="r_type" value="provider" style="width:auto"> 🎁 Provider — I give knowledge / skill / mentoring</label></div>
+    <label>I want to</label><select id="r_intent"><option value="learn">Learn / receive</option><option value="teach">Teach / provide</option><option value="both">Both</option></select>
+    <label>District</label><input id="r_district" placeholder="e.g. Dhaka">
+    ${settings.photoUpload?'<label>Photo (optional)</label><input id="r_photo" type="file" accept="image/*"><img id="r_preview" class="avatarimg" style="display:none">':''}
+    <label>Referral code (optional)</label><input id="r_ref" value="${esc(new URLSearchParams(location.hash.split('?')[1]||'').get('ref')||'')}">
     <label>Full name</label><input id="r_name"><label>Phone</label><input id="r_phone"><label>Email</label><input id="r_email" type="email">
     <label>Password (6+)</label><input id="r_pw" type="password"><label>Gender (optional)</label><select id="r_gender"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select><label>Role (e.g. Idea Giver, Mentor, Student)</label><input id="r_role">
     <label>Skills (comma separated)</label><input id="r_skills"><label>Bio</label><textarea id="r_bio"></textarea>
-    <label>Main categories</label><select id="r_cats" multiple size="6">${cats.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
+    <label>Main categories — select one, many, or all</label><div class="row"><button class="btn sm ghost" onclick="document.querySelectorAll('.r_cat').forEach(x=>x.checked=true)">Select all</button><button class="btn sm ghost" onclick="document.querySelectorAll('.r_cat').forEach(x=>x.checked=false)">Clear</button></div>
+    <div class="checkgrid">${cats.map(c=>`<label><input type="checkbox" class="r_cat" value="${c.id}" style="width:auto"> ${c.icon} ${esc(c.name)}</label>`).join('')}</div>
     <label><input type="checkbox" id="r_helper" style="width:auto"> I want to help others (helper)</label><br>
     <label><input type="checkbox" id="r_hidden" checked style="width:auto"> I accept hidden/anonymous requests</label><br>
     <label><input type="checkbox" id="r_age" style="width:auto"> I am 18+ and agree to Terms</label>
-    <p><button class="btn" onclick="doRegister()">Create account</button> <button class="btn ghost" onclick="guestIn()">Continue as guest</button></p></div>`;
+    <p><button class="btn" onclick="doRegister()">Create account</button> <button class="btn ghost" onclick="guestIn()">Browse without account</button></p></div>`; const rp=document.querySelector('#r_photo'); if(rp)rp.onchange=()=>readPhoto(rp,'#r_preview');
   }
   else if(h==='login'){
     app.innerHTML=`<div class="form"><h2>Login</h2><label>Email / phone / name</label><input id="l_who"><label>Password</label><input id="l_pw" type="password">
-    <p><button class="btn" onclick="doLogin()">Login</button> <button class="btn ghost" onclick="guestIn()">Guest entry</button></p>
+    <p><button class="btn" onclick="doLogin()">Login</button> <button class="btn ghost" onclick="guestIn()">Browse as guest (no chat)</button></p>
     <h3>Forgot password</h3><label>Email</label><input id="f_email"><label>Registered phone</label><input id="f_phone"><label>New password</label><input id="f_pw" type="password">
     <p><button class="btn alt" onclick="doForgot()">Reset password</button></p></div>`;
   }
@@ -381,6 +432,12 @@ async function route(){
     app.innerHTML=`<div class="form"><h2>My Profile</h2><p class="mut">${me.guest?'Guest account — register to keep favorites, pitch cards and helper badge.':''}</p>
     <label>Name (public)</label><input id="p_name" value="${esc(me.name)}"><label>Gender (optional)</label><select id="p_gender"><option value="" ${!me.gender?'selected':''}>Prefer not to say</option><option value="male" ${me.gender==='male'?'selected':''}>Male</option><option value="female" ${me.gender==='female'?'selected':''}>Female</option><option value="other" ${me.gender==='other'?'selected':''}>Other</option></select><label>Role</label><input id="p_role" value="${esc(me.role||'')}">
     <label>Skills (comma)</label><input id="p_skills" value="${esc((me.skills||[]).join(', '))}"><label>Bio</label><textarea id="p_bio">${esc(me.bio||'')}</textarea>
+    <p class="mut">⭐ ${me.points||0} points · 🔥 ${me.streak||0} day streak · Referral: <b>${esc(me.referralCode||'')}</b></p>
+    <label>Account type</label><select id="p_type"><option value="seeker" ${me.accountType!=='provider'?'selected':''}>Seeker</option><option value="provider" ${me.accountType==='provider'?'selected':''}>Provider</option></select>
+    <label>I want to</label><select id="p_intent"><option value="learn" ${me.intent==='learn'?'selected':''}>Learn</option><option value="teach" ${me.intent==='teach'?'selected':''}>Teach</option><option value="both" ${me.intent==='both'?'selected':''}>Both</option></select>
+    <label>District</label><input id="p_district" value="${esc(me.district||'')}">
+    <label>Photo (optional)</label><input id="p_photo" type="file" accept="image/*">${me.photo?`<img class="avatarimg" src="${me.photo}">`:''}<img id="p_preview" class="avatarimg" style="display:none">
+    <label>Quick questions (one per line, max 4)</label><textarea id="p_quick">${esc((me.quickQuestions||[]).join('\n'))}</textarea>
     <label>Categories</label><select id="p_cats" multiple size="6">${cats.map(c=>`<option value="${c.id}" ${me.categories.includes(c.id)?'selected':''}>${c.icon} ${esc(c.name)}</option>`).join('')}</select>
     <label><input type="checkbox" id="p_helper" ${me.helper?'checked':''} style="width:auto"> Helper</label><br>
     <label><input type="checkbox" id="p_hidden" ${me.acceptHidden?'checked':''} style="width:auto"> 🕶 Hidden mode: accept hidden/anonymous requests (alias chats)</label><br>
@@ -398,11 +455,11 @@ async function route(){
     <p><button class="btn ghost" onclick="showModal('<h3>Delete account?</h3><p>Contact admin from the Contact page to delete your account and data.</p><p><button class=btn onclick=\'closeModal();location.hash=&quot;#/contact&quot;\'>Contact admin</button> <button class=&quot;btn ghost&quot; onclick=closeModal()>Cancel</button></p>')">Delete account</button></p></div>`;
   }
   else if(h==='chats'){
-    await ensureGuest();
+    if(!requireLogin())return;
     const j=await api('/api/my-chats');
     app.innerHTML=`<h2>My Chats / Requests</h2>${j.chats.length?j.chats.map(c=>`<div class="card" style="margin:8px 0"><div class="chatrow"><a href="#/chat/${c.id}"><b>${esc(c.partner.name)}</b></a><span class="tag">${catName(c.category)}</span>${c.hidden?'<span class="tag">🕶 hidden</span>':''}<span class="tag">${c.active?'active':'ended'}</span></div><p class="mut">${c.messages.length?esc(c.messages[0].text):'No messages yet'}</p></div>`).join(''):'<div class="card">No chats yet. <a href="#/categories">Pick a category</a></div>'}`;
   }
-  else if(parts[0]==='chat'){ await ensureGuest(); await openChat(parts[1]); }
+  else if(parts[0]==='chat'){ if(!requireLogin())return; await openChat(parts[1]); }
   else if(h==='pitches'){
     const j=await api('/api/pitches');
     app.innerHTML=`<h2>💡 Idea Pitch Cards</h2><p><a href="#/pitch-new"><button class="btn">Create Pitch Card</button></a></p>
@@ -414,34 +471,39 @@ async function route(){
     <label>Problem</label><textarea id="pc_problem"></textarea><label>Solution</label><textarea id="pc_solution"></textarea>
     <label>Market — who will buy?</label><textarea id="pc_market"></textarea><label>Revenue — how money comes?</label><textarea id="pc_revenue"></textarea>
     <label>Need — feedback / co-founder / mentor?</label><textarea id="pc_need"></textarea>
+    <label><input type="checkbox" id="pc_anon" style="width:auto"> 🕶 Anonymous idea test (name hidden)</label><br>
+    <label><input type="checkbox" id="pc_challenge" style="width:auto"> ⏱️ 1-minute pitch challenge entry</label>
     <p><button class="btn" onclick="createPitch()">Publish pitch</button></p></div>`;
   }
   else if(h==='my-pitches'){
-    await ensureGuest(); const j=await api('/api/my-pitches');
+    if(!requireLogin())return; const j=await api('/api/my-pitches');
     app.innerHTML=`<h2>My Pitch Cards</h2><p><a href="#/pitch-new"><button class="btn">New pitch</button></a></p>${j.pitches.map(p=>pitchCard(p)+`<p><button class="btn sm ghost" onclick="delPitch('${p.id}')">Delete</button></p>`).join('')||'<p class="mut">None yet.</p>'}`;
   }
   else if(h==='favorites'){
-    await ensureGuest(); const j=await api('/api/favorites');
+    if(!requireLogin())return; const j=await api('/api/favorites');
     app.innerHTML=`<h2>Favorites</h2>${j.people.length?`<div class="grid">${j.people.map(personCard).join('')}</div>`:'<div class="card">No favorites yet.</div>'}`;
   }
   else if(h==='notifications'){
-    await ensureGuest(); const j=await api('/api/notifications');
+    if(!requireLogin())return; const j=await api('/api/notifications');
     app.innerHTML=`<h2>Notifications</h2>${j.notifications.map(n=>`<div class="card" style="margin:8px 0">${n.read?'':'🔵 '}${esc(n.text)}<p class="mut">${new Date(n.at).toLocaleString()}</p></div>`).join('')||'<div class="card">Nothing yet.</div>'}`;
     api('/api/notifications-read',{}).then(loadMe);
   }
-  else if(h==='sessions'){
-    app.innerHTML=`<h2>Sessions & Events</h2><div class="grid">
-    <div class="card big"><div class="ico">🎤</div><h3>Idea Pitch Night</h3><p class="mut">Weekly, night (Bangladesh time). Pitch your idea, get honest feedback.</p><button class="btn sm" onclick="location.hash='#/talk';talkNow('startup-validation')">Join Talk Now</button></div>
-    <div class="card"><div class="ico">🚀</div><h3>Startup Discussion</h3><p class="mut">Weekly topic: F-commerce, first 100 customers, co-founder finding.</p><button class="btn sm alt" onclick="location.hash='#/talk';talkNow('business')">Join</button></div>
-    <div class="card"><div class="ico">🌙</div><h3>Evening Adda</h3><p class="mut">Every evening — someone to talk to.</p><button class="btn sm alt" onclick="location.hash='#/talk';talkNow('adda')">Join</button></div>
-    <div class="card"><div class="ico">📚</div><h3>Student Help Hour</h3><p class="mut">Education help, admission, coding doubts.</p><button class="btn sm alt" onclick="location.hash='#/talk';talkNow('education')">Join</button></div></div>`;
+  else if(h==='sessions'||h==='events'){
+    const j=await api('/api/sessions');
+    app.innerHTML=`<h2>Sessions & Events</h2><p class="mut">Daily pitch night, mentor office hour and meetups. Demo events are labelled.</p><div class="grid">${j.sessions.map(sessionCard).join('')}</div>`;
   }
   else if(h==='ai'){
     app.innerHTML=`<h2>🤖 AI Consultant <span class="tag">AI — not a human, not a verified expert</span></h2>
     <div class="warn">General guidance only. For health/mental issues this is not diagnosis, treatment or therapy.</div>
+    <label>What topic do you want consultancy on?</label><select id="ai_topic">${cats.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
     <div class="chatbox"><div class="msgs" id="aimsgs"><div class="m">Hello! I am the AI Consultant. Ask about business ideas, startup, product, education — or tell me what kind of person you want to meet. / বাংলায়ও লিখতে পারেন।</div></div>
     <div class="composer"><input id="aiin" placeholder="Ask anything… / বাংলায় লিখুন" onkeydown="if(event.key==='Enter')askAI()"><button class="btn" onclick="askAI()">Send</button></div></div>
     <p><a href="#/categories"><button class="btn alt">Meet a real person instead</button></a></p>`;
+  }
+
+  else if(parts[0]==='article'){app.innerHTML=`<span class="demo">DEMO ARTICLE</span><h2>${esc(parts[1].replace(/-/g,' '))}</h2><div class="card"><p>Demo article content for owner testing. Real articles will be published here with date, author and category.</p><p>Start with a clear problem, talk to real people, validate before building, and keep your secret formula safe — hidden mode is not an NDA.</p><p><a href="#/articles">← All articles</a> · <a href="#/business">Business / Startup</a></p></div>`}
+  else if(['discover' ,'live','leaderboard','stories','battles','challenge','anonymous-test','district','cofounder','skill-exchange','invite','request-category','services','articles','company','collaborate'].includes(h)){
+    await extraPage(h);
   }
   else if(h==='contact'){
     app.innerHTML=`<div class="form"><h2>Contact</h2><label>Name</label><input id="ct_name"><label>Email</label><input id="ct_email"><label>Message</label><textarea id="ct_msg"></textarea>
@@ -455,16 +517,18 @@ async function route(){
   }catch(e){ app.innerHTML=`<div class="card"><h3>Error</h3><p>${esc(e.message)}</p><button class="btn" onclick="route()">Retry</button></div>`; }
   window.scrollTo(0,0);
 }
-function catCard(c,big){return `<div class="card ${big?'big':''}"><div class="ico">${c.icon}</div><h3>${esc(c.name)}</h3>
-<p class="mut"><span class="dot ${c.online?'on':''}"></span> ${c.online||0} online · ${esc(c.group)}</p>
-<div class="row"><a href="#/category/${c.id}"><button class="btn sm ${big?'':'alt'}">Open</button></a>
-<button class="btn sm ghost" onclick="location.hash='#/talk';talkNow('${c.id}')">⚡ Talk Now</button></div></div>`}
+function catCard(c,big){return `<div class="card clickable ${big?'big':''}" onclick="location.hash='#/category/${c.id}'"><div class="ico">${c.icon}</div><h3>${esc(c.name)}</h3>
+<p class="mut"><span class="dot ${c.online?'on':''}"></span> ${c.online||0} online · ⚡ ${c.liveChats||0} live · ${c.members||0} members · ${esc(c.group)}${c.focus?' · Focus':''}</p>
+<div class="row"><button class="btn sm ${big?'':'alt'}">Open</button>
+<button class="btn sm ghost" onclick="event.stopPropagation();location.hash='#/talk';talkNow('${c.id}')">⚡ Talk Now</button></div></div>`}
 function filterCats(q){q=q.toLowerCase();$('#catlist').innerHTML='<div class="grid">'+cats.filter(c=>c.name.toLowerCase().includes(q)).map(c=>catCard(c)).join('')+'</div>'}
-function pitchCard(p,withOwner){return `<div class="card" style="margin:10px 0"><h3>💡 ${esc(p.title)}</h3>
+function pitchCard(p,withOwner){return `<div class="card" style="margin:10px 0"><h3>💡 ${esc(p.title)} ${p.demo?'<span class="demo">DEMO</span>':''} ${p.anonymous?'<span class="tag">🕶 Anonymous idea test</span>':''} ${p.challenge?'<span class="tag">⏱️ 1-min challenge</span>':''}</h3>
+<p class="mut">Published pitch card · Not an NDA <a href="#" onclick="pitchDetails();return false"><b>More details</b></a></p>
 ${withOwner&&p.owner?`<p class="mut">by <a href="#/user/${p.owner.id}">${esc(p.owner.name)}</a> · ${esc(p.subcategory||'')}</p>`:''}
 <p><b>Problem:</b> ${esc(p.problem)}</p><p><b>Solution:</b> ${esc(p.solution)}</p>
 ${p.market?`<p><b>Market:</b> ${esc(p.market)}</p>`:''}${p.revenue?`<p><b>Revenue:</b> ${esc(p.revenue)}</p>`:''}${p.need?`<p><b>Need:</b> ${esc(p.need)}</p>`:''}
-${withOwner&&p.owner?`<button class="btn sm" onclick="requestTalk('${p.owner.id}')">Request to Talk</button> <button class="btn sm ghost" onclick="requestTalk('${p.owner.id}',true)">🕶 Hidden feedback</button>`:''}</div>`}
+<p><button class="btn sm ghost" onclick="votePitch('${p.id}')">▲ Vote (${p.votes||0})</button></p>
+${withOwner&&p.owner&&p.owner.id!=='anonymous'?`<button class="btn sm" onclick="requestTalk('${p.owner.id}')">Request to Talk</button> <button class="btn sm ghost" onclick="requestTalk('${p.owner.id}',true)">🕶 Hidden feedback</button>`:''}</div>`}
 async function saveHidden(v){try{await api('/api/preferences',{acceptHidden:v});if(me)me.acceptHidden=v;toast(v?'🕶 Hidden mode ON — you accept hidden requests':'Hidden mode OFF')}catch(e){toast(e.message)}}
 async function resendVerify(){try{const j=await api('/api/resend-verification',{});toast(j.message||'Verification email resent');if(location.hash.startsWith('#/verify'))route()}catch(e){toast(e.message)}}
 async function verifyPage(){
@@ -498,7 +562,7 @@ async function doRegister(){
   if(!$('#r_age').checked)return toast('Please confirm 18+ and Terms');
   try{const j=await api('/api/register',{name:$('#r_name').value,phone:$('#r_phone').value,email:$('#r_email').value,password:$('#r_pw').value,
     role:$('#r_role').value,gender:$('#r_gender').value,skills:$('#r_skills').value.split(',').map(s=>s.trim()).filter(Boolean),bio:$('#r_bio').value,
-    categories:[...$('#r_cats').selectedOptions].map(o=>o.value),helper:$('#r_helper').checked,acceptHidden:$('#r_hidden').checked,scope,sourceInfo:sourceInfo()});
+    categories:[...document.querySelectorAll('.r_cat:checked')].map(o=>o.value),accountType:document.querySelector('input[name=r_type]:checked')?.value,intent:$('#r_intent').value,district:$('#r_district').value,photo:window._photoData||'',referral:$('#r_ref').value,helper:$('#r_helper').checked,acceptHidden:$('#r_hidden').checked,scope,sourceInfo:sourceInfo()});
     token=j.token;localStorage.setItem('mtp_token',token);await loadMe();
     sessionStorage.setItem('mtp_verify_msg',j.verification?j.verification.message:'');
     toast('Account created — verify your email');location.hash='#/verify';
@@ -510,9 +574,9 @@ async function doLogin(){try{const j=await api('/api/login',{who:$('#l_who').val
 async function doForgot(){try{await api('/api/forgot',{email:$('#f_email').value,phone:$('#f_phone').value,password:$('#f_pw').value});toast('Password reset done. Login now.')}catch(e){toast(e.message)}}
 async function saveProfile(){try{await api('/api/profile',{name:$('#p_name').value,gender:$('#p_gender').value,role:$('#p_role').value,bio:$('#p_bio').value,
   skills:$('#p_skills').value.split(',').map(s=>s.trim()).filter(Boolean),categories:[...$('#p_cats').selectedOptions].map(o=>o.value),
-  helper:$('#p_helper').checked,acceptHidden:$('#p_hidden').checked,callOn:$('#p_call').checked,scope});await loadMe();toast('Profile saved')}catch(e){toast(e.message)}}
-async function createPitch(){await ensureGuest();try{await api('/api/pitch',{title:$('#pc_title').value,subcategory:$('#pc_sub').value,
-  problem:$('#pc_problem').value,solution:$('#pc_solution').value,market:$('#pc_market').value,revenue:$('#pc_revenue').value,need:$('#pc_need').value});
+  helper:$('#p_helper').checked,acceptHidden:$('#p_hidden').checked,callOn:$('#p_call').checked,accountType:$('#p_type').value,intent:$('#p_intent').value,district:$('#p_district').value,photo:window._photoData!==undefined?window._photoData:me.photo,quickQuestions:$('#p_quick').value.split('\n'),scope});await loadMe();toast('Profile saved')}catch(e){toast(e.message)}}
+async function createPitch(){if(!requireLogin())return;try{await api('/api/pitch',{title:$('#pc_title').value,subcategory:$('#pc_sub').value,
+  problem:$('#pc_problem').value,solution:$('#pc_solution').value,market:$('#pc_market').value,revenue:$('#pc_revenue').value,need:$('#pc_need').value,anonymous:$('#pc_anon').checked,challenge:$('#pc_challenge').checked});
   toast('Pitch published');location.hash='#/pitches'}catch(e){toast(e.message)}}
 async function delPitch(id){await api('/api/pitch-delete',{id});route()}
 async function sendContact(){await api('/api/contact',{name:$('#ct_name').value,email:$('#ct_email').value,message:$('#ct_msg').value});toast('Message sent')}
@@ -521,16 +585,16 @@ function reportUser(uid){showModal(`<h3>🚩 Report this person</h3><label>Reaso
   <label>Details (optional)</label><textarea id="rep_detail"></textarea>
   <p><button class="btn" onclick="submitReport('${uid}')">Send report</button> <button class="btn ghost" onclick="closeModal()">Cancel</button></p>
   <p class="mut">The other person is not told.</p>`)}
-async function submitReport(uid,chatId){await ensureGuest();
+async function submitReport(uid,chatId){if(!requireLogin())return;
   try{await api('/api/report',{against:uid,chatId:chatId||'',reason:$('#rep_reason').value,detail:$('#rep_detail').value});
   closeModal();toast('Report sent to admin')}catch(e){toast(e.message)}}
 function blockUser(uid){showModal(`<h3>⛔ Block this person?</h3><p>They will not be able to talk with you, and this chat will end.</p>
   <p><button class="btn" onclick="submitBlock('${uid}')">Yes, block</button> <button class="btn ghost" onclick="closeModal()">Cancel</button></p>`)}
-async function submitBlock(uid){await ensureGuest();try{await api('/api/block',{userId:uid});closeModal();toast('Blocked');location.hash='#/people'}catch(e){toast(e.message)}}
+async function submitBlock(uid){if(!requireLogin())return;try{await api('/api/block',{userId:uid});closeModal();toast('Blocked');location.hash='#/people'}catch(e){toast(e.message)}}
 async function askAI(){
   const inp=$('#aiin'),msg=inp.value.trim();if(!msg)return;inp.value='';
   $('#aimsgs').innerHTML+=`<div class="m me">${esc(msg)}</div><div class="m" id="aityping">🤖 thinking…</div>`;
-  try{const j=await api('/api/ai',{message:msg,category:sessionStorage.getItem('mtp_cat')||''});
+  try{const j=await api('/api/ai',{message:msg,category:document.querySelector('#ai_topic')?.value||''});
     $('#aityping').textContent=j.reply;
   }catch(e){$('#aityping').textContent='AI Consultant unavailable right now. Meet a real person from Categories.'}
   $('#aimsgs').scrollTop=1e9;
@@ -538,7 +602,7 @@ async function askAI(){
 async function openChat(cid){
   const j=await api('/api/chat?id='+cid); curChat=j.chat; paintChat();
   chatPoll=setInterval(async()=>{try{const k=await api('/api/chat?id='+cid);
-    if(JSON.stringify(k.chat.messages)!==JSON.stringify(curChat.messages)||k.chat.reveal?.status!==curChat.reveal?.status||JSON.stringify(k.chat.call)!==JSON.stringify(curChat.call)){curChat=k.chat;paintChat()}
+    if(JSON.stringify(k.chat.messages)!==JSON.stringify(curChat.messages)||k.chat.reveal?.status!==curChat.reveal?.status||JSON.stringify(k.chat.call)!==JSON.stringify(curChat.call)||JSON.stringify(k.chat.art)!==JSON.stringify(curChat.art)||JSON.stringify(k.chat.typing)!==JSON.stringify(curChat.typing)){curChat=k.chat;paintChat()}
   }catch{}},1800);
 }
 function paintChat(){
@@ -565,12 +629,32 @@ function paintChat(){
   <button class="btn sm alt" onclick="endChat()">End / Next</button></div>
   ${c.call?`<div class="warn">📞 ${c.call.type} call — ${c.call.status} ${c.call.from!==me.id&&c.call.status==='ringing'?`<button class="btn sm" onclick="acceptCall()">Accept</button><button class="btn sm ghost" onclick="callAct('decline')">Decline</button>`:''} <button class="btn sm ghost" onclick="callAct('end')">End call</button><div id="callarea"></div></div>`:''}
   <div class="chatbox"><div class="msgs" id="msgs">${c.messages.map(m=>`<div class="m ${m.from===me.id?'me':''}">${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString()}</small></div>`).join('')||'<p class="mut">Say hello 👋 — বাংলায়ও লিখতে পারেন।</p>'}</div>
-  <div class="composer"><input id="msgin" placeholder="Type message… / বাংলায় লিখুন" onkeydown="if(event.key==='Enter')sendMsg()" ${c.active?'':'disabled'}>
-  <button class="btn" onclick="sendMsg()" ${c.active?'':'disabled'}>Send</button></div></div>
+  <div id="artbox"></div>
+  <div class="quick">${(me.quickQuestions||[]).map(q=>`<button class="btn sm ghost" onclick="quickSend(this.textContent)">${esc(q)}</button>`).join('')}</div>
+  <div class="composer"><button class="btn sm ghost" onclick="emojiPick()">😊</button><button class="btn sm ghost" onclick="toggleArt()">🎨 Art</button>
+  <input id="msgin" placeholder="Type message…" oninput="typingPing()" onkeydown="if(event.key==='Enter')sendMsg()" ${c.active?'':'disabled'}>
+  <button class="btn" onclick="sendMsg()" ${c.active?'':'disabled'}>Send</button>
+  <button class="btn alt" onclick="nextChat()">Next →</button></div></div>
+  <p class="mut">${c.typing&&c.typing.uid!==me.id&&Date.now()-c.typing.at<4000?'Partner is typing…':''} Calls: ${me.callOn?'ON':'OFF'} — turn on/off in Profile. Both must be ON.</p>
   ${!c.active?`<div class="card" style="margin-top:10px"><b>Chat ended.</b> <button class="btn sm" onclick="ratingModal()">★ Rate partner</button>
   <button class="btn sm alt" onclick="nextPerson()">Next person →</button> <a href="#/categories"><button class="btn sm ghost">Categories</button></a></div>`:''}`;
   const m=$('#msgs'); if(m)m.scrollTop=1e9;
 }
+function quickSend(t){const i=$('#msgin');i.value=t;sendMsg()}
+function emojiPick(){const i=$('#msgin');i.value+=' 😊';i.focus()}
+let _typingAt=0;function typingPing(){if(Date.now()-_typingAt>2500){_typingAt=Date.now();api('/api/typing',{chatId:curChat.id}).catch(()=>{})}}
+async function nextChat(){try{const j=await api('/api/next',{chatId:curChat.id,category:curChat.category,scope});if(j.chat){location.hash='#/chat/'+j.chat.id;route()}else{location.hash='#/talk';talkNow(curChat.category,false,j.avoid)}}catch(e){toast(e.message)}}
+function toggleArt(){const b=$('#artbox');if(b.innerHTML){b.innerHTML='';return}
+ b.innerHTML=`<div class="artwrap"><canvas id="artcv" width="700" height="260"></canvas><div class="row">
+ ${['#111111','#E85D4A','#3874ff','#25a36f','#f59e0b'].map(c=>`<button class="btn sm" style="background:${c}" onclick="window._artColor='${c}'">●</button>`).join('')}
+ <button class="btn sm ghost" onclick="clearArt()">Clear</button><span class="mut">Draw together — partner sees it live.</span></div></div>`;
+ drawArt();initArt()}
+function drawArt(){const cv=$('#artcv');if(!cv||!curChat)return;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,700,260);
+ (curChat.art||[]).forEach(st=>{x.strokeStyle=st.color;x.lineWidth=st.size;x.beginPath();(st.points||[]).forEach((pt,i)=>i?x.lineTo(pt[0],pt[1]):x.moveTo(pt[0],pt[1]));x.stroke()})}
+function initArt(){const cv=$('#artcv');let down=false,pts=[];const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*700/r.width,(e.clientY-r.top)*260/r.height]};
+ cv.onpointerdown=e=>{down=true;pts=[pos(e)]};cv.onpointermove=e=>{if(down)pts.push(pos(e))};
+ cv.onpointerup=async()=>{down=false;const j=await api('/api/art',{chatId:curChat.id,stroke:pts,color:window._artColor||'#111111',size:3});curChat=j.chat;drawArt()}}
+async function clearArt(){const j=await api('/api/art',{chatId:curChat.id,clear:true});curChat=j.chat;drawArt()}
 async function sendMsg(){const i=$('#msgin');if(!i.value.trim())return;
   try{const j=await api('/api/message',{chatId:curChat.id,text:i.value});curChat=j.chat;paintChat()}catch(e){toast(e.message)}}
 async function endChat(){await api('/api/chat-end',{chatId:curChat.id});curChat.active=false;paintChat();ratingModal()}
@@ -621,6 +705,83 @@ async function acceptCall(){
     if(!curChat.call){clearInterval(iv);paintChat()}},2000);
 }
 function showRemote(stream){const a=$('#callarea');if(a)a.innerHTML='<video autoplay playsinline style="width:100%;max-height:320px;border-radius:12px;background:#000"></video>';const v=a&&a.querySelector('video');if(v)v.srcObject=stream}
+
+function readPhoto(input,sel){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{window._photoData=r.result;const i=$(sel);if(i){i.src=r.result;i.style.display='block'}};r.readAsDataURL(f)}
+function shareProfile(id){const url=location.origin+location.pathname+'#/user/'+id;if(navigator.share)navigator.share({title:'Meet the People profile',url});else{navigator.clipboard?.writeText(url);toast('Profile link copied')}}
+function pitchDetails(){showModal(`<h3>What is a Pitch Card?</h3><p>A Pitch Card is a short public card for your business/product idea: <b>Problem → Solution → Market → Revenue → Need</b>.</p><p>People can vote, give feedback, request to talk, or become co-founder/mentor.</p><p><b>Not an NDA:</b> hidden/anonymous mode hides identity, but it is not a legal secrecy agreement. Share the main idea, keep your secret formula with yourself.</p><p><button class="btn" onclick="closeModal()">Got it</button></p>`)}
+async function votePitch(id){if(!requireLogin())return;try{const j=await api('/api/pitch-vote',{id});toast('Vote counted: '+j.votes);route()}catch(e){toast(e.message)}}
+function sessionCard(x){return `<div class="card"><h3>${esc(x.title)} ${x.demo?'<span class="demo">DEMO</span>':''}</h3>
+<p>📅 ${esc(x.date)} · 🕘 ${esc(x.time)}<br>🎯 Topic: ${esc(x.topic)}<br>🌱 Mentor: <b>${esc(x.mentor)}</b><br>${x.mode==='physical'?'📍 Venue: '+esc(x.venue):'💻 Virtual'}</p>
+<p class="mut">${(x.joined||[]).length} joined</p><button class="btn sm" onclick="joinSession('${x.id}')">Join session</button></div>`}
+async function joinSession(id){if(!requireLogin())return;try{await api('/api/session-join',{id});toast('Joined session');route()}catch(e){toast(e.message)}}
+async function loadDiscover(sel){try{const d=await api('/api/discover');const el=$(sel);if(!el)return;
+ el.innerHTML=`<h2>Live activity</h2><div class="grid"><div class="card"><h3>⚡ Now</h3><p>${d.live.online} online · ${d.live.liveChats} live chats</p>${d.activity.map(a=>`<p>${a.demo?'<span class="demo">DEMO</span> ':''}${esc(a.text)}<br><small class="mut">${new Date(a.at).toLocaleString()}</small></p>`).join('')}</div>
+ <div class="card"><h3>🔥 Trending topics</h3>${d.trending.map(t=>`<p><a href="#/category/${t.categoryId}">${esc(t.category)}</a> <span class="mut">${t.chats} chats</span></p>`).join('')||'<p class="mut">Demo trending will grow with real talks.</p>'}</div>
+ <div class="card"><h3>🏆 Top contributors</h3>${d.leaderboard.slice(0,5).map((u,i)=>`<p>${i+1}. ${esc(u.name)} ${u.demo?'<span class="demo">DEMO</span>':''} · ⭐ ${u.points||0}</p>`).join('')}</div></div>
+ ${d.bestPitch?`<h2>Today's best pitch</h2>${pitchCard(d.bestPitch,true)}`:''}`}catch{}}
+async function extraPage(h){
+ if(h==='discover'){app.innerHTML=`<h2>Discover</h2><div id="disc"></div><div class="grid">
+  ${[['live','⚡ Live Chat'],['leaderboard','🏆 Weekly Leaderboard'],['stories','🌟 Success Stories'],['battles','⚔️ Idea Battle'],['challenge','⏱️ 1-Minute Pitch Challenge'],['anonymous-test','🕶 Anonymous Idea Test'],['district','📍 District-wise Meet'],['cofounder','🤝 Co-founder Matching'],['skill-exchange','🔁 Skill Exchange'],['invite','🎁 Invite & Referral'],['request-category','➕ Request Category'],['collaborate','🤝 Company Collaboration'],['services','🧭 All Services']].map(x=>`<div class="card clickable" onclick="location.hash='#/${x[0]}'"><h3>${x[1]}</h3></div>`).join('')}</div>`;loadDiscover('#disc');return}
+ if(h==='live'){app.innerHTML=`<div class="hero"><h1>⚡ Live Chat</h1><p>BD Stranger-style live matching inside Meet the People. <b>Login required. No games.</b> Matching, Next, favorites, calls ON/OFF, Art beside emoji, quick questions, report/block and notifications are included.</p>
+  <label>Category</label><select id="live_cat">${cats.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
+  <label><input type="checkbox" id="live_hidden" style="width:auto"> Hidden mode</label>
+  <p><button class="btn" onclick="location.hash='#/talk';talkNow(document.querySelector('#live_cat').value,document.querySelector('#live_hidden').checked)">Start Live Chat</button></p></div>`;return}
+ if(h==='collaborate'){app.innerHTML=`<div class="hero"><h1>🤝 Company Collaboration</h1>
+  <p>Any company can collaborate with <b>Meet the People</b> — for <b>people hunt</b>, <b>skill hunt</b> or <b>skill sharing</b>.</p>
+  <div class="grid"><div class="card"><h3>🧑‍🤝‍🧑 People Hunt</h3><p>Find co-founders, team members, mentors and community people by purpose.</p></div>
+  <div class="card"><h3>🎯 Skill Hunt</h3><p>Find people with the exact skill your company needs.</p></div>
+  <div class="card"><h3>🔁 Skill Sharing</h3><p>Your team shares knowledge through sessions, mentoring and talks.</p></div></div>
+  <p class="mut">After admin approval, your company logo appears in the carousel above the footer, changing one by one.</p></div>
+  <div class="form"><h2>Request collaboration</h2>
+  <label>Company name *</label><input id="co_company">
+  <label>Contact person *</label><input id="co_contact">
+  <label>Work email *</label><input id="co_email" type="email">
+  <label>Phone</label><input id="co_phone">
+  <label>Collaboration type</label><select id="co_type"><option value="people-hunt">People Hunt</option><option value="skill-hunt">Skill Hunt</option><option value="skill-sharing">Skill Sharing</option><option value="other">Other</option></select>
+  <label>Company website</label><input id="co_website" placeholder="https://">
+  <label>Logo image URL (shown above footer after approval)</label><input id="co_logo" placeholder="https://.../logo.png">
+  <label>Collaboration detail * (40+ characters)</label><textarea id="co_detail" rows="6" placeholder="Who are you looking for? Which skills? How will you share skills / run sessions?"></textarea>
+  <p><button class="btn" onclick="submitCollaboration()">Send for admin approval</button></p></div>`;return}
+ const d=await api('/api/discover');
+ if(h==='leaderboard')app.innerHTML=`<h2>🏆 Weekly Leaderboard</h2><div class="grid">${d.leaderboard.map((u,i)=>`<div class="card"><h3>#${i+1} ${esc(u.name)} ${u.demo?'<span class="demo">DEMO</span>':''}</h3><p>⭐ ${u.points||0} points · 🔥 ${u.streak||0} streak</p>${u.badge?'<span class="tag">🏆 Top Contributor</span>':''}</div>`).join('')}</div>`;
+ else if(h==='stories')app.innerHTML=`<h2>🌟 Success Stories</h2>${d.stories.map(x=>`<div class="card"><h3>${esc(x.title)} ${x.demo?'<span class="demo">DEMO</span>':''}</h3><p><b>${esc(x.name)}</b></p><p>${esc(x.text)}</p></div>`).join('')}`;
+ else if(h==='battles')app.innerHTML=`<h2>⚔️ Idea Battle</h2>${d.battles.map(x=>`<div class="card"><h3>${esc(x.title)} ${x.demo?'<span class="demo">DEMO</span>':''}</h3><div class="grid"><div class="card"><h3>${esc(x.a)}</h3><p>${x.votesA} votes</p><button class="btn" onclick="battleVote('${x.id}','a')">Vote A</button></div><div class="card"><h3>${esc(x.b)}</h3><p>${x.votesB} votes</p><button class="btn alt" onclick="battleVote('${x.id}','b')">Vote B</button></div></div></div>`).join('')}`;
+ else if(h==='challenge'||h==='anonymous-test'){const j=await api('/api/pitches');const list=j.pitches.filter(p=>h==='challenge'?p.challenge:p.anonymous);
+  app.innerHTML=`<h2>${h==='challenge'?'⏱️ 1-Minute Pitch Challenge':'🕶 Anonymous Idea Test'}</h2><p><a href="#/pitch-new"><button class="btn">Create pitch</button></a></p>${list.map(p=>pitchCard(p,true)).join('')||'<div class="card">Demo pitches appear here after seeding.</div>'}`}
+ else if(h==='district')app.innerHTML=`<h2>📍 District-wise Meet</h2><div class="grid">${['Dhaka','Chattogram','Sylhet','Khulna','Rajshahi','Barishal','Rangpur','Mymensingh'].map(x=>`<div class="card clickable" onclick="location.hash='#/people?district=${x}'"><h3>${x}</h3><p class="mut">Meet people in ${x}</p></div>`).join('')}</div>`;
+ else if(h==='cofounder'||h==='skill-exchange'){const j=await api('/api/suggestions?type='+(h==='cofounder'?'cofounder':'skill'));
+  app.innerHTML=`<h2>${h==='cofounder'?'🤝 Co-founder Matching':'🔁 Skill Exchange'}</h2><p class="mut">Demo profiles labelled. Login required to talk.</p><div class="grid">${j.people.map(personCard).join('')}</div>`}
+ else if(h==='invite'){const code=me&&me.referralCode?me.referralCode:'LOGIN';const link=location.origin+location.pathname+'#/register?ref='+code;
+  app.innerHTML=`<div class="form"><h2>🎁 Invite Friends & Referral Reward</h2><p>Invite a friend. When they register with your code, you get <b>+50 points</b>, they get <b>+30 points</b>.</p><label>Your invite link</label><input value="${esc(link)}" readonly><p><button class="btn" onclick="navigator.clipboard?.writeText('${link}');toast('Invite link copied')">Copy invite link</button></p></div>`}
+ else if(h==='request-category')app.innerHTML=`<div class="form"><h2>➕ Request / Open New Category</h2><p class="mut">Add your skill, write the category in detail, then admin approval is required.</p>
+  <label>Category name</label><input id="cr_name"><label>Your skill</label><input id="cr_skill"><label>Group</label><input id="cr_group" placeholder="Work & Business / Education / Life...">
+  <label>Category in detail (minimum 80 characters)</label><textarea id="cr_detail" rows="7" placeholder="Who is it for? What will people talk about? Seeker/provider examples? Safety notes?"></textarea>
+  <p><button class="btn" onclick="requestCategory()">Send for admin approval</button></p></div>`;
+ else if(h==='articles')app.innerHTML=`<h2>Recent Articles</h2><div class="grid">
+ ${[['demo-validate-idea','Demo: How to validate a startup idea'],['demo-cofounder','Demo: Finding a co-founder safely'],['demo-pitch','Demo: Write a 1-minute pitch']].map(a=>`<div class="card clickable" onclick="location.hash='#/article/${a[0]}'"><span class="demo">DEMO</span><h3>${a[1]}</h3><p class="mut">Demo article for owner testing.</p></div>`).join('')}</div>`;
+ else if(h==='company')app.innerHTML=`<h2>About Company</h2><div class="card"><p><b>Meet the People Studio</b> builds Meet the People — a purpose-based platform to meet seekers and providers for business, startup, product ideas, education, consultancy and more.</p><p>Public identity by default, hidden mode with consent, login required for chat, no games.</p></div>`;
+ else if(h==='services')app.innerHTML=`<h2>All Services</h2><div class="grid">${cats.filter(c=>c.group==='Services').map(c=>catCard(c)).join('')}</div><h2>Every menu</h2><div class="grid">${[['discover','Discover'],['categories','Categories'],['people','People'],['live','Live Chat'],['pitches','Pitch Cards'],['sessions','Sessions & Events'],['ai','AI Consultant'],['chats','My Chats'],['favorites','Favorites'],['notifications','Notifications']].map(x=>`<div class="card clickable" onclick="location.hash='#/${x[0]}'"><h3>${x[1]}</h3></div>`).join('')}</div>`;
+}
+async function submitCollaboration(){try{const j=await api('/api/collaboration',{company:$('#co_company').value,contactName:$('#co_contact').value,email:$('#co_email').value,phone:$('#co_phone').value,type:$('#co_type').value,website:$('#co_website').value,logoUrl:$('#co_logo').value,detail:$('#co_detail').value});toast(j.message);location.hash='#/'}catch(e){toast(e.message)}}
+let partnerPause=false,partnerIdx=0,partnerList=[
+ {company:'DemoTech BD',type:'Skill Hunt',demo:true,mark:'◆'},
+ {company:'Demo Startup Hub',type:'People Hunt',demo:true,mark:'▲'},
+ {company:'Demo Skill School',type:'Skill Sharing',demo:true,mark:'●'},
+ {company:'Demo Agro Foods',type:'People Hunt',demo:true,mark:'■'}];
+function renderPartner(){const box=$('#partnerbox'),dots=$('#partnerdots');if(!box)return;const x=partnerList[partnerIdx%partnerList.length];
+ box.innerHTML=`<div><div class="partnerlogo">${x.logoUrl?`<img src="${esc(x.logoUrl)}" alt="${esc(x.company)} logo">`:esc(x.mark||'🤝')+' '+esc(x.company)}</div>
+ <p>${esc(x.type||'Collaboration')} ${x.demo?'<span class="demo">DEMO LOGO</span>':''}</p>
+ ${x.website?`<p><a href="${esc(x.website)}" target="_blank" rel="noopener">Visit company</a></p>`:''}
+ <p><button class="btn sm ghost" onclick="partnerStep(-1)">← Prev</button> <button class="btn sm ghost" onclick="partnerStep(1)">Next →</button></p></div>`;
+ dots.innerHTML=partnerList.map((_,i)=>`<button aria-label="Partner ${i+1}" class="${i===partnerIdx%partnerList.length?'on':''}" onclick="partnerIdx=${i};renderPartner()"></button>`).join('')}
+function partnerStep(n){partnerIdx=(partnerIdx+n+partnerList.length)%partnerList.length;renderPartner()}
+async function loadPartners(){renderPartner();try{const j=await api('/api/collaborations');
+ const real=(j.partners||[]).map(x=>({...x,type:{'people-hunt':'People Hunt','skill-hunt':'Skill Hunt','skill-sharing':'Skill Sharing'}[x.type]||'Collaboration'}));
+ if(real.length){partnerList=[...real,...partnerList];partnerIdx=0;renderPartner()}}catch{}}
+setInterval(()=>{if(!partnerPause){partnerIdx=(partnerIdx+1)%partnerList.length;renderPartner()}},2600);
+loadPartners();
+async function battleVote(id,side){if(!requireLogin())return;await api('/api/battle-vote',{id,side});toast('Vote counted');route()}
+async function requestCategory(){if(!requireLogin())return;try{const j=await api('/api/category-request',{name:$('#cr_name').value,skill:$('#cr_skill').value,group:$('#cr_group').value,detail:$('#cr_detail').value});toast(j.message);location.hash='#/categories'}catch(e){toast(e.message)}}
 let adminToken=sessionStorage.getItem('mtp_admin')||'';
 let adminData=null;
 let adminState={section:'overview',q:'',userType:'all',userScope:'all',userVerified:'all',userGender:'all',analyticsCategory:'business',userPage:1,
@@ -647,12 +808,12 @@ async function adminPage(){
   <p style="text-align:center"><a href="#/">← Back to website</a></p></div></div>`;return}
   const H={Authorization:'Bearer '+adminToken};
   const get=async p=>{const r=await fetch(p,{headers:H});const j=await r.json();if(!r.ok)throw new Error(j.error||'Admin load failed');return j};
-  const [ov,us,ch,rp,ct,em,catsAdmin,topics,analytics]=await Promise.all([
+  const [ov,us,ch,rp,ct,co,em,catsAdmin,siteSettings,topics,analytics]=await Promise.all([
     get('/api/admin/overview'),get('/api/admin/users'),get('/api/admin/chats?limit=500'),
-    get('/api/admin/reports'),get('/api/admin/contact'),get('/api/admin/email-settings'),
-    get('/api/admin/categories'),get('/api/admin/top-topics'),get('/api/admin/analytics?category='+encodeURIComponent(adminState.analyticsCategory))]);
-  adminData={ov,users:us.users,chats:ch.chats,chatTotal:ch.total,reports:rp.reports,contact:ct.contact,em,
-    categories:catsAdmin.categories,topics:topics.topics||topics.topTopics,analytics};
+    get('/api/admin/reports'),get('/api/admin/contact'),get('/api/admin/collaborations'),get('/api/admin/email-settings'),
+    get('/api/admin/categories'),get('/api/admin/settings'),get('/api/admin/top-topics'),get('/api/admin/analytics?category='+encodeURIComponent(adminState.analyticsCategory))]);
+  adminData={ov,users:us.users,chats:ch.chats,chatTotal:ch.total,reports:rp.reports,contact:ct.contact,collaborations:co.collaborations||[],em,
+    categories:catsAdmin.categories,siteSettings,topics:topics.topics||topics.topTopics,analytics};
   window._em=em;
   renderAdminShell();
 }
@@ -661,7 +822,7 @@ function renderAdminShell(){
   const d=adminData,ov=d.ov;
   const nav=[['overview','▦','Overview',''],['users','👥','Users',ov.users],['chats','💬','Conversations',ov.liveChats+' live'],
     ['topics','🔥','Top Topics',''],['traffic','📈','Traffic',''],['analytics','📊','Analytics',''],['reports','🚩','Reports',ov.reportsOpen],['categories','🗂️','Categories',ov.categories],
-    ['email','✉️','Email Settings',ov.pendingVerification||''],['contact','📩','Contact',d.contact.length]];
+    ['email','✉️','Email Settings',ov.pendingVerification||''],['sitesettings','⚙️','Site Settings',''],['contact','📩','Contact',d.contact.length]];
   const titles={overview:'Dashboard Overview',users:'Users',chats:'Conversations',topics:'Top Topics',reports:'Reports',
     categories:'Categories',email:'Email Settings',contact:'Contact Messages',traffic:'Traffic',analytics:'Analytics'};
   const navBtn=([k,ic,label,count])=>`<button class="${adminState.section===k?'on':''}" onclick="adminSection('${k}')"><span>${ic}</span>${label}${count!==''?`<span class="count">${count}</span>`:''}</button>`;
@@ -696,12 +857,12 @@ function adminLogout(){adminToken='';adminData=null;sessionStorage.removeItem('m
 function renderAdminContent(){
   const el=$('#admincontent');if(!el||!adminData)return;
   const fn={overview:adminOverview,users:adminUsers,chats:adminChats,topics:adminTopics,traffic:adminTraffic,analytics:adminAnalytics,reports:adminReports,
-    categories:adminCategories,email:adminEmail,contact:adminContact}[adminState.section]||adminOverview;
+    categories:adminCategories,email:adminEmail,sitesettings:adminSiteSettings,contact:adminContact}[adminState.section]||adminOverview;
   const titles={users:'Users',chats:'Conversations',topics:'Top Topics',reports:'Reports',
-    categories:'Categories',email:'Email Settings',contact:'Contact Messages',traffic:'Traffic',analytics:'Analytics'};
+    categories:'Categories',email:'Email Settings',sitesettings:'Site Settings',contact:'Contact Messages',traffic:'Traffic',analytics:'Analytics'};
   const subs={users:'Everyone who joined — registered and guests',chats:'Who is talking with whom, and for how long',
     topics:'What type of people and topics users come for most',traffic:'Where visitors and users came from — Facebook, YouTube, Google, Direct and more',analytics:'In-detail analytics for every category — talks, people, duration and calls',reports:'Safety reports that need review',
-    categories:'Unlimited categories, grouped',email:'Verification, templates and SMTP status',contact:'Messages from the contact form'};
+    categories:'Unlimited categories, grouped',sitesettings:'Photo upload, form fields, category approvals',email:'Verification, templates and SMTP status',contact:'Messages from the contact form'};
   el.innerHTML=(adminState.section==='overview'?'':`<div class="phx-head"><div><h1>${titles[adminState.section]||''}</h1><p>${subs[adminState.section]||''}</p></div></div>`)+fn();
 }
 function aKpi(icon,value,label,sub){return `<div class="kpi"><div class="ic">${icon}</div><b>${value}</b><p>${label}</p><small>${sub||''}</small></div>`}
@@ -993,10 +1154,24 @@ function adminCategories(){
       <td><button class="btn sm ghost" onclick="adminAct({action:'category-hide',categoryId:'${c.id}'})">${c.hidden?'Show':'Hide'}</button></td></tr>`).join('')}
     </table></div></div>`;
 }
+function adminSiteSettings(){const st=adminData.siteSettings||{settings:{},categoryRequests:[]};const set=st.settings||{};
+ return `<div class="panel"><h3>Site settings</h3>
+ <label><input type="checkbox" id="as_photo" ${set.photoUpload?'checked':''} style="width:auto"> Photo upload ON at registration/profile</label>
+ <label>Registration form fields (comma separated)</label><input id="as_reg" value="${esc((set.registrationFields||[]).join(', '))}">
+ <label>Login form fields (comma separated)</label><input id="as_login" value="${esc((set.loginFields||[]).join(', '))}">
+ <p><button class="btn" onclick="adminAct({action:'settings',photoUpload:document.querySelector('#as_photo').checked,registrationFields:document.querySelector('#as_reg').value.split(',').map(x=>x.trim()),loginFields:document.querySelector('#as_login').value.split(',').map(x=>x.trim())})">Save settings</button></p></div>
+ <div class="panel"><h3>Category requests (admin approval)</h3>
+ ${(st.categoryRequests||[]).map(r=>`<div class="card" style="margin:8px 0"><b>${esc(r.name)}</b> ${aBadge(r.status)}<p>${esc(r.detail)}</p><p class="mut">Skill: ${esc(r.skill||'')} · Group: ${esc(r.group||'')}</p>
+ ${r.status==='pending'?`<button class="btn sm" onclick="adminAct({action:'category-request-approve',requestId:'${r.id}'})">Approve</button> <button class="btn sm ghost" onclick="adminAct({action:'category-request-reject',requestId:'${r.id}'})">Reject</button>`:''}</div>`).join('')||'<p class="mut">No category requests</p>'}</div>`}
 function adminContact(){
   return `<div class="panel"><h3>Contact messages</h3><p class="mut">${adminData.contact.length} messages</p>
   ${adminData.contact.map(c=>`<div class="card" style="margin:8px 0"><b>${esc(c.name)}</b> · ${esc(c.email)}
-    <p>${esc(c.message)}</p><p class="mut">${aFmtDate(c.at)}</p></div>`).join('')||'<p class="mut">No contact messages</p>'}</div>`;
+    <p>${esc(c.message)}</p><p class="mut">${aFmtDate(c.at)}</p></div>`).join('')||'<p class="mut">No contact messages</p>'}</div>
+  <div class="panel"><h3>🤝 Company collaboration requests</h3><p class="mut">${(adminData.collaborations||[]).length} requests · approved logo shows above footer</p>
+  ${(adminData.collaborations||[]).map(c=>`<div class="card" style="margin:8px 0"><b>${esc(c.company)}</b> ${aBadge(c.status)} <span class="tag">${esc(c.type)}</span>
+    <p>${esc(c.detail)}</p><p class="mut">${esc(c.contactName)} · ${esc(c.email)} ${c.phone?'· '+esc(c.phone):''} ${c.website?'· '+esc(c.website):''}<br>${aFmtDate(c.at)}</p>
+    ${c.logoUrl?`<p><img src="${esc(c.logoUrl)}" alt="${esc(c.company)} logo" style="max-height:56px;background:#fff;border-radius:8px;padding:6px"></p>`:''}
+    ${c.status==='pending'?`<button class="btn sm" onclick="adminAct({action:'collaboration-approve',requestId:'${c.id}'})">Approve + show logo</button> <button class="btn sm ghost" onclick="adminAct({action:'collaboration-reject',requestId:'${c.id}'})">Reject</button>`:''}</div>`).join('')||'<p class="mut">No collaboration requests yet</p>'}</div>`;
 }
 function adminEmail(){
   const em=adminData.em;
