@@ -136,6 +136,62 @@ a{color:#7aa7ff}
 .adminlogin{background:radial-gradient(circle at 20% 10%,#3874ff33,transparent 35%),linear-gradient(135deg,#0f172a,#141824)}
 .adminlogin .box{background:#1e293b;color:#e2e8f0;border:1px solid #2a3348}.adminlogin .box img{background:#fff;border-radius:14px;padding:8px 14px}
 @media(max-width:640px){nav{display:none}nav.open{display:flex;width:100%}.hero{padding-top:24px}.burger{display:inline-block}}
+/* Phoenix demo layout recreation (original CSS, layout/spacing matched to demo) */
+body.adminmode{font-family:"Nunito Sans","Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;background:#0f172a}
+.adminshell{grid-template-columns:254px minmax(0,1fr);background:#0f172a}
+.adminside{background:#141824;border-right:1px solid #2a3348;padding:0 0 16px;display:flex;flex-direction:column}
+.adminbrand{background:transparent;border-radius:0;padding:12px 20px 10px;margin:0;border-bottom:1px solid #2a3348}
+.adminbrand img{height:38px;background:#fff;border-radius:8px;padding:4px 10px}
+.adminside .sub{margin:10px 20px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.adminnav{gap:1px;padding:4px 12px}
+.adminnav button{padding:7px 10px;border-radius:6px;font-size:13.5px;font-weight:600;color:#cbd5e1;gap:10px}
+.adminnav button span:first-child{width:18px;text-align:center;font-size:15px}
+.adminnav button:hover{background:#1e293b;color:#fff}
+.adminnav button.on{background:rgba(56,116,255,.16);color:#85a9ff;box-shadow:none}
+.adminnav .count{background:rgba(56,116,255,.18);color:#85a9ff;font-size:10.5px;padding:1px 7px}
+.adminside .sysbox{margin:auto 16px 0;background:#1e293b;border:1px solid #2a3348;border-radius:8px;padding:12px 14px;font-size:12.5px;color:#94a3b8;line-height:1.7}
+.adminmain{padding:0;min-width:0}
+.admintop{position:sticky;top:0;z-index:30;height:64px;background:rgba(20,24,36,.92);backdrop-filter:blur(12px);border:0;border-bottom:1px solid #2a3348;border-radius:0;padding:0 32px;margin:0;box-shadow:none;flex-wrap:nowrap}
+.admintop .burgeric{font-size:20px;color:#cbd5e1;background:none;border:0;padding:6px}
+.adminsearch{flex:0 1 340px;max-width:340px}
+.adminsearch input{height:38px;border-radius:99px;background:#1e293b;border:1px solid #2a3348;padding:8px 16px 8px 38px;font-size:13.5px}
+.adminsearch span{left:14px;top:8px}
+.topicons{display:flex;align-items:center;gap:6px;margin-left:auto}
+.topicons button{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:#cbd5e1;font-size:17px;position:relative;display:grid;place-items:center}
+.topicons button:hover{background:#1e293b;color:#fff}
+.topicons .nbdot{position:absolute;top:4px;right:4px;background:#fa3e3e;color:#fff;font-size:9px;font-weight:800;border-radius:99px;padding:1px 5px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#3874ff,#E85D4A);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+#admincontent{padding:26px 32px 56px;max-width:1560px;margin:0 auto}
+.phx-head{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.phx-head h1{font-size:28px;margin:0 0 4px;color:#f1f5f9;font-weight:800;letter-spacing:-.01em}
+.phx-head p{margin:0;color:#94a3b8;font-size:14px}
+.phx-status{margin-left:auto;display:flex;gap:0;background:#1e293b;border:1px solid #2a3348;border-radius:8px;overflow:hidden}
+.phx-status>div{padding:12px 20px;border-left:1px solid #2a3348}.phx-status>div:first-child{border-left:0}
+.phx-status b{font-size:17px;color:#f1f5f9;display:block;line-height:1.2}
+.phx-status small{color:#94a3b8;font-size:12px}
+.panel,.kpi{border-radius:8px;background:#1e293b;border:1px solid #2a3348;box-shadow:none;padding:20px 22px;margin-bottom:20px}
+.panel h3{font-size:17px;font-weight:800;margin:0}
+.panel .sub2{color:#94a3b8;font-size:13px}
+.phx-biggrid{display:grid;grid-template-columns:210px minmax(0,1fr) 200px;gap:26px;margin-top:14px}
+.phx-stat{padding:10px 0;border-bottom:1px solid #2a3348}.phx-stat:last-child{border-bottom:0}
+.phx-stat small{color:#94a3b8;font-size:12.5px;display:block}
+.phx-stat b{font-size:24px;color:#f1f5f9;line-height:1.25}
+.phx-stat .delta{font-size:12px;font-weight:700}
+.kpigrid{grid-template-columns:repeat(6,1fr);gap:20px;margin-bottom:20px}
+.kpi{margin:0;padding:18px}.kpi .ic{width:36px;height:36px;border-radius:8px;font-size:17px;margin-bottom:12px}
+.kpi b{font-size:23px}.kpi p{font-size:13.5px;margin:5px 0 2px}.kpi small{font-size:12px}
+.chartgrid{gap:20px}.chartgrid2{gap:20px}
+.bars{height:210px}.barset{height:168px}.barset i{width:9px;border-radius:4px 4px 0 0}
+.admintable{border:0;border-radius:0}
+.admintable table{min-width:0;width:100%}
+.admintable th{background:transparent;color:#94a3b8;font-size:11px;letter-spacing:.06em;padding:10px 12px;border-bottom:1px solid #2a3348}
+.admintable td{padding:11px 12px;font-size:13.5px;border-bottom:1px solid #232d42}
+.filters select{border-radius:6px;font-size:13px;padding:7px 10px}
+.btn{border-radius:6px}.btn.sm{padding:6px 12px;font-size:13px}
+@media(max-width:1200px){.kpigrid{grid-template-columns:repeat(3,1fr)}.phx-biggrid{grid-template-columns:180px minmax(0,1fr)}.phx-biggrid .phx-side{display:none}}
+@media(max-width:900px){.adminshell{grid-template-columns:1fr}.adminside{height:auto;position:static}.adminnav{flex-direction:row;overflow-x:auto;padding:8px}.adminside .sub{display:none}.adminside .sysbox{display:none}
+.admintop{padding:0 14px}.adminsearch{display:none}#admincontent{padding:18px 14px 44px}.phx-status{margin-left:0;width:100%}.phx-status>div{flex:1;padding:10px 12px}
+.kpigrid{grid-template-columns:repeat(2,1fr);gap:12px}.phx-biggrid{grid-template-columns:1fr}.chartgrid{grid-template-columns:1fr}}
 </style></head><body>
 <header>
   <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
@@ -183,7 +239,12 @@ function paintAuth(){
 }
 function logout(){token='';me=null;localStorage.removeItem('mtp_token');paintAuth();location.hash='#/'}
 async function loadMe(){ if(!token){me=null;paintAuth();return} try{me=(await api('/api/me')).me}catch{token='';me=null;localStorage.removeItem('mtp_token')} paintAuth(); }
-async function ensureGuest(){ if(me) return me; const j=await api('/api/guest',{scope}); token=j.token;localStorage.setItem('mtp_token',token); await loadMe(); return me; }
+function sourceInfo(){try{const saved=JSON.parse(localStorage.getItem('mtp_source')||'null');if(saved)return saved;
+  const q=new URLSearchParams(location.search);const hq=location.hash.includes('?')?new URLSearchParams(location.hash.split('?')[1]):new URLSearchParams();
+  const g=k=>q.get(k)||hq.get(k)||'';
+  const info={referrer:document.referrer||'',utmSource:g('utm_source'),utmMedium:g('utm_medium'),utmCampaign:g('utm_campaign')};
+  localStorage.setItem('mtp_source',JSON.stringify(info));return info}catch{return{referrer:document.referrer||''}}}
+async function ensureGuest(){ if(me) return me; const j=await api('/api/guest',{scope,sourceInfo:sourceInfo()}); token=j.token;localStorage.setItem('mtp_token',token); await loadMe(); return me; }
 const catName=id=>{const c=cats.find(x=>x.id===id);return c?c.icon+' '+c.name:id};
 function personCard(u){
   return `<div class="card"><div class="row"><span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${u.badge?`<span class="tag">✔ ${esc(u.badge)}</span>`:''}${u.helper?'<span class="tag">Helper</span>':''}</div>
@@ -301,7 +362,7 @@ async function route(){
   else if(h==='register'){
     app.innerHTML=`<div class="form"><h2>Create account</h2><p class="mut">Name is public. Phone & email are admin-only, never shown to others. <b>Email verification is required</b> before Talk Now / chat (guest entry stays open).</p>
     <label>Full name</label><input id="r_name"><label>Phone</label><input id="r_phone"><label>Email</label><input id="r_email" type="email">
-    <label>Password (6+)</label><input id="r_pw" type="password"><label>Role (e.g. Idea Giver, Mentor, Student)</label><input id="r_role">
+    <label>Password (6+)</label><input id="r_pw" type="password"><label>Gender (optional)</label><select id="r_gender"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select><label>Role (e.g. Idea Giver, Mentor, Student)</label><input id="r_role">
     <label>Skills (comma separated)</label><input id="r_skills"><label>Bio</label><textarea id="r_bio"></textarea>
     <label>Main categories</label><select id="r_cats" multiple size="6">${cats.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
     <label><input type="checkbox" id="r_helper" style="width:auto"> I want to help others (helper)</label><br>
@@ -318,7 +379,7 @@ async function route(){
   else if(h==='profile'){
     if(!me){location.hash='#/login';return}
     app.innerHTML=`<div class="form"><h2>My Profile</h2><p class="mut">${me.guest?'Guest account — register to keep favorites, pitch cards and helper badge.':''}</p>
-    <label>Name (public)</label><input id="p_name" value="${esc(me.name)}"><label>Role</label><input id="p_role" value="${esc(me.role||'')}">
+    <label>Name (public)</label><input id="p_name" value="${esc(me.name)}"><label>Gender (optional)</label><select id="p_gender"><option value="" ${!me.gender?'selected':''}>Prefer not to say</option><option value="male" ${me.gender==='male'?'selected':''}>Male</option><option value="female" ${me.gender==='female'?'selected':''}>Female</option><option value="other" ${me.gender==='other'?'selected':''}>Other</option></select><label>Role</label><input id="p_role" value="${esc(me.role||'')}">
     <label>Skills (comma)</label><input id="p_skills" value="${esc((me.skills||[]).join(', '))}"><label>Bio</label><textarea id="p_bio">${esc(me.bio||'')}</textarea>
     <label>Categories</label><select id="p_cats" multiple size="6">${cats.map(c=>`<option value="${c.id}" ${me.categories.includes(c.id)?'selected':''}>${c.icon} ${esc(c.name)}</option>`).join('')}</select>
     <label><input type="checkbox" id="p_helper" ${me.helper?'checked':''} style="width:auto"> Helper</label><br>
@@ -436,8 +497,8 @@ async function guestIn(){await ensureGuest();toast('Guest entry done');location.
 async function doRegister(){
   if(!$('#r_age').checked)return toast('Please confirm 18+ and Terms');
   try{const j=await api('/api/register',{name:$('#r_name').value,phone:$('#r_phone').value,email:$('#r_email').value,password:$('#r_pw').value,
-    role:$('#r_role').value,skills:$('#r_skills').value.split(',').map(s=>s.trim()).filter(Boolean),bio:$('#r_bio').value,
-    categories:[...$('#r_cats').selectedOptions].map(o=>o.value),helper:$('#r_helper').checked,acceptHidden:$('#r_hidden').checked,scope});
+    role:$('#r_role').value,gender:$('#r_gender').value,skills:$('#r_skills').value.split(',').map(s=>s.trim()).filter(Boolean),bio:$('#r_bio').value,
+    categories:[...$('#r_cats').selectedOptions].map(o=>o.value),helper:$('#r_helper').checked,acceptHidden:$('#r_hidden').checked,scope,sourceInfo:sourceInfo()});
     token=j.token;localStorage.setItem('mtp_token',token);await loadMe();
     sessionStorage.setItem('mtp_verify_msg',j.verification?j.verification.message:'');
     toast('Account created — verify your email');location.hash='#/verify';
@@ -447,7 +508,7 @@ async function doLogin(){try{const j=await api('/api/login',{who:$('#l_who').val
   token=j.token;localStorage.setItem('mtp_token',token);await loadMe();toast('Logged in');
   location.hash=(me&&!me.guest&&me.emailVerified===false)?'#/verify':'#/'}catch(e){toast(e.message)}}
 async function doForgot(){try{await api('/api/forgot',{email:$('#f_email').value,phone:$('#f_phone').value,password:$('#f_pw').value});toast('Password reset done. Login now.')}catch(e){toast(e.message)}}
-async function saveProfile(){try{await api('/api/profile',{name:$('#p_name').value,role:$('#p_role').value,bio:$('#p_bio').value,
+async function saveProfile(){try{await api('/api/profile',{name:$('#p_name').value,gender:$('#p_gender').value,role:$('#p_role').value,bio:$('#p_bio').value,
   skills:$('#p_skills').value.split(',').map(s=>s.trim()).filter(Boolean),categories:[...$('#p_cats').selectedOptions].map(o=>o.value),
   helper:$('#p_helper').checked,acceptHidden:$('#p_hidden').checked,callOn:$('#p_call').checked,scope});await loadMe();toast('Profile saved')}catch(e){toast(e.message)}}
 async function createPitch(){await ensureGuest();try{await api('/api/pitch',{title:$('#pc_title').value,subcategory:$('#pc_sub').value,
@@ -562,7 +623,7 @@ async function acceptCall(){
 function showRemote(stream){const a=$('#callarea');if(a)a.innerHTML='<video autoplay playsinline style="width:100%;max-height:320px;border-radius:12px;background:#000"></video>';const v=a&&a.querySelector('video');if(v)v.srcObject=stream}
 let adminToken=sessionStorage.getItem('mtp_admin')||'';
 let adminData=null;
-let adminState={section:'overview',q:'',userType:'all',userScope:'all',userVerified:'all',userPage:1,
+let adminState={section:'overview',q:'',userType:'all',userScope:'all',userVerified:'all',userGender:'all',analyticsCategory:'business',userPage:1,
   chatStatus:'all',chatMode:'all',chatScope:'all',chatPage:1,topicPage:1,perPage:10};
 const aFmtDate=v=>v?new Date(v).toLocaleString():'—';
 const aFmtMins=v=>{const n=Number(v||0);return n<1&&n>0?'<1 min':n.toFixed(n%1?1:0)+' min'};
@@ -586,12 +647,12 @@ async function adminPage(){
   <p style="text-align:center"><a href="#/">← Back to website</a></p></div></div>`;return}
   const H={Authorization:'Bearer '+adminToken};
   const get=async p=>{const r=await fetch(p,{headers:H});const j=await r.json();if(!r.ok)throw new Error(j.error||'Admin load failed');return j};
-  const [ov,us,ch,rp,ct,em,catsAdmin,topics]=await Promise.all([
+  const [ov,us,ch,rp,ct,em,catsAdmin,topics,analytics]=await Promise.all([
     get('/api/admin/overview'),get('/api/admin/users'),get('/api/admin/chats?limit=500'),
     get('/api/admin/reports'),get('/api/admin/contact'),get('/api/admin/email-settings'),
-    get('/api/admin/categories'),get('/api/admin/top-topics')]);
+    get('/api/admin/categories'),get('/api/admin/top-topics'),get('/api/admin/analytics?category='+encodeURIComponent(adminState.analyticsCategory))]);
   adminData={ov,users:us.users,chats:ch.chats,chatTotal:ch.total,reports:rp.reports,contact:ct.contact,em,
-    categories:catsAdmin.categories,topics:topics.topics||topics.topTopics};
+    categories:catsAdmin.categories,topics:topics.topics||topics.topTopics,analytics};
   window._em=em;
   renderAdminShell();
 }
@@ -599,25 +660,33 @@ function renderAdminShell(){
   if(!adminData)return;
   const d=adminData,ov=d.ov;
   const nav=[['overview','▦','Overview',''],['users','👥','Users',ov.users],['chats','💬','Conversations',ov.liveChats+' live'],
-    ['topics','🔥','Top Topics',''],['reports','🚩','Reports',ov.reportsOpen],['categories','🗂️','Categories',ov.categories],
+    ['topics','🔥','Top Topics',''],['traffic','📈','Traffic',''],['analytics','📊','Analytics',''],['reports','🚩','Reports',ov.reportsOpen],['categories','🗂️','Categories',ov.categories],
     ['email','✉️','Email Settings',ov.pendingVerification||''],['contact','📩','Contact',d.contact.length]];
   const titles={overview:'Dashboard Overview',users:'Users',chats:'Conversations',topics:'Top Topics',reports:'Reports',
-    categories:'Categories',email:'Email Settings',contact:'Contact Messages'};
+    categories:'Categories',email:'Email Settings',contact:'Contact Messages',traffic:'Traffic',analytics:'Analytics'};
+  const navBtn=([k,ic,label,count])=>`<button class="${adminState.section===k?'on':''}" onclick="adminSection('${k}')"><span>${ic}</span>${label}${count!==''?`<span class="count">${count}</span>`:''}</button>`;
   app.innerHTML=`<div class="adminshell">
     <aside class="adminside"><div class="adminbrand"><img src="/logo.png" alt="Meet the People"></div>
-      <p class="sub">Admin Dashboard</p>
-      <nav class="adminnav">${nav.map(([k,ic,label,count])=>`<button class="${adminState.section===k?'on':''}" onclick="adminSection('${k}')"><span>${ic}</span>${label}${count!==''?`<span class="count">${count}</span>`:''}</button>`).join('')}</nav>
-      <div style="margin-top:22px" class="adminnav">
+      <p class="sub">Dashboard</p>
+      <nav class="adminnav">${navBtn(nav[0])}</nav>
+      <p class="sub">Manage</p>
+      <nav class="adminnav">${nav.slice(1,8).map(navBtn).join('')}</nav>
+      <p class="sub">System</p>
+      <nav class="adminnav">${nav.slice(8).map(navBtn).join('')}
         <button onclick="location.hash='#/'"><span>🌐</span>View website</button>
         <button onclick="adminLogout()"><span>⏻</span>Logout</button>
-      </div>
-      <p class="sub" style="margin-top:22px">AI Consultant: ${ov.aiConfigured?'ON':'OFF'}<br>SMTP email: ${ov.smtpConfigured?'ON':'OFF'}</p>
+      </nav>
+      <div class="sysbox">AI Consultant: <b>${ov.aiConfigured?'ON':'OFF'}</b><br>SMTP email: <b>${ov.smtpConfigured?'ON':'OFF'}</b><br>${ov.online} online · ${ov.liveChats} live chats</div>
     </aside>
     <section class="adminmain">
-      <div class="admintop"><div><h2>${titles[adminState.section]}</h2><span class="mut">${ov.online} online now · ${ov.liveChats} live chats</span></div>
-        <div class="sp"></div>
+      <div class="admintop"><button class="burgeric" aria-label="Menu">☰</button>
         <div class="adminsearch"><span>⌕</span><input placeholder="Search users, conversations, topics…" value="${esc(adminState.q)}" oninput="adminSearch(this.value)"></div>
-        <button class="btn sm ghost" onclick="route()">↻ Refresh</button>
+        <div class="topicons">
+          <button title="Refresh" onclick="route()">↻</button>
+          <button title="Open reports" onclick="adminSection('reports')">🔔${ov.reportsOpen?`<span class="nbdot">${ov.reportsOpen}</span>`:''}</button>
+          <button title="Categories" onclick="adminSection('categories')">▦</button>
+          <div class="avatar" title="Admin">A</div>
+        </div>
       </div>
       <div id="admincontent"></div>
     </section></div><div id="admindrawer"></div>`;
@@ -626,22 +695,26 @@ function renderAdminShell(){
 function adminLogout(){adminToken='';adminData=null;sessionStorage.removeItem('mtp_admin');route()}
 function renderAdminContent(){
   const el=$('#admincontent');if(!el||!adminData)return;
-  const fn={overview:adminOverview,users:adminUsers,chats:adminChats,topics:adminTopics,reports:adminReports,
+  const fn={overview:adminOverview,users:adminUsers,chats:adminChats,topics:adminTopics,traffic:adminTraffic,analytics:adminAnalytics,reports:adminReports,
     categories:adminCategories,email:adminEmail,contact:adminContact}[adminState.section]||adminOverview;
-  el.innerHTML=fn();
+  const titles={users:'Users',chats:'Conversations',topics:'Top Topics',reports:'Reports',
+    categories:'Categories',email:'Email Settings',contact:'Contact Messages',traffic:'Traffic',analytics:'Analytics'};
+  const subs={users:'Everyone who joined — registered and guests',chats:'Who is talking with whom, and for how long',
+    topics:'What type of people and topics users come for most',traffic:'Where visitors and users came from — Facebook, YouTube, Google, Direct and more',analytics:'In-detail analytics for every category — talks, people, duration and calls',reports:'Safety reports that need review',
+    categories:'Unlimited categories, grouped',email:'Verification, templates and SMTP status',contact:'Messages from the contact form'};
+  el.innerHTML=(adminState.section==='overview'?'':`<div class="phx-head"><div><h1>${titles[adminState.section]||''}</h1><p>${subs[adminState.section]||''}</p></div></div>`)+fn();
 }
 function aKpi(icon,value,label,sub){return `<div class="kpi"><div class="ic">${icon}</div><b>${value}</b><p>${label}</p><small>${sub||''}</small></div>`}
 function aActivityChart(){
   const rows=adminData.ov.series14||[];
   const max=Math.max(1,...rows.flatMap(r=>[r.visits,r.users,r.chats]));
-  const h=v=>Math.max(2,Math.round(v/max*150));
-  return `<div class="panel"><div class="panelhead"><div><h3>Activity — last 14 days</h3><span class="mut">Visits, new users and chats per day (Asia/Dhaka)</span></div><div class="sp"></div>
-    <div class="legend"><span><i style="background:#3874ff"></i>Visits</span><span><i style="background:#E85D4A"></i>New users</span><span><i style="background:#25a36f"></i>Chats</span></div></div>
+  const h=v=>Math.max(2,Math.round(v/max*168));
+  return `<div class="legend" style="justify-content:flex-end;margin-bottom:6px"><span><i style="background:#3874ff"></i>Visits</span><span><i style="background:#E85D4A"></i>New users</span><span><i style="background:#25a36f"></i>Chats</span></div>
     <div class="bars">${rows.map(r=>`<div class="bargroup"><div class="barset">
       <i title="${r.date} visits: ${r.visits}" style="height:${h(r.visits)}px;background:#3874ff"></i>
       <i title="${r.date} new users: ${r.users}" style="height:${h(r.users)}px;background:#E85D4A"></i>
       <i title="${r.date} chats: ${r.chats}" style="height:${h(r.chats)}px;background:#25a36f"></i></div>
-      <span class="barlab">${esc(r.label)}</span></div>`).join('')}</div></div>`;
+      <span class="barlab">${esc(r.label)}</span></div>`).join('')}</div>`;
 }
 function aDonut(title,aLabel,aVal,bLabel,bVal){
   const total=aVal+bVal,pct=total?Math.round(aVal/total*100):0;
@@ -658,38 +731,162 @@ function aTopicBars(limit){
     <div class="topicbar"><i style="width:${Math.max(3,Math.round((t.score||0)/max*100))}%"></i></div>
     <span class="mut">${t.chats} chats · ${t.messages} msgs</span></div>`).join('')||'<p class="mut">No topic data yet</p>';
 }
+function aSourceBars(){
+  const rows=adminData.ov.trafficSources||[];
+  const max=Math.max(1,...rows.map(r=>r.visits+r.users));
+  const icons={Facebook:'📘',YouTube:'▶️',Google:'🔍',TikTok:'🎵',Instagram:'📸',Direct:'🧭',WhatsApp:'💬',Telegram:'✈️','X (Twitter)':'𝕏',LinkedIn:'💼'};
+  return rows.map((r,i)=>`<div style="display:grid;grid-template-columns:28px minmax(120px,1fr) minmax(90px,2fr) 130px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)">
+    <b>${i+1}</b><div><b>${icons[r.source]||'🌐'} ${esc(r.source)}</b><br><span class="mut">${r.users} users · ${r.online} online</span></div>
+    <div class="topicbar"><i style="width:${Math.max(3,Math.round((r.visits+r.users)/max*100))}%"></i></div>
+    <span class="mut">${r.visits} visits · ${r.visitPct}%</span></div>`).join('')||'<p class="mut">No traffic data yet</p>';
+}
+function aTrafficTable(){
+  const rows=adminData.ov.trafficSources||[];
+  return `<div class="admintable"><table><tr><th>Source</th><th>Visits</th><th>Visit %</th><th>Users</th><th>Registered</th><th>Guests</th><th>Online</th><th>Chats</th></tr>
+  ${rows.map(r=>`<tr><td><b>${esc(r.source)}</b></td><td>${r.visits}</td><td>${r.visitPct}%</td><td>${r.users} (${r.userPct}%)</td><td>${r.registered}</td><td>${r.guests}</td><td>${r.online}</td><td>${r.chats}</td></tr>`).join('')||'<tr><td colspan="8" class="mut">No traffic data yet</td></tr>'}</table></div>`;
+}
 function adminOverview(){
   const ov=adminData.ov;
-  return `<div class="kpigrid">
+  const stat=(label,value,sub,color)=>`<div class="phx-stat"><small>${label}</small><b>${value}</b><div class="delta" style="color:${color||'#25b003'}">${sub}</div></div>`;
+  return `<div class="phx-head"><div><h1>Meet the People Dashboard</h1><p>Here's what's going on at your platform right now</p></div>
+    <div class="phx-status">
+      <div><b>${ov.liveChats} live chats</b><small>Talking right now</small></div>
+      <div><b>${ov.online} online</b><small>${ov.onlineRegistered} registered · ${ov.onlineGuests} guests</small></div>
+      <div><b>${ov.reportsOpen} open reports</b><small>${ov.pendingVerification||0} pending verification</small></div>
+    </div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Total activity</h3><span class="sub2">Visits, new users and chats across all channels — last 14 days</span></div></div>
+    <div class="phx-biggrid">
+      <div>${stat('Total users',ov.users,'+'+(ov.newUsersToday||0)+' today')}
+        ${stat('Total visits',ov.visits||0,(ov.visitsToday||0)+' today','#3874ff')}
+        ${stat('Messages',ov.totalMessages||0,(ov.messagesToday||0)+' today','#e5780b')}
+        ${stat('Total chat time',aFmtMins(ov.totalChatMinutes),'Average '+aFmtMins(ov.averageChatMinutes),'#0097eb')}</div>
+      <div>${aActivityChart()}</div>
+      <div class="phx-side">${stat('Verified users',ov.verified||0,(ov.pendingVerification||0)+' pending')}
+        ${stat('Pitch cards',ov.pitches,ov.waitlist+' on waitlist','#3874ff')}
+        ${stat('Categories',ov.categories,'Unlimited','#e5780b')}
+        ${stat('Chats total',ov.chats,(ov.chatsToday||0)+' today','#0097eb')}</div>
+    </div></div>
+  <div class="kpigrid">
     ${aKpi('👀',ov.visits||0,'Total visits',(ov.visitsToday||0)+' today')}
     ${aKpi('👥',ov.users,'Total users',(ov.newUsersToday||0)+' new today')}
     ${aKpi('🟢',ov.online,'Online now',ov.onlineRegistered+' registered · '+ov.onlineGuests+' guests')}
     ${aKpi('💬',ov.liveChats,'Live chats',ov.chats+' total · '+(ov.chatsToday||0)+' today')}
-    ${aKpi('✉️',ov.totalMessages||0,'Messages',(ov.messagesToday||0)+' today')}
-    ${aKpi('⏱️',aFmtMins(ov.totalChatMinutes),'Total chat time','Average '+aFmtMins(ov.averageChatMinutes))}
     ${aKpi('✅',ov.verified||0,'Verified users',(ov.pendingVerification||0)+' pending verification')}
-    ${aKpi('💡',ov.pitches,'Pitch cards',ov.waitlist+' on waitlist')}
     ${aKpi('🚩',ov.reportsOpen,'Open reports',ov.reports+' total reports')}
-    ${aKpi('🗂️',ov.categories,'Categories','Unlimited — add from Categories')}
   </div>
-  <div class="chartgrid"><div>${aActivityChart()}</div>
-    <div class="panel"><div class="panelhead"><div><h3>Top topics</h3><span class="mut">What people come for most</span></div><div class="sp"></div>
-    <button class="btn sm ghost" onclick="adminSection('topics')">View all</button></div>${aTopicBars(6)}</div></div>
+  <div class="chartgrid">
+    <div class="panel"><div class="panelhead"><div><h3>Traffic sources</h3><span class="sub2">Where visitors came from — Facebook, YouTube, Google, Direct…</span></div></div>${aSourceBars()}</div>
+    <div class="panel"><div class="panelhead"><div><h3>Top topics</h3><span class="sub2">What people come for most</span></div><div class="sp"></div>
+    <button class="btn sm ghost" onclick="adminSection('topics')">View all</button></div>${aTopicBars(6)}</div>
+  </div>
+  <div class="panel"><div class="panelhead"><div><h3>Traffic by source</h3><span class="sub2">Visits and users from each source</span></div></div>${aTrafficTable()}</div>
   <div class="chartgrid2">
     ${aDonut('Users by scope','Bangladesh',ov.bangladeshUsers||0,'Global',ov.globalUsers||0)}
     ${aDonut('Registered vs guests','Registered',ov.registered,'Guests',ov.guests||0)}
     ${aDonut('Chat mode','Public',ov.publicChats||0,'Hidden',ov.hiddenChats||0)}
   </div>
-  <div class="chartgrid2">
-    <div class="panel"><div class="panelhead"><h3>Recent conversations</h3><div class="sp"></div><button class="btn sm ghost" onclick="adminSection('chats')">View all</button></div>
-      ${adminData.chats.slice(0,5).map(c=>`<p><span class="dot ${c.active?'on':''}"></span> <b>${esc(c.a)} ↔ ${esc(c.b)}</b><br>
-      <span class="mut">${esc(c.category)} · ${esc(c.mode)} · ${aFmtMins(c.durationMinutes)} · ${c.messageCount} messages</span>
-      <button class="btn sm ghost" onclick="adminOpenChat('${c.id}')">View</button></p>`).join('')||'<p class="mut">No conversations yet</p>'}</div>
-    <div class="panel"><div class="panelhead"><h3>Recent users</h3><div class="sp"></div><button class="btn sm ghost" onclick="adminSection('users')">View all</button></div>
-      ${adminData.users.slice(0,5).map(u=>`<p><span class="dot ${u.online?'on':''}"></span> <b>${esc(u.name)}</b> ${aBadge(u.type,u.guest?'grey':'green')}<br>
+  <div class="chartgrid">
+    <div class="panel"><div class="panelhead"><div><h3>Growth — this week vs last week</h3><span class="sub2">Actual chats and messages, last 7 days against the 7 days before</span></div></div>
+      ${(()=>{const r=ov.series14||[],a=r.slice(0,7),b=r.slice(7);
+        const sum=(x,k)=>x.reduce((n,y)=>n+(y[k]||0),0);
+        const row=(label,k,color)=>{const last=sum(a,k),now=sum(b,k),pct=last?Math.round((now-last)/last*100):(now?100:0);
+          return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between"><span>${label}</span>
+          <b>${now} <span style="color:${pct>=0?'#25b003':'#fa3e3e'}">${pct>=0?'+':''}${pct}%</span></b></div>
+          <div class="topicbar" style="margin-top:8px"><i style="width:${Math.min(100,last?now/Math.max(now,last)*100:(now?100:3))}%;background:${color}"></i></div>
+          <span class="mut">Previous 7 days: ${last}</span></div>`};
+        return row('Chats','chats','#3874ff')+row('Messages','messages','#E85D4A')+row('New users','users','#25a36f')+row('Visits','visits','#0097eb')})()}
+    </div>
+    <div class="panel"><div class="panelhead"><div><h3>Returning people rate</h3><span class="sub2">People who came back for more than one talk</span></div></div>
+      ${(()=>{const us=adminData.users,talked=us.filter(u=>u.chatCount>0),back=us.filter(u=>u.chatCount>1);
+        const pct=talked.length?Math.round(back.length/talked.length*100):0;
+        return `<div class="donutwrap"><div class="donut" style="background:conic-gradient(#3874ff 0 ${pct}%,#273449 ${pct}% 100%)"><div>${pct}%<br><span class="mut">returning</span></div></div>
+        <div><p><b>${back.length}</b> people talked more than once</p><p class="mut">${talked.length} people talked at least once · ${us.length} total users</p>
+        <p class="mut">Male ${ov.maleUsers||0} · Female ${ov.femaleUsers||0} · Not set ${ov.genderNotSet||0}</p>
+        <p class="mut">🎧 ${ov.audioCalls||0} audio calls · 📹 ${ov.videoCalls||0} video calls · ${aFmtMins(ov.callMinutes||0)} call time</p></div></div>`})()}
+    </div>
+  </div>
+  <div class="chartgrid">
+    <div class="panel"><div class="panelhead"><div><h3>Recent conversations</h3><span class="sub2">Latest chats on the platform</span></div><div class="sp"></div><button class="btn sm ghost" onclick="adminSection('chats')">View all</button></div>
+      <div class="admintable"><table><tr><th>Conversation</th><th>Topic</th><th>Mode</th><th>Duration</th><th>Messages</th><th></th></tr>
+      ${adminData.chats.slice(0,6).map(c=>`<tr><td><span class="dot ${c.active?'on':''}"></span> <b>${esc(c.a)} ↔ ${esc(c.b)}</b></td><td>${esc(c.category)}</td>
+        <td>${aBadge(c.mode,c.mode==='Hidden'?'amber':'green')}</td><td>${aFmtMins(c.durationMinutes)}</td><td>${c.messageCount}</td>
+        <td><button class="btn sm ghost" onclick="adminOpenChat('${c.id}')">View</button></td></tr>`).join('')||'<tr><td colspan="6" class="mut">No conversations yet</td></tr>'}</table></div></div>
+    <div class="panel"><div class="panelhead"><div><h3>Recent users</h3><span class="sub2">Newest people who joined</span></div><div class="sp"></div><button class="btn sm ghost" onclick="adminSection('users')">View all</button></div>
+      ${adminData.users.slice(0,6).map(u=>`<p style="padding:7px 0;border-bottom:1px solid var(--line);margin:0"><span class="dot ${u.online?'on':''}"></span> <b>${esc(u.name)}</b> ${aBadge(u.type,u.guest?'grey':'green')} ${aBadge(u.source||'Direct')}<br>
       <span class="mut">${esc((u.categoryNames||[]).join(', ')||'No category')} · joined ${aFmtDate(u.joinedAt)}</span>
       <button class="btn sm ghost" onclick="adminOpenUser('${u.id}')">View</button></p>`).join('')||'<p class="mut">No users yet</p>'}</div>
   </div>`;
+}
+async function adminAnalyticsCategory(cid){
+  adminState.analyticsCategory=cid;
+  try{const r=await fetch('/api/admin/analytics?category='+encodeURIComponent(cid),{headers:{Authorization:'Bearer '+adminToken}});
+    adminData.analytics=await r.json();}catch(e){toast(e.message)}
+  renderAdminShell();
+}
+function aMiniBars(rows,keys,colors){
+  const max=Math.max(1,...rows.flatMap(r=>keys.map(k=>r[k]||0)));
+  const h=v=>Math.max(2,Math.round(v/max*140));
+  return `<div class="bars" style="height:180px">${rows.map(r=>`<div class="bargroup"><div class="barset" style="height:140px">
+    ${keys.map((k,i)=>`<i title="${r.date} ${k}: ${r[k]||0}" style="height:${h(r[k]||0)}px;background:${colors[i]}"></i>`).join('')}</div>
+    <span class="barlab">${esc(r.label)}</span></div>`).join('')}</div>`;
+}
+function adminAnalytics(){
+  const an=adminData.analytics||{selected:{},categories:[]},d=an.selected||{};
+  const g=d.gender||{male:0,female:0,other:0,notSet:0};
+  const opts=[['all','🌐 All categories'],...(adminData.categories||[]).map(c=>[c.id,(c.icon||'')+' '+c.name])];
+  return `<div class="panel"><div class="panelhead"><div><h3>${esc(d.icon||'')} ${esc(d.category||'')}</h3>
+    <span class="sub2">Pick any category to see its talks, people, duration and calls in detail</span></div><div class="sp"></div>
+    <div class="filters"><select onchange="adminAnalyticsCategory(this.value)" style="min-width:260px">
+      ${opts.map(([v,l])=>`<option value="${v}" ${adminState.analyticsCategory===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div></div>
+    <div class="kpigrid" style="grid-template-columns:repeat(4,1fr)">
+      ${aKpi('💬',d.chats||0,'Talks / meets',(d.liveChats||0)+' live · '+(d.endedChats||0)+' ended')}
+      ${aKpi('👥',d.participants||0,'People who talked',(d.interestedUsers||0)+' interested · '+(d.online||0)+' online')}
+      ${aKpi('⏱️',aFmtMins(d.totalChatMinutes||0),'Total duration','Average '+aFmtMins(d.averageChatMinutes||0)+' per talk')}
+      ${aKpi('✉️',d.messages||0,'Messages',(d.publicChats||0)+' public · '+(d.hiddenChats||0)+' hidden talks')}
+      ${aKpi('♂️',g.male,'Male',g.female+' female')}
+      ${aKpi('♀️',g.female,'Female',g.other+' other · '+g.notSet+' not set')}
+      ${aKpi('🎧',(d.audioCalls||{}).count||0,'Audio calls',((d.audioCalls||{}).accepted||0)+' accepted · '+aFmtMins((d.audioCalls||{}).minutes||0))}
+      ${aKpi('📹',(d.videoCalls||{}).count||0,'Video calls',((d.videoCalls||{}).accepted||0)+' accepted · '+aFmtMins((d.videoCalls||{}).minutes||0))}
+    </div></div>
+  <div class="chartgrid">
+    <div class="panel"><div class="panelhead"><div><h3>Daily activity — ${esc(d.category||'')}</h3><span class="sub2">Chats, messages and calls, last 14 days</span></div><div class="sp"></div>
+      <div class="legend"><span><i style="background:#3874ff"></i>Chats</span><span><i style="background:#E85D4A"></i>Messages</span><span><i style="background:#25a36f"></i>Calls</span></div></div>
+      ${aMiniBars(d.series14||[],['chats','messages','calls'],['#3874ff','#E85D4A','#25a36f'])}</div>
+    <div class="panel"><div class="panelhead"><div><h3>What type of talk</h3><span class="sub2">Roles of people in these talks</span></div></div>
+      ${(d.roles||[]).map(r=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(r.role)}</span><b>${r.count}</b></div>`).join('')||'<p class="mut">No talks yet</p>'}
+      <p class="mut" style="margin-top:12px">${d.pitches||0} pitch cards · ${d.waitlist||0} on waitlist · ${d.registered||0} registered · ${d.guests||0} guests</p></div>
+  </div>
+  <div class="chartgrid2">
+    ${aDonut('Male vs female','Male',g.male,'Female',g.female)}
+    ${aDonut('Audio vs video calls','Audio',(d.audioCalls||{}).count||0,'Video',(d.videoCalls||{}).count||0)}
+    ${aDonut('Public vs hidden talks','Public',d.publicChats||0,'Hidden',d.hiddenChats||0)}
+  </div>
+  <div class="panel"><div class="panelhead"><div><h3>Top contributors</h3><span class="sub2">Most active people in ${esc(d.category||'')} — messages, talks and pitch cards</span></div></div>
+    <div class="admintable"><table><tr><th>#</th><th>Person</th><th>Type</th><th>Gender</th><th>Role</th><th>Source</th><th>Messages</th><th>Talks</th><th>Pitch cards</th><th>Chat time</th><th></th></tr>
+    ${(d.topContributors||[]).map((r,i)=>`<tr><td><b>${i+1}</b></td><td><b>${esc(r.name)}</b></td><td>${aBadge(r.type,r.type==='Guest'?'grey':'green')}</td>
+      <td>${esc(r.gender)}</td><td>${esc(r.role||'—')}</td><td>${aBadge(r.source)}</td><td><b>${r.messages}</b></td><td>${r.chats}</td><td>${r.pitches}</td>
+      <td>${aFmtMins(r.chatMinutes)}</td><td><button class="btn sm ghost" onclick="adminOpenUser('${r.userId}')">View</button></td></tr>`).join('')||'<tr><td colspan="11" class="mut">No contributors yet</td></tr>'}</table></div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Recent talks — who talked with whom</h3><span class="sub2">Click Full history to see who said what, message by message</span></div></div>
+    <div class="admintable"><table><tr><th>Who ↔ whom</th><th>Type / role</th><th>Mode</th><th>Started</th><th>Duration</th><th>Messages</th><th>Last said</th><th></th></tr>
+    ${(d.recentTalks||[]).map(c=>`<tr><td><b>${esc(c.a)} ↔ ${esc(c.b)}</b><br><span class="mut">${esc(c.category)} · ${esc(c.scopeLabel)} · ${esc(c.status)}</span></td>
+      <td>${esc(c.aType)}${c.aRole?' · '+esc(c.aRole):''}<br>${esc(c.bType)}${c.bRole?' · '+esc(c.bRole):''}</td>
+      <td>${aBadge(c.mode,c.mode==='Hidden'?'amber':'green')}</td><td>${aFmtDate(c.startedAt)}</td><td><b>${aFmtMins(c.durationMinutes)}</b></td><td>${c.messageCount}</td>
+      <td style="max-width:280px">${(c.lastMessages||[]).map(m=>`<div class="mut"><b>${esc(m.sender)}:</b> ${esc(m.text)}</div>`).join('')||'<span class="mut">—</span>'}</td>
+      <td><button class="btn sm" onclick="adminOpenChat('${c.id}')">Full history</button></td></tr>`).join('')||'<tr><td colspan="8" class="mut">No talks in this category yet</td></tr>'}</table></div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Every category compared</h3><span class="sub2">Click a category to open its detail above</span></div></div>
+    <div class="admintable"><table><tr><th>Category</th><th>Talks</th><th>Live</th><th>People</th><th>Male</th><th>Female</th><th>Messages</th><th>Duration</th><th>Audio</th><th>Video</th><th></th></tr>
+    ${(an.categories||[]).map(c=>`<tr><td><b>${esc(c.icon||'')} ${esc(c.category)}</b></td><td>${c.chats}</td><td>${c.liveChats}</td><td>${c.participants}</td>
+      <td>${(c.gender||{}).male||0}</td><td>${(c.gender||{}).female||0}</td><td>${c.messages}</td><td>${aFmtMins(c.totalChatMinutes)}</td>
+      <td>${(c.audioCalls||{}).count||0}</td><td>${(c.videoCalls||{}).count||0}</td>
+      <td><button class="btn sm ghost" onclick="adminAnalyticsCategory('${c.categoryId}')">Detail</button></td></tr>`).join('')}</table></div></div>`;
+}
+function adminTraffic(){
+  const ov=adminData.ov,rows=ov.trafficSources||[];
+  const top=rows[0]||{source:'Direct',visits:0},second=rows[1]||{source:'—',visits:0};
+  return `<div class="panel"><div class="panelhead"><div><h3>Total activity</h3><span class="sub2">Visits, new users and chats — last 14 days</span></div></div>${aActivityChart()}</div>
+  <div class="chartgrid"><div class="panel"><div class="panelhead"><div><h3>Traffic sources</h3><span class="sub2">Ranked by visits + users</span></div></div>${aSourceBars()}</div>
+  ${aDonut('Top two sources',top.source,top.visits,second.source,second.visits)}</div>
+  <div class="panel"><div class="panelhead"><div><h3>Traffic by source</h3><span class="sub2">Share links with ?utm_source=facebook (or youtube/google/tiktok) to track campaigns exactly</span></div></div>${aTrafficTable()}</div>`;
 }
 function aFilteredUsers(){
   const q=adminState.q;
@@ -700,7 +897,8 @@ function aFilteredUsers(){
     if(adminState.userScope!=='all'&&u.scope!==adminState.userScope)return false;
     if(adminState.userVerified==='verified'&&(u.guest||!u.emailVerified))return false;
     if(adminState.userVerified==='unverified'&&(u.guest||u.emailVerified))return false;
-    if(q&&![u.name,u.email,u.phone,u.role,u.type,u.scopeLabel,...(u.categoryNames||[])].join(' ').toLowerCase().includes(q))return false;
+    if(adminState.userGender!=='all'&&(u.gender||'')!==adminState.userGender)return false;
+    if(q&&![u.name,u.email,u.phone,u.role,u.type,u.scopeLabel,u.source||'',...(u.categoryNames||[])].join(' ').toLowerCase().includes(q))return false;
     return true;
   });
 }
@@ -714,16 +912,18 @@ function adminUsers(){
         ${[['all','All scopes'],['BD','Bangladesh'],['GLOBAL','Global']].map(([v,l])=>`<option value="${v}" ${adminState.userScope===v?'selected':''}>${l}</option>`).join('')}</select>
       <select onchange="adminFilter('userVerified',this.value)">
         ${[['all','All verification'],['verified','Verified'],['unverified','Unverified']].map(([v,l])=>`<option value="${v}" ${adminState.userVerified===v?'selected':''}>${l}</option>`).join('')}</select>
+      <select onchange="adminFilter('userGender',this.value)">
+        ${[['all','All genders'],['male','Male'],['female','Female'],['other','Other'],['','Not set']].map(([v,l])=>`<option value="${v}" ${adminState.userGender===v?'selected':''}>${l}</option>`).join('')}</select>
       <select onchange="adminFilter('perPage',Number(this.value))">
         ${[10,20,50].map(n=>`<option value="${n}" ${adminState.perPage===n?'selected':''}>${n} / page</option>`).join('')}</select>
     </div></div>
-    <div class="admintable"><table><tr><th>User</th><th>Type</th><th>Contact (admin only)</th><th>Category / role</th><th>Verified</th><th>Scope</th><th>Joined</th><th>Chats / time</th><th>Actions</th></tr>
+    <div class="admintable"><table><tr><th>User</th><th>Type</th><th>Gender</th><th>Contact (admin only)</th><th>Category / role</th><th>Verified</th><th>Scope</th><th>Source</th><th>Joined</th><th>Chats / time</th><th>Actions</th></tr>
     ${pg.rows.map(u=>`<tr><td><span class="dot ${u.online?'on':''}"></span> <b>${esc(u.name)}</b>${u.banned?' '+aBadge('Banned','coral'):''}<br><span class="mut">${u.online?'Online now':'Offline'} · last seen ${aFmtDate(u.lastSeen)}</span></td>
-      <td>${aBadge(u.type,u.guest?'grey':'green')}${u.helper?'<br>'+aBadge('Helper'):''}</td>
+      <td>${aBadge(u.type,u.guest?'grey':'green')}${u.helper?'<br>'+aBadge('Helper'):''}</td><td>${esc(u.genderLabel||'Not set')}</td>
       <td>${esc(u.phone||'—')}<br>${esc(u.email||'—')}</td>
       <td>${(u.categoryNames||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')||'<span class="mut">No category</span>'}${u.role?`<br><span class="mut">${esc(u.role)}</span>`:''}</td>
       <td>${aBadge(u.verifiedStatus,u.guest?'grey':(u.emailVerified?'green':'amber'))}</td><td>${esc(u.scopeLabel)}</td>
-      <td>${aFmtDate(u.joinedAt)}</td><td><b>${u.chatCount}</b> chats<br>${aFmtMins(u.totalChatMinutes)}<br><span class="mut">${u.liveChatCount} live · ${u.messagesSent} sent</span></td>
+      <td>${aBadge(u.source||'Direct')}</td><td>${aFmtDate(u.joinedAt)}</td><td><b>${u.chatCount}</b> chats<br>${aFmtMins(u.totalChatMinutes)}<br><span class="mut">${u.liveChatCount} live · ${u.messagesSent} sent</span></td>
       <td><button class="btn sm" onclick="adminOpenUser('${u.id}')">View</button>
       ${u.guest?'':`<button class="btn sm ghost" onclick="adminResetPassword('${u.id}')">Reset password</button>`}
       <button class="btn sm ghost" onclick="adminBadge('${u.id}')">Badge</button>
@@ -845,6 +1045,9 @@ async function adminOpenUser(uid){
         <dt>Email (admin only)</dt><dd>${esc(u.email||'—')}</dd>
         <dt>Phone (admin only)</dt><dd>${esc(u.phone||'—')}</dd>
         <dt>Verified</dt><dd>${esc(u.verifiedStatus)}</dd>
+        <dt>Gender</dt><dd>${esc(u.genderLabel||'Not set')}</dd>
+        <dt>Came from</dt><dd>${aBadge(u.source||'Direct')}${u.utmCampaign?' · campaign: '+esc(u.utmCampaign):''}${u.utmMedium?' · medium: '+esc(u.utmMedium):''}</dd>
+        <dt>Referrer</dt><dd>${esc(u.referrer||'— (direct / no referrer)')}</dd>
         <dt>Categories</dt><dd>${(u.categoryNames||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')||'—'}</dd>
         <dt>Helper / badge</dt><dd>${u.helper?'Helper':'Not helper'}${u.badge?' · '+esc(u.badge):''}</dd>
         <dt>Joined</dt><dd>${aFmtDate(u.joinedAt)}</dd>
@@ -929,6 +1132,6 @@ async function adminResend(uid){
   const j=await r.json();if(!r.ok)return toast(j.error);
   toast(j.sent?'Verification email resent':'New code/link ready below (SMTP off)');route()}
 window.addEventListener('hashchange',route);
-(async()=>{paintScope();cats=(await api('/api/categories')).categories;await loadMe();route();try{if(!sessionStorage.getItem('mtp_visit')){sessionStorage.setItem('mtp_visit','1');api('/api/visit',{path:location.hash||'#/',scope,referrer:document.referrer||''}).catch(()=>{})}}catch{}})();
+(async()=>{paintScope();cats=(await api('/api/categories')).categories;await loadMe();route();try{if(!sessionStorage.getItem('mtp_visit')){sessionStorage.setItem('mtp_visit','1');api('/api/visit',{path:location.hash||'#/',scope,sourceInfo:sourceInfo()}).catch(()=>{})}}catch{}})();
 </script>
 </body></html>
