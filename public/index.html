@@ -208,6 +208,14 @@ footer{padding:42px 22px 26px}footer h4{color:#fff;margin:0 0 12px}footer .flink
 .partnerlogo{font-size:34px;font-weight:900;letter-spacing:.02em;color:#fff}.partnerlogo img{max-height:72px;max-width:280px;object-fit:contain;background:#fff;border-radius:10px;padding:8px}
 .partnerdots{display:flex;gap:7px;justify-content:center;margin-top:14px}.partnerdots button{width:9px;height:9px;border-radius:50%;border:0;background:#475569;padding:0}.partnerdots button.on{background:#3874ff}
 @media(max-width:800px){.footgrid{grid-template-columns:1fr 1fr}}
+
+.adminside .sub{margin-top:16px;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.actionstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:14px 0}
+.actioncard{background:#1e293b;border:1px solid #2a3348;border-left:4px solid #f59e0b;border-radius:12px;padding:14px;cursor:pointer}
+.actioncard b{font-size:24px}.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:750}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:99px;padding:7px 13px}
+.tabs button.on{background:#3874ff;color:#fff}
+@media(max-width:900px){.adminnav{flex-wrap:nowrap}.kpigrid{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header>
   <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
@@ -215,7 +223,7 @@ footer{padding:42px 22px 26px}footer h4{color:#fff;margin:0 0 12px}footer .flink
   <nav>
     <a href="#/discover">Discover</a><a href="#/categories">Categories</a><a href="#/business">💼 Business</a><a href="#/people">People</a>
     <a href="#/live">⚡ Live Chat</a><a href="#/pitches">Pitch Cards</a><a href="#/sessions">Sessions & Events</a><a href="#/ai">🤖 AI Consultant</a>
-    <a href="#/chats">My Chats</a><a href="#/favorites">Favorites</a><a href="#/notifications">🔔 <span id="ncount"></span></a>
+    <a href="#/marketplace">Marketplace</a><a href="#/courses">Courses</a><a href="#/account">My Account</a><a href="#/chats">My Chats</a><a href="#/favorites">Favorites</a><a href="#/notifications">🔔 <span id="ncount"></span></a>
   </nav><div class="sp"></div>
   <div class="scope"><button id="scBD" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button id="scGL" onclick="setScope('GLOBAL')">🌍 Global</button></div>
   <span id="authbtns"></span>
@@ -271,10 +279,10 @@ function paintAuth(){
 }
 function logout(){token='';me=null;localStorage.removeItem('mtp_token');paintAuth();location.hash='#/'}
 async function loadMe(){ if(!token){me=null;paintAuth();return} try{me=(await api('/api/me')).me}catch{token='';me=null;localStorage.removeItem('mtp_token')} paintAuth(); }
-function sourceInfo(){try{const saved=JSON.parse(localStorage.getItem('mtp_source')||'null');if(saved)return saved;
+function sourceInfo(){try{const saved=JSON.parse(localStorage.getItem('mtp_source')||'null');if(saved){saved.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||saved.timezone||'';return saved}
   const q=new URLSearchParams(location.search);const hq=location.hash.includes('?')?new URLSearchParams(location.hash.split('?')[1]):new URLSearchParams();
   const g=k=>q.get(k)||hq.get(k)||'';
-  const info={referrer:document.referrer||'',utmSource:g('utm_source'),utmMedium:g('utm_medium'),utmCampaign:g('utm_campaign')};
+  const info={referrer:document.referrer||'',utmSource:g('utm_source'),utmMedium:g('utm_medium'),utmCampaign:g('utm_campaign'),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||''};
   localStorage.setItem('mtp_source',JSON.stringify(info));return info}catch{return{referrer:document.referrer||''}}}
 async function ensureGuest(){ if(me) return me; const j=await api('/api/guest',{scope,sourceInfo:sourceInfo()}); token=j.token;localStorage.setItem('mtp_token',token); await loadMe(); return me; }
 const catName=id=>{const c=cats.find(x=>x.id===id);return c?c.icon+' '+c.name:id};
@@ -403,7 +411,7 @@ async function route(){
     <p><button class="btn ghost sm" onclick="reportUser('${j.user.id}')">🚩 Report</button> <button class="btn ghost sm" onclick="blockUser('${j.user.id}')">⛔ Block</button></p>`;
   }
   else if(h==='register'){
-    const settings=(await api('/api/settings').catch(()=>({settings:{photoUpload:true}}))).settings;
+    const settings=(await api('/api/settings').catch(()=>({settings:{photoUpload:true}}))).settings;window._regFields=settings.registrationFields||[];window._showField=f=>!window._regFields.length||window._regFields.includes(f);
     app.innerHTML=`<div class="form"><h2>Create account</h2><p class="mut">Name is public. Phone & email are admin-only. <b>Login + email verification required for chat.</b></p>
     <label>I am a</label><div class="row"><label><input type="radio" name="r_type" value="seeker" checked style="width:auto"> 🔎 Seeker — I am looking for co-founder / course / mentor / help</label>
     <label><input type="radio" name="r_type" value="provider" style="width:auto"> 🎁 Provider — I give knowledge / skill / mentoring</label></div>
@@ -451,7 +459,7 @@ async function route(){
     <p><label><input type="checkbox" id="s_hidden" ${me.acceptHidden?'checked':''} style="width:auto" onchange="saveHidden(this.checked)"> 🕶 Hidden mode — accept hidden/anonymous requests</label></p>
     ${!me.guest?`<p>Email: <b>${esc(me.email||'')}</b> — ${me.emailVerified?'✅ verified':'❌ not verified · <a href="#/verify">Verify now</a>'}</p>`:''}
     <p>Blocked users: ${(me.blocked||[]).length}</p>
-    <p><button class="btn ghost" onclick="toast('Use Forgot password on Login page to change password')">Change password</button></p>
+    <label>Current password</label><input id="cp_cur" type="password"><label>New password</label><input id="cp_new" type="password"><p><button class="btn ghost" onclick="changePassword()">Change password</button></p>
     <p><button class="btn ghost" onclick="showModal('<h3>Delete account?</h3><p>Contact admin from the Contact page to delete your account and data.</p><p><button class=btn onclick=\'closeModal();location.hash=&quot;#/contact&quot;\'>Contact admin</button> <button class=&quot;btn ghost&quot; onclick=closeModal()>Cancel</button></p>')">Delete account</button></p></div>`;
   }
   else if(h==='chats'){
@@ -488,9 +496,45 @@ async function route(){
     app.innerHTML=`<h2>Notifications</h2>${j.notifications.map(n=>`<div class="card" style="margin:8px 0">${n.read?'':'🔵 '}${esc(n.text)}<p class="mut">${new Date(n.at).toLocaleString()}</p></div>`).join('')||'<div class="card">Nothing yet.</div>'}`;
     api('/api/notifications-read',{}).then(loadMe);
   }
+  else if(h==='account'){if(!requireLogin())return;const j=await api('/api/my-account');const w=j.wallet;
+    app.innerHTML=`<h2>👤 My Account</h2><p class="mut">${esc(j.me.name)} · ${esc(j.me.accountType)} · ${esc(j.me.membership.plan)} · ⭐ ${j.me.points||0} points · 🔥 ${j.me.streak||0} streak</p>
+    <div class="grid"><div class="card"><h3>Wallet</h3><p>Available: <b>${w.available} BDT</b></p><p class="mut">Payable ${w.payable} · Paid out ${w.paidOut} · Pending payout ${w.pendingPayout}</p>
+    <label>Payout amount</label><input id="po_amt" type="number"><label>Method</label><select id="po_method"><option>bKash</option><option>Nagad</option><option>Bank</option></select><label>Number / account</label><input id="po_det"><p><button class="btn sm" onclick="requestPayout()">Request payout</button></p></div>
+    <div class="card"><h3>Verification</h3><p>${Object.entries(j.me.verifications||{}).map(([k,v])=>k+': '+(v?'✅':'—')).join(' · ')||'Email only'}</p>
+    <label>Type</label><select id="vf_type"><option value="identity">Identity</option><option value="business">Business</option><option value="credential">Professional credential</option><option value="phone">Phone</option><option value="address">Address</option></select>
+    <label>Detail / evidence</label><textarea id="vf_detail"></textarea><label>Document name</label><input id="vf_doc"><p><button class="btn sm" onclick="applyVerification()">Apply for verification</button></p>
+    ${j.verifications.map(v=>`<p>${esc(v.type)} · <b>${esc(v.status)}</b></p>`).join('')}</div>
+    <div class="card"><h3>Support</h3><label>Subject</label><input id="tk_sub"><label>Message</label><textarea id="tk_msg"></textarea><p><button class="btn sm" onclick="createTicket()">Open support ticket</button></p>
+    ${j.tickets.map(t=>`<p>${esc(t.subject)} · <b>${esc(t.status)}</b></p>`).join('')}</div></div>
+    <h3>My orders / listings</h3><div class="grid">${j.orders.map(o=>`<div class="card"><b>${esc(o.title)}</b><p>${o.total} BDT · ${esc(o.status)} · ${esc(o.fulfillmentStatus||'')}</p><button class="btn sm ghost" onclick="reviewTarget('order','${o.id}','${esc(o.title)}')">Review</button> <button class="btn sm ghost" onclick="disputeTarget('order','${o.id}')">Dispute</button></div>`).join('')||'<div class="card">No orders yet. <a href="#/marketplace">Marketplace</a></div>'}
+    ${j.listings.map(o=>`<div class="card"><b>${esc(o.title)}</b><p>Selling · ${o.price} BDT · stock ${o.stock} · ${esc(o.status)}</p></div>`).join('')}</div>
+    <h3>My sessions / courses</h3><div class="grid">${j.bookings.map(b=>`<div class="card"><b>${esc(b.title)}</b><p>${esc(b.date)} ${esc(b.time)} · ${esc(b.mentor||'')} · ${esc(b.status)}</p></div>`).join('')}${j.enrollments.map(e=>`<div class="card"><b>${esc(e.title)}</b><p>Course · ${esc(e.status)}</p></div>`).join('')||''}</div>
+    <h3>Invoices & payments</h3>${j.invoices.map(i=>`<div class="card" style="margin:8px 0"><b>${esc(i.number)}</b> ${esc(i.title)} · ${i.amount} BDT · commission ${i.commission} BDT</div>`).join('')||'<p class="mut">No invoices yet.</p>'}
+    ${j.payments.map(x=>`<div class="card" style="margin:8px 0">${esc(x.title)} · ${x.amount} ${esc(x.currency)} · <b>${esc(x.status)}</b> <span class="mut">manual payment record</span></div>`).join('')}
+    <h3>Ledger</h3>${w.entries.map(e=>`<div class="card" style="margin:8px 0">${esc(e.type)} · ${e.amount} BDT · ${esc(e.detail)}</div>`).join('')||'<p class="mut">No ledger entries yet.</p>'}
+    <p><a href="#/profile"><button class="btn ghost">Profile</button></a> <a href="#/my-pitches"><button class="btn ghost">My Pitch Cards</button></a> <a href="#/favorites"><button class="btn ghost">Favorites</button></a> <a href="#/invite"><button class="btn ghost">Invite</button></a></p>`;}
+  else if(h==='courses'){const j=await api('/api/courses');app.innerHTML=`<h2>🎓 Courses & Learning</h2><div class="grid">${j.courses.map(c=>`<div class="card"><h3>${esc(c.title)} ${c.demo?'<span class="demo">DEMO</span>':''}</h3><p>${esc(c.providerName||'')} · ${c.lessons||0} lessons</p><p><b>${c.price?c.price+' BDT':'Free'}</b></p><button class="btn sm" onclick="enrollCourse('${c.id}',${c.price})">Enroll</button></div>`).join('')||'<div class="card">No courses yet</div>'}</div>`;}
+  else if(h==='membership'){const j=await api('/api/membership-plans');const mine=me?await api('/api/my-payments').catch(()=>null):null;
+    app.innerHTML=`<h2>👑 Member Account</h2><p class="mut">Free now, Premium when you want priority matching and paid-session benefits. ${mine?'Your plan: <b>'+esc(mine.membership.plan)+'</b>'+(mine.membership.expiresAt?' until '+new Date(mine.membership.expiresAt).toLocaleDateString():''):''}</p><div class="grid">${j.plans.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><p><b>${p.price?p.price+' '+p.currency:'Free'}</b>${p.days?' / '+p.days+' days':''}</p><p>${esc(p.features)}</p><button class="btn sm" onclick="buyMembership('${p.id}',${p.price})">${p.price?'Buy membership':'Stay free'}</button></div>`).join('')}</div>
+    ${mine&&mine.payments.length?'<h3>My payments</h3>'+mine.payments.map(p=>`<div class="card">${esc(p.title)} · ${p.amount} ${esc(p.currency)} · <b>${esc(p.status)}</b></div>`).join(''):''}`;}
+  else if(h==='marketplace'||h==='store'){const j=await api('/api/products');
+    app.innerHTML=`<h2>🛒 Marketplace</h2><p class="mut">Buy services/products from providers and companies. Platform commission is shown to sellers; payment approval confirms orders.</p>
+    <p class="mut">Retail single-unit buying and Alibaba-style wholesale: MOQ, tiered quantity pricing, sample orders, lead time and Trade Assurance escrow-style protection. Seller identity/contact is never shown — contact is platform-mediated through Meet the People.</p>
+    <div class="grid">${j.products.map(p=>`<div class="card"><h3>${esc(p.title)} ${p.demo?'<span class="demo">DEMO</span>':''}</h3><p>${esc(p.detail)}</p>
+    <p><b>Retail: ${p.retailPrice??p.price} BDT</b> · Stock ${p.stock} · ${esc(p.sellerLabel||'Seller via Meet the People')}</p>
+    ${p.saleMode!=='retail'?`<p><b>Wholesale</b> · MOQ ${p.moq} pcs · Lead time ${p.leadTimeDays} days ${p.tradeAssurance?'· 🛡️ Trade Assurance':''}<br>${(p.tiers||[]).map(t=>`${t.minQty}+ pcs: <b>${t.unitPrice} BDT/pc</b>`).join(' · ')}</p>
+    <button class="btn sm ghost" onclick="bulkInquiry('${p.id}',${p.moq||1})">Bulk inquiry / quote</button> ${p.sampleAvailable?`<button class="btn sm ghost" onclick="buyProduct('${p.id}',${p.samplePrice},true)">Order sample ${p.samplePrice} BDT</button>`:''}`:''}
+    <p><button class="btn sm" onclick="buyProduct('${p.id}',${p.retailPrice??p.price})">Buy retail now</button></p></div>`).join('')||'<div class="card">No products yet</div>'}</div>
+    <div class="form"><h3>Sell on Meet the People</h3><label>Product / service title</label><input id="mp_title"><label>Detail</label><textarea id="mp_detail"></textarea><label>Price BDT</label><input id="mp_price" type="number"><label>Type</label><select id="mp_type"><option value="service">Service</option><option value="product">Product</option></select><label>Category</label><select id="mp_cat">${cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>Stock</label><input id="mp_stock" type="number" value="10"><label>SKU / variants / delivery</label><input id="mp_sku" placeholder="SKU"><input id="mp_var" placeholder="Variants or packages"><label>Sale mode</label><select id="mp_mode"><option value="retail">Retail only</option><option value="wholesale">Wholesale only</option><option value="both" selected>Retail + Wholesale</option></select>
+    <label>MOQ (minimum order quantity)</label><input id="mp_moq" type="number" value="20">
+    <label>Wholesale tiers (qty:price, comma separated)</label><input id="mp_tiers" placeholder="20:720, 50:650, 100:590">
+    <label>Sample price BDT (0 = no sample)</label><input id="mp_sample" type="number" value="0"><label>Lead time days</label><input id="mp_lead" type="number" value="5">
+    <p class="mut">Your name/company/contact will NOT be shown to buyers. Admin sees seller details; buyers contact you only through the platform.</p>
+    <p><button class="btn" onclick="sellProduct()">Submit for admin approval</button></p></div>`;}
   else if(h==='sessions'||h==='events'){
     const j=await api('/api/sessions');
-    app.innerHTML=`<h2>Sessions & Events</h2><p class="mut">Daily pitch night, mentor office hour and meetups. Demo events are labelled.</p><div class="grid">${j.sessions.map(sessionCard).join('')}</div>`;
+    app.innerHTML=`<h2>Sessions & Events</h2><p class="mut">Daily pitch night, mentor office hour and meetups. Demo events are labelled. Every card shows date, time, topic, mentor and venue/Virtual.</p><div class="grid">${j.sessions.map(sessionCard).join('')}</div>
+    <div class="form"><h3>Provider: publish a paid/free session</h3><label>Title</label><input id="av_title"><label>Topic</label><input id="av_topic"><label>Date</label><input id="av_date" type="date"><label>Time</label><input id="av_time" placeholder="21:00"><label>Price BDT (0 free)</label><input id="av_price" type="number" value="0"><label>Mode</label><select id="av_mode"><option value="virtual">Virtual</option><option value="physical">Physical</option></select><label>Venue</label><input id="av_venue"><p><button class="btn" onclick="publishSession()">Publish session</button></p></div>`;
   }
   else if(h==='ai'){
     app.innerHTML=`<h2>🤖 AI Consultant <span class="tag">AI — not a human, not a verified expert</span></h2>
@@ -501,7 +545,7 @@ async function route(){
     <p><a href="#/categories"><button class="btn alt">Meet a real person instead</button></a></p>`;
   }
 
-  else if(parts[0]==='article'){app.innerHTML=`<span class="demo">DEMO ARTICLE</span><h2>${esc(parts[1].replace(/-/g,' '))}</h2><div class="card"><p>Demo article content for owner testing. Real articles will be published here with date, author and category.</p><p>Start with a clear problem, talk to real people, validate before building, and keep your secret formula safe — hidden mode is not an NDA.</p><p><a href="#/articles">← All articles</a> · <a href="#/business">Business / Startup</a></p></div>`}
+  else if(parts[0]==='article'){try{const aj=await api('/api/article?id='+encodeURIComponent(parts[1]));const a=aj.article;app.innerHTML=`<span class="demo">${a.demo?'DEMO ARTICLE':'ARTICLE'}</span><h2>${esc(a.title)}</h2><p class="mut">${esc(a.author||'')} · ${new Date(a.at).toLocaleDateString()}</p><div class="card"><p>${esc(a.body)}</p><p><a href="#/articles">← All articles</a></p></div>`}catch(e){app.innerHTML=`<span class="demo">DEMO ARTICLE</span><h2>${esc(parts[1].replace(/-/g,' '))}</h2><div class="card"><p>Demo article content for owner testing. Real articles will be published here with date, author and category.</p><p>Start with a clear problem, talk to real people, validate before building, and keep your secret formula safe — hidden mode is not an NDA.</p><p><a href="#/articles">← All articles</a> · <a href="#/business">Business / Startup</a></p></div>`}}
   else if(['discover' ,'live','leaderboard','stories','battles','challenge','anonymous-test','district','cofounder','skill-exchange','invite','request-category','services','articles','company','collaborate'].includes(h)){
     await extraPage(h);
   }
@@ -712,8 +756,29 @@ function pitchDetails(){showModal(`<h3>What is a Pitch Card?</h3><p>A Pitch Card
 async function votePitch(id){if(!requireLogin())return;try{const j=await api('/api/pitch-vote',{id});toast('Vote counted: '+j.votes);route()}catch(e){toast(e.message)}}
 function sessionCard(x){return `<div class="card"><h3>${esc(x.title)} ${x.demo?'<span class="demo">DEMO</span>':''}</h3>
 <p>📅 ${esc(x.date)} · 🕘 ${esc(x.time)}<br>🎯 Topic: ${esc(x.topic)}<br>🌱 Mentor: <b>${esc(x.mentor)}</b><br>${x.mode==='physical'?'📍 Venue: '+esc(x.venue):'💻 Virtual'}</p>
-<p class="mut">${(x.joined||[]).length} joined</p><button class="btn sm" onclick="joinSession('${x.id}')">Join session</button></div>`}
+<p class="mut">${(x.joined||[]).length} joined · ${x.price?'💳 Paid: '+x.price+' '+(x.currency||'BDT'):'Free'}</p><button class="btn sm" onclick="${x.price?`bookPaidSession('${x.id}',${x.price})`:`joinSession('${x.id}')`}">${x.price?'Book paid session':'Join session'}</button></div>`}
+function bookPaidSession(id,price){if(!requireLogin())return;showModal(`<h3>Book paid session</h3><p>Price: <b>${price} BDT</b>. Pay by bKash/Nagad/bank, then submit transaction ID. Admin approval confirms your seat.</p><label>Payment method</label><select id="pay_method"><option>bKash</option><option>Nagad</option><option>Bank</option><option>Card</option></select><label>Transaction ID</label><input id="pay_txn" placeholder="Transaction ID"><p><button class="btn" onclick="submitPaidSession('${id}')">Submit payment</button> <button class="btn ghost" onclick="closeModal()">Cancel</button></p>`)}
+async function submitPaidSession(id){try{const j=await api('/api/session-book',{sessionId:id,method:$('#pay_method').value,transactionId:$('#pay_txn').value});closeModal();toast(j.message||'Booking submitted');route()}catch(e){toast(e.message)}}
 async function joinSession(id){if(!requireLogin())return;try{await api('/api/session-join',{id});toast('Joined session');route()}catch(e){toast(e.message)}}
+function buyMembership(id,price){if(!requireLogin())return;if(!price)return toast('Free plan active');showModal(`<h3>Buy membership</h3><p>Pay <b>${price} BDT</b> by bKash/Nagad/bank and submit transaction ID. Admin approval activates Premium.</p><label>Method</label><select id="pay_method"><option>bKash</option><option>Nagad</option><option>Bank</option><option>Card</option></select><label>Transaction ID</label><input id="pay_txn"><p><button class="btn" onclick="submitMembership('${id}')">Submit payment</button></p>`)}
+async function submitMembership(id){try{const j=await api('/api/membership-buy',{planId:id,method:$('#pay_method').value,transactionId:$('#pay_txn').value});closeModal();toast(j.message);route()}catch(e){toast(e.message)}}
+function buyProduct(id,price,sample){window._sampleOrder=!!sample;if(!requireLogin())return;showModal(`<h3>Buy product</h3><p>Price <b>${price} BDT</b>. Pay and submit transaction ID; admin approval confirms order.</p><label>Quantity</label><input id="ord_qty" type="number" value="1"><label>Coupon (optional)</label><input id="ord_coupon" placeholder="DEMO10"><label>Method</label><select id="pay_method"><option>bKash</option><option>Nagad</option><option>Bank</option><option>Card</option></select><label>Transaction ID</label><input id="pay_txn"><p><button class="btn" onclick="submitOrder('${id}')">Place order</button></p>`)}
+async function submitOrder(id){try{const j=await api('/api/order',{productId:id,qty:Number($('#ord_qty').value)||1,coupon:$('#ord_coupon')?.value||'',sample:!!window._sampleOrder,method:$('#pay_method').value,transactionId:$('#pay_txn').value});closeModal();toast(j.message);route()}catch(e){toast(e.message)}}
+async function sellProduct(){if(!requireLogin())return;try{const j=await api('/api/product-create',{title:$('#mp_title').value,detail:$('#mp_detail').value,price:Number($('#mp_price').value),stock:Number($('#mp_stock').value),type:$('#mp_type')?.value,category:$('#mp_cat')?.value,sku:$('#mp_sku')?.value,variants:$('#mp_var')?.value,saleMode:$('#mp_mode')?.value,moq:Number($('#mp_moq')?.value)||0,
+ tiers:($('#mp_tiers')?.value||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>{const[a,b]=x.split(':');return{minQty:Number(a),unitPrice:Number(b)}}),
+ sampleAvailable:Number($('#mp_sample')?.value)>0,samplePrice:Number($('#mp_sample')?.value)||0,leadTimeDays:Number($('#mp_lead')?.value)||3,tradeAssurance:true});toast(j.message);route()}catch(e){toast(e.message)}}
+async function bulkInquiry(id,moq){if(!requireLogin())return;showModal(`<h3>Wholesale bulk inquiry</h3><label>Quantity (MOQ ${moq})</label><input id="bi_qty" type="number" value="${moq}"><label>Target unit price BDT</label><input id="bi_price" type="number"><label>Message</label><textarea id="bi_msg"></textarea><p class="mut">Sent through Meet the People — seller contact is not shared.</p><p><button class="btn" onclick="submitBulkInquiry('${id}')">Send inquiry</button></p>`)}
+async function submitBulkInquiry(id){try{const j=await api('/api/bulk-inquiry',{productId:id,qty:Number($('#bi_qty').value),targetPrice:Number($('#bi_price').value),message:$('#bi_msg').value});closeModal();toast(j.message)}catch(e){toast(e.message)}}
+async function changePassword(){try{await api('/api/change-password',{current:$('#cp_cur').value,password:$('#cp_new').value});toast('Password changed')}catch(e){toast(e.message)}}
+async function requestPayout(){try{const j=await api('/api/payout-request',{amount:Number($('#po_amt').value),method:$('#po_method').value,details:$('#po_det').value});toast('Payout requested');route()}catch(e){toast(e.message)}}
+async function applyVerification(){try{const j=await api('/api/verification-apply',{type:$('#vf_type').value,detail:$('#vf_detail').value,docName:$('#vf_doc').value});toast(j.message);route()}catch(e){toast(e.message)}}
+async function createTicket(){try{await api('/api/support-ticket',{subject:$('#tk_sub').value,message:$('#tk_msg').value});toast('Ticket opened');route()}catch(e){toast(e.message)}}
+function reviewTarget(type,id,title){showModal(`<h3>Review</h3><label>Rating</label><select id="rv_r"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Text</label><textarea id="rv_t"></textarea><p><button class="btn" onclick="submitReview('${type}','${id}','${title}')">Submit review</button></p>`)}
+async function submitReview(type,id,title){try{await api('/api/review',{targetType:type,targetId:id,title,rating:Number($('#rv_r').value),text:$('#rv_t').value});closeModal();toast('Review published')}catch(e){toast(e.message)}}
+function disputeTarget(type,id){showModal(`<h3>Open dispute</h3><label>Reason</label><input id="dp_r"><label>Detail</label><textarea id="dp_d"></textarea><p><button class="btn" onclick="submitDispute('${type}','${id}')">Open dispute</button></p>`)}
+async function submitDispute(type,id){try{const j=await api('/api/dispute',{targetType:type,targetId:id,reason:$('#dp_r').value,detail:$('#dp_d').value});closeModal();toast(j.message);route()}catch(e){toast(e.message)}}
+async function enrollCourse(id,price){if(!requireLogin())return;try{const j=await api('/api/course-enroll',{courseId:id,method:'manual',transactionId:price?prompt('Payment transaction ID')||'':''});toast(j.message);route()}catch(e){toast(e.message)}}
+async function publishSession(){if(!requireLogin())return;try{await api('/api/session-availability',{title:$('#av_title').value,topic:$('#av_topic').value,date:$('#av_date').value,time:$('#av_time').value,price:Number($('#av_price').value),mode:$('#av_mode').value,venue:$('#av_venue').value});toast('Session published');route()}catch(e){toast(e.message)}}
 async function loadDiscover(sel){try{const d=await api('/api/discover');const el=$(sel);if(!el)return;
  el.innerHTML=`<h2>Live activity</h2><div class="grid"><div class="card"><h3>⚡ Now</h3><p>${d.live.online} online · ${d.live.liveChats} live chats</p>${d.activity.map(a=>`<p>${a.demo?'<span class="demo">DEMO</span> ':''}${esc(a.text)}<br><small class="mut">${new Date(a.at).toLocaleString()}</small></p>`).join('')}</div>
  <div class="card"><h3>🔥 Trending topics</h3>${d.trending.map(t=>`<p><a href="#/category/${t.categoryId}">${esc(t.category)}</a> <span class="mut">${t.chats} chats</span></p>`).join('')||'<p class="mut">Demo trending will grow with real talks.</p>'}</div>
@@ -800,6 +865,127 @@ function adminGoPage(kind,page){adminState[kind+'Page']=page;renderAdminContent(
 function adminSection(name){adminState.section=name;renderAdminShell()}
 function adminSearch(v){adminState.q=v.trim().toLowerCase();adminState.userPage=1;adminState.chatPage=1;adminState.topicPage=1;renderAdminContent()}
 function adminFilter(key,v){adminState[key]=v;adminState.userPage=1;adminState.chatPage=1;renderAdminContent()}
+function adminPerm(k){return {overview:'overview',users:'users',chats:'chats',topics:'analytics',traffic:'traffic',analytics:'analytics',reports:'reports',categories:'categories',email:'email',sitesettings:'settings',contact:'contact',roles:'roles',members:'members',payments:'payments',content:'content',events:'events',store:'store',projects:'projects',crm:'crm',travel:'travel',stock:'stock',social:'social',kanban:'kanban',gallery:'gallery',files:'files',calendar:'calendar',verification:'verification',matching:'matching',finance:'finance',support:'support',collaboration:'collaboration',notifications:'notifications',system:'system',personal:'personal',health:'overview',action:'overview',exports:'analytics'}[k]||k}
+function aHas(k){return (adminData?.perms||[]).includes(adminPerm(k))}
+async function adminPost(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+adminToken},body:JSON.stringify(body)});const j=await r.json();if(!r.ok){toast(j.message||j.error);throw new Error(j.error)}return j}
+function adminModule(m,title,sub){
+ const items=adminData.modules[m]||[];
+ if(m==='kanban'){const cols=['To do','Doing','Done'];return `<div class="panel"><h3>${title}</h3><p class="mut">${sub}</p>${moduleForm(m)}<div class="grid">${cols.map(c=>`<div class="card"><h3>${c}</h3>${items.filter(x=>x.status===c).map(x=>moduleCard(m,x)).join('')||'<p class="mut">Empty</p>'}</div>`).join('')}</div></div>`}
+ if(m==='gallery')return `<div class="panel"><h3>${title}</h3><p class="mut">${sub}</p>${moduleForm(m,true)}<div class="grid">${items.map(x=>`<div class="card">${x.url?`<img src="${esc(x.url)}" style="width:100%;height:140px;object-fit:contain;background:#fff;border-radius:10px">`:''}<h3>${esc(x.title)} ${x.demo?aBadge('DEMO','amber'):''}</h3><p>${esc(x.detail)}</p>${moduleBtns(m,x)}</div>`).join('')}</div></div>`;
+ return `<div class="panel"><h3>${title}</h3><p class="mut">${sub} · ${items.length} items</p>${moduleForm(m)}
+ <div class="admintable"><table><tr><th>Item</th><th>Status</th><th>Value/Qty</th><th>Date</th><th></th></tr>
+ ${items.map(x=>`<tr><td><b>${esc(x.title)}</b> ${x.demo?aBadge('DEMO','amber'):''}<br><span class="mut">${esc(x.detail)}</span></td><td>${aBadge(x.status)}</td><td>${x.value||''} ${x.qty?'· qty '+x.qty:''}</td><td>${esc(x.date||'')}</td><td>${moduleBtns(m,x)}</td></tr>`).join('')}</table></div></div>`}
+function moduleForm(m,url){return `<div class="filters" style="margin:12px 0"><input id="mod_${m}_title" placeholder="New title"><input id="mod_${m}_detail" placeholder="Detail"><input id="mod_${m}_value" type="number" placeholder="Value/price" style="max-width:120px"><input id="mod_${m}_qty" type="number" placeholder="Qty" style="max-width:90px">${url?`<input id="mod_${m}_url" placeholder="Image URL">`:''}<input id="mod_${m}_date" type="date" style="max-width:160px"><button class="btn sm" onclick="adminModuleAdd('${m}')">Add</button></div>`}
+function moduleCard(m,x){return `<div class="card" style="margin:8px 0"><b>${esc(x.title)}</b> ${x.demo?aBadge('DEMO','amber'):''}<p class="mut">${esc(x.detail)}</p>${moduleBtns(m,x)}</div>`}
+function moduleBtns(m,x){return `<button class="btn sm ghost" onclick="adminModuleStatus('${m}','${x.id}')">Status</button> <button class="btn sm ghost" onclick="adminModuleDelete('${m}','${x.id}')">Delete</button>`}
+async function adminModuleAdd(m){await adminPost('/api/admin/module?module='+m,{module:m,title:$('#mod_'+m+'_title').value,detail:$('#mod_'+m+'_detail').value,value:Number($('#mod_'+m+'_value').value)||0,qty:Number($('#mod_'+m+'_qty').value)||0,url:$('#mod_'+m+'_url')?.value||'',date:$('#mod_'+m+'_date').value,status:m==='kanban'?'To do':'active'});toast('Added');route()}
+async function adminModuleDelete(m,id){await adminPost('/api/admin/module?module='+m,{module:m,action:'delete',id});route()}
+async function adminModuleStatus(m,id){const st=prompt('Status (active / To do / Doing / Done / paused)','active');if(!st)return;await adminPost('/api/admin/module?module='+m,{module:m,action:'status',id,status:st});route()}
+function adminRoles(){const d=adminData.rolesData;return `<div class="panel"><h3>👑 User Roles & Admin Accounts</h3><p class="mut">Super Admin creates admins and assigns roles. Permissions are enforced on server and menu.</p>
+ <div class="grid"><div class="card"><h3>Create admin account</h3><label>Username</label><input id="ra_user"><label>Name</label><input id="ra_name"><label>Email</label><input id="ra_email"><label>Password</label><input id="ra_pw" type="password"><label>Role</label><select id="ra_role">${d.roles.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select><p><button class="btn" onclick="adminCreateAdmin()">Create admin</button></p></div>
+ <div class="card"><h3>Create custom role</h3><label>Role name</label><input id="rr_name"><div>${d.permissions.map(p=>`<label style="display:inline-block;margin:4px"><input type="checkbox" class="rr_perm" value="${p}" style="width:auto"> ${p}</label>`).join('')}</div><p><button class="btn" onclick="adminCreateRole()">Create role</button></p></div></div></div>
+ <div class="panel"><h3>Admin accounts</h3><div class="admintable"><table><tr><th>Admin</th><th>Role</th><th>Permissions</th><th>Active</th><th></th></tr>
+ <tr><td><b>Super Admin</b><br><span class="mut">owner account</span></td><td>${aBadge('Super Admin','coral')}</td><td>all</td><td>${aBadge('Active','green')}</td><td></td></tr>
+ ${d.admins.map(a=>`<tr><td><b>${esc(a.name)}</b><br><span class="mut">@${esc(a.username)} · ${esc(a.email)}</span></td><td>${esc(a.roleName)}</td><td class="mut">${a.permissions.join(', ')}</td><td>${a.active?aBadge('Active','green'):aBadge('Off','grey')}</td><td><button class="btn sm ghost" onclick="adminRoleAct({action:'admin-toggle',adminId:'${a.id}'})">${a.active?'Deactivate':'Activate'}</button> <button class="btn sm ghost" onclick="adminResetAdmin('${a.id}')">Reset password</button> <button class="btn sm ghost" onclick="adminRoleAct({action:'admin-delete',adminId:'${a.id}'})">Delete</button></td></tr>`).join('')}</table></div></div>
+ <div class="panel"><h3>Roles</h3>${d.roles.map(r=>`<div class="card" style="margin:8px 0"><b>${esc(r.name)}</b> ${r.preset?aBadge('Preset'):aBadge('Custom','amber')}<p class="mut">${r.permissions.join(', ')}</p>${r.preset?'':`<button class="btn sm ghost" onclick="adminRoleAct({action:'role-delete',roleId:'${r.id}'})">Delete role</button>`}</div>`).join('')}</div>`}
+async function adminCreateAdmin(){await adminPost('/api/admin/roles',{action:'admin-create',username:$('#ra_user').value,name:$('#ra_name').value,email:$('#ra_email').value,password:$('#ra_pw').value,roleId:$('#ra_role').value});toast('Admin created');route()}
+async function adminCreateRole(){await adminPost('/api/admin/roles',{action:'role-create',name:$('#rr_name').value,permissions:[...document.querySelectorAll('.rr_perm:checked')].map(x=>x.value)});toast('Role created');route()}
+async function adminRoleAct(b){await adminPost('/api/admin/roles',b);route()}
+async function adminResetAdmin(id){const j=await adminPost('/api/admin/roles',{action:'admin-reset',adminId:id});showModal(`<h3>Temporary password</h3><p class="mono"><b>${esc(j.temporaryPassword)}</b></p><p>Share securely.</p>`)}
+function adminMembers(){const d=adminData.members;return `<div class="panel"><h3>👑 Member Accounts</h3><p>${d.counts.total||0} members · ${d.counts.premium||0} premium · ${d.counts.free||0} free</p>
+ <div class="grid">${d.plans.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><label>Price BDT</label><input id="plan_${p.id}_price" type="number" value="${p.price}"><label>Days</label><input id="plan_${p.id}_days" type="number" value="${p.days}"><label>Features</label><input id="plan_${p.id}_feat" value="${esc(p.features)}"><p><button class="btn sm" onclick="adminSavePlan('${p.id}')">Save plan</button></p></div>`).join('')}</div></div>
+ <div class="panel"><div class="admintable"><table><tr><th>Member</th><th>Plan</th><th>Expires</th><th>Assign</th></tr>${d.members.map(u=>`<tr><td><b>${esc(u.name)}</b><br><span class="mut">${esc(u.email)} · ${esc(u.country||'')}</span></td><td>${aBadge(u.membership.plan,u.membership.premium?'coral':'grey')}</td><td>${u.membership.expiresAt?aFmtDate(u.membership.expiresAt):'—'}</td><td><select id="mem_${u.id}">${d.plans.map(p=>`<option value="${p.id}" ${p.id===u.membership.plan?'selected':''}>${esc(p.name)}</option>`).join('')}</select> <button class="btn sm" onclick="adminAssignMember('${u.id}')">Assign</button></td></tr>`).join('')}</table></div></div>`}
+async function adminSavePlan(id){await adminPost('/api/admin/members',{action:'plan-save',planId:id,price:Number($('#plan_'+id+'_price').value),days:Number($('#plan_'+id+'_days').value),features:$('#plan_'+id+'_feat').value});toast('Plan saved');route()}
+async function adminAssignMember(uid){await adminPost('/api/admin/members',{userId:uid,planId:$('#mem_'+uid).value});toast('Membership assigned');route()}
+function adminPayments(){const d=adminData.payments,s=d.summary||{};return `<div class="panel"><h3>💳 Payments</h3><p>Pending ${s.pending||0} (${s.pendingAmount||0} BDT) · Approved ${s.approved||0} · Revenue <b>${s.revenue||0} BDT</b></p>
+ <div class="admintable"><table><tr><th>Payment</th><th>User</th><th>Amount</th><th>Method/Txn</th><th>Status</th><th></th></tr>
+ ${d.payments.map(p=>`<tr><td><b>${esc(p.title)}</b><br><span class="mut">${esc(p.type)} · ${aFmtDate(p.at)}</span></td><td>${esc(p.userName)}<br><span class="mut">${esc(p.userEmail)}</span></td><td>${p.amount} ${esc(p.currency)}</td><td>${esc(p.method)}<br><span class="mono">${esc(p.transactionId||'')}</span></td><td>${aBadge(p.status,p.status==='approved'?'green':p.status==='rejected'?'coral':'amber')}</td><td>${p.status==='pending'?`<button class="btn sm" onclick="adminPayAct('${p.id}','approve')">Approve</button> <button class="btn sm ghost" onclick="adminPayAct('${p.id}','reject')">Reject</button>`:''}</td></tr>`).join('')||'<tr><td>No payments yet</td></tr>'}</table></div></div>`}
+async function adminPayAct(id,action){await adminPost('/api/admin/payments',{paymentId:id,action});toast('Payment '+action);route()}
+function adminContent(){const d=adminData.content;const row=(x,kind)=>`<div class="card" style="margin:8px 0"><b>${esc(x.title||x.name||kind)}</b> ${x.demo?aBadge('DEMO','amber'):''}<p class="mut">${esc(x.problem||x.text||x.topic||'')}</p><button class="btn sm ghost" onclick="adminAct({action:'content-delete',id:'${x.id}'})">Delete</button></div>`;
+ const extra=adminData.dash.contentExtra||{articles:[],courses:[],enrollments:[],segments:[],referrals:[]};
+ return `<div class="panel"><h3>📰 Articles (footer Recent Articles)</h3>
+ <div class="filters"><input id="art_title" placeholder="Article title"><input id="art_cat" placeholder="Category"><button class="btn sm" onclick="adminSectionAct('content',{action:'article-save',title:$('#art_title').value,category:$('#art_cat').value,body:$('#art_body').value,status:'published'})">Publish article</button></div>
+ <textarea id="art_body" placeholder="Article body"></textarea>
+ ${aRows(extra.articles||[],[['Article',r=>`<b>${esc(r.title)}</b> ${r.demo?aBadge('DEMO','amber'):''}<br><span class="mut">${esc(r.category)} · ${esc(r.author||'')}</span>`],['Status',r=>aBadge(r.status)],['Actions',r=>`<button class="btn sm ghost" onclick="adminSectionAct('content',{action:'article-delete',id:'${r.id}'})">Delete</button>`]])}
+ <h4>Courses & enrollments</h4>${aRows(extra.courses||[],[['Course',r=>`<b>${esc(r.title)}</b> ${r.demo?aBadge('DEMO','amber'):''}`],['Price',r=>r.price+' BDT'],['Status',r=>aBadge(r.status)]])}
+ <p class="mut">Enrollments: ${(extra.enrollments||[]).length} · Referrals: ${(extra.referrals||[]).length} · Segments: ${(extra.segments||[]).map(x=>esc(x.name)).join(', ')}</p></div>
+ <div class="panel"><h3>📝 Content</h3><h4>Pitch Cards (${d.pitches.length})</h4>${d.pitches.map(x=>row(x,'pitch')).join('')}<h4>Success Stories (${d.stories.length})</h4>${d.stories.map(x=>row(x,'story')).join('')}<h4>Idea Battles (${d.battles.length})</h4>${d.battles.map(x=>row(x,'battle')).join('')}</div>`}
+function adminEvents(){return `<div class="panel"><h3>📅 Events & Paid Sessions</h3><div class="filters"><input id="ev_title" placeholder="Title"><input id="ev_topic" placeholder="Topic"><input id="ev_mentor" placeholder="Mentor"><input id="ev_date" type="date"><input id="ev_time" placeholder="21:00" style="max-width:90px"><input id="ev_price" type="number" placeholder="Price BDT (0 free)" style="max-width:150px"><select id="ev_mode"><option value="virtual">Virtual</option><option value="physical">Physical</option></select><input id="ev_venue" placeholder="Venue"><button class="btn sm" onclick="adminAddEvent()">Add event</button></div>
+ <div class="admintable"><table><tr><th>Event</th><th>Date/Time</th><th>Mentor</th><th>Price</th><th>Joined/Bookings</th><th></th></tr>
+ ${adminData.events.map(x=>`<tr><td><b>${esc(x.title)}</b> ${x.demo?aBadge('DEMO','amber'):''}<br><span class="mut">${esc(x.topic)} · ${x.mode==='physical'?esc(x.venue):'Virtual'}</span></td><td>${esc(x.date)} ${esc(x.time)}</td><td>${esc(x.mentor)}</td><td>${x.price?x.price+' BDT':'Free'}</td><td>${(x.joined||[]).length} / ${(x.bookings||[]).length}</td><td><button class="btn sm ghost" onclick="adminDeleteEvent('${x.id}')">Delete</button></td></tr>`).join('')}</table></div></div>`}
+function adminEventsExtra(){const d=adminData.dash.eventsExtra||{bookings:[],courses:[],enrollments:[]};return `<div class="panel"><h3>🎓 Bookings, Courses & Availability</h3>
+ ${aRows(d.bookings||[],[['Booking',r=>`<b>${esc(r.title)}</b><br><span class="mut">${esc(r.date)} ${esc(r.time)} · ${esc(r.mentor||'')}</span>`],['Price',r=>r.price+' BDT'],['Status',r=>aBadge(r.status)],['Actions',r=>['confirmed','completed','cancelled','no-show'].map(st=>`<button class="btn sm ghost" onclick="adminSectionAct('events',{action:'booking-status',sessionId:'${r.sessionId}',userId:'${r.uid}',status:'${st}'})">${st}</button>`).join(' ')]])}
+ <p class="mut">Courses: ${(d.courses||[]).length} · Enrollments: ${(d.enrollments||[]).length}</p></div>`}
+async function adminAddEvent(){await adminPost('/api/admin/events',{title:$('#ev_title').value,topic:$('#ev_topic').value,mentor:$('#ev_mentor').value,date:$('#ev_date').value,time:$('#ev_time').value,price:Number($('#ev_price').value)||0,mode:$('#ev_mode').value,venue:$('#ev_venue').value});route()}
+async function adminDeleteEvent(id){await adminPost('/api/admin/events',{action:'delete',id});route()}
+function adminStore(){const d=adminData.market||{products:[],orders:[],summary:{}};return `<div class="panel"><h3>🛒 Ecommerce / Marketplace</h3>
+ <p>Commission: <input id="mk_comm" type="number" value="${d.commissionPercent}" style="max-width:90px;display:inline"> % <button class="btn sm" onclick="adminCommission()">Save commission</button></p>
+ <p>Orders ${d.summary.orders||0} · Gross ${d.summary.gross||0} BDT · Commission earned <b>${d.summary.commission||0} BDT</b> · Seller earnings ${d.summary.sellerEarnings||0} BDT · Pending orders ${d.summary.pending||0}</p>
+ <h4>Products</h4><div class="admintable"><table><tr><th>Product</th><th>Seller</th><th>Price/Stock</th><th>Status</th><th></th></tr>
+ ${d.products.map(p=>`<tr><td><b>${esc(p.title)}</b> ${p.demo?aBadge('DEMO','amber'):''}<br><span class="mut">${esc(p.detail)}</span></td><td><b>${esc(p.sellerName||'')}</b><br><span class="mut">${esc(p.sellerContact||'')} ${esc(p.sellerPhone||'')}</span></td><td>Retail ${p.retailPrice??p.price} BDT · ${esc(p.saleMode||'retail')} · MOQ ${p.moq||0} · stock ${p.stock}<br><span class="mut">${(p.tiers||[]).map(t=>t.minQty+'+:'+t.unitPrice).join(' ')}</span></td><td>${aBadge(p.status)}</td><td><button class="btn sm" onclick="adminMarketAct({action:'product-status',id:'${p.id}',status:'approved'})">Approve</button> <button class="btn sm ghost" onclick="adminMarketAct({action:'product-status',id:'${p.id}',status:'hidden'})">Hide</button></td></tr>`).join('')}</table></div>
+ <h4>Orders</h4><div class="admintable"><table><tr><th>Order</th><th>Buyer/Seller</th><th>Total</th><th>Commission</th><th>Seller gets</th><th>Status</th></tr>
+ ${d.orders.map(o=>`<tr><td><b>${esc(o.title)}</b> ×${o.qty}<br><span class="mut">${aFmtDate(o.at)}</span></td><td>${esc(o.buyerName||'')} → ${esc(o.sellerName||'')}</td><td>${o.total} BDT</td><td>${o.commission} BDT (${o.commissionPercent}%)</td><td>${o.sellerEarning} BDT</td><td>${aBadge(o.status)}</td></tr>`).join('')||'<tr><td>No orders yet</td></tr>'}</table></div></div>`}
+function adminMarketExtra(){const d=adminData.dash.marketExtra||{};return `<div class="panel"><h3>📦 Wholesale inquiries (admin sees seller)</h3>
+ ${aRows(d.inquiries||[],[['Product',r=>`<b>${esc(r.title)}</b><br><span class="mut">${esc(r.message||'')}</span>`],['Buyer → Seller',r=>esc(r.buyerName)+' → '+esc(r.sellerId)],['Qty / target',r=>r.qty+' pcs · '+(r.targetPrice||'—')+' BDT'],['Status',r=>aBadge(r.status)],['Actions',r=>['quoted','accepted','closed'].map(st=>`<button class="btn sm ghost" onclick="adminSectionAct('store',{action:'inquiry-status',id:'${r.id}',status:'${st}'})">${st}</button>`).join(' ')]])}
+ <h4>Disputes & refunds</h4>${aRows(d.disputes||[],[['Dispute',r=>`<b>${esc(r.reason)}</b><br><span class="mut">${esc(r.detail)}</span>`],['Target',r=>esc(r.targetType)+' '+esc(r.targetId)],['Status',r=>aBadge(r.status)],['Actions',r=>`<button class="btn sm ghost" onclick="adminSectionAct('store',{action:'dispute-refund',id:'${r.id}',amount:0})">Refund</button> <button class="btn sm ghost" onclick="adminSectionAct('store',{action:'dispute-release',id:'${r.id}'})">Release to seller</button>`]])}
+ <h4>Reviews</h4>${aRows(d.reviews||[],[['Review',r=>`★${r.rating} <b>${esc(r.title)}</b> ${r.demo?aBadge('DEMO','amber'):''}<br>${esc(r.text)}`],['Status',r=>aBadge(r.status)],['Actions',r=>`<button class="btn sm ghost" onclick="adminSectionAct('store',{action:'review-status',id:'${r.id}',status:'hidden'})">Hide</button>`]])}
+ <p class="mut">Low stock: ${(d.lowStock||[]).length} · Out of stock: ${(d.outOfStock||[]).length} · Stock movements: ${(d.stockMovements||[]).length}</p></div>`}
+async function adminCommission(){await adminPost('/api/admin/marketplace',{action:'commission',commissionPercent:Number($('#mk_comm').value)});toast('Commission saved');route()}
+async function adminMarketAct(b){await adminPost('/api/admin/marketplace',b);route()}
+
+function aRows(rows,cols){return `<div class="admintable"><table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length}" class="mut">Nothing yet — empty state, no demo data hidden here.</td></tr>`}</table></div>`}
+async function adminSectionAct(section,body){const j=await adminPost('/api/admin/section-action',{section,...body});toast('Saved');route();return j}
+function adminVerification(){const rows=adminData.dash.verifications||[];return `<div class="panel"><h3>🛡️ Verification & Trust</h3><p class="mut">Identity, business and credential applications. Documents are restricted and every open is audit-logged. No unverified investor/expert claims.</p>
+ ${aRows(rows,[['Applicant',r=>`<b>${esc(r.name)}</b> ${r.demo?aBadge('DEMO','amber'):''}<br><span class="mut">${esc(r.detail)}</span>`],['Type',r=>aBadge(r.type)],['Document',r=>esc(r.docName||'—')],['Status',r=>aBadge(r.status,r.status==='approved'?'green':r.status==='pending'?'amber':'coral')],['Actions',r=>`<button class="btn sm" onclick="adminSectionAct('verification',{action:'approve',id:'${r.id}'})">Approve</button> <button class="btn sm ghost" onclick="adminSectionAct('verification',{action:'reject',id:'${r.id}',reason:'Not enough evidence'})">Reject</button> <button class="btn sm ghost" onclick="adminSectionAct('verification',{action:'resubmit',id:'${r.id}'})">Request docs</button> <button class="btn sm ghost" onclick="adminSectionAct('verification',{action:'revoke',id:'${r.id}'})">Revoke</button>`]])}</div>`}
+function adminMatching(){const d=adminData.dash.matching||{requests:[],weights:{},featured:[]};const w=d.weights||{};
+ return `<div class="panel"><h3>🎯 Discovery & Matching</h3><p class="mut">Match requests, active connections, featured providers and matching weights. Queue now: ${d.queue||0} · Waitlist: ${(d.waitlist||[]).length}</p>
+ <div class="filters">${Object.keys(w).map(k=>`<label>${k} <input id="mw_${k}" type="number" value="${w[k]}" style="max-width:80px"></label>`).join('')}<button class="btn sm" onclick="adminSaveWeights()">Save weights</button></div>
+ ${aRows(d.requests||[],[['People',r=>`<b>${esc(r.fromName)} ↔ ${esc(r.toName)}</b>`],['Category',r=>esc(r.category)],['Intent/Mode',r=>esc(r.intent||'')+' · '+esc(r.mode||'')],['Status',r=>aBadge(r.status)],['When',r=>aFmtDate(r.at)]])}
+ <h4>Featured providers</h4>${(d.featured||[]).map(u=>`<p><b>${esc(u.name)}</b> ${aBadge(u.accountType||'')}</p>`).join('')||'<p class="mut">None featured yet — use Users → Feature.</p>'}</div>`}
+async function adminSaveWeights(){const weights={};['skills','relevance','budget','location','availability','rating','verification'].forEach(k=>weights[k]=Number(document.querySelector('#mw_'+k)?.value)||0);await adminSectionAct('matching',{action:'weights',weights})}
+function adminFinance(){const d=adminData.dash.finance||{summary:{},ledger:[],payouts:[],invoices:[],commissionRules:[],coupons:[]};const f=d.summary||{};
+ return `<div class="panel"><h3>💰 Commission & Finance</h3><p class="mut">${esc(f.paymentNote||'Manual payment records only until provider connected.')}</p>
+ <div class="kpigrid">${aKpi('🧾',(f.gmv||0)+' BDT','GMV (gross)','marketplace + sessions')}${aKpi('💸',(f.commission||0)+' BDT','Commission earned','snapshot per order/session')}${aKpi('📈',(f.revenue||0)+' BDT','Net platform revenue','commission + membership')}${aKpi('👛',((f.sellerPayable||0)+(f.providerPayable||0))+' BDT','Provider payable','seller + session provider')}${aKpi('🏦',(f.pendingPayoutAmount||0)+' BDT','Pending payouts',(f.pendingPayouts||0)+' requests')}${aKpi('↩️',(f.refunds||0)+' BDT','Refunds','ledger reversals')}</div>
+ <h4>Commission rules</h4><div class="filters"><select id="cr_kind"><option value="marketplace">Marketplace</option><option value="session">Paid session</option></select><input id="cr_cat" placeholder="Category (blank=global)"><input id="cr_pct" type="number" placeholder="%" style="max-width:90px"><button class="btn sm" onclick="adminSectionAct('finance',{action:'commission-rule',kind:$('#cr_kind').value,category:$('#cr_cat').value,percent:Number($('#cr_pct').value)})">Save rule</button>
+ <input id="cp_code" placeholder="Coupon code"><input id="cp_pct" type="number" placeholder="%" style="max-width:80px"><button class="btn sm ghost" onclick="adminSectionAct('finance',{action:'coupon',code:$('#cp_code').value,percent:Number($('#cp_pct').value)})">Add coupon</button></div>
+ <p>${(d.commissionRules||[]).map(r=>aBadge(r.kind+' '+(r.category||'global')+' '+r.percent+'%')).join(' ')} ${(d.coupons||[]).map(c=>aBadge(c.code+' '+c.percent+'%'+(c.demo?' DEMO':''),'amber')).join(' ')}</p>
+ <h4>Payout requests</h4>${aRows(d.payouts||[],[['Member',r=>`<b>${esc(r.name)}</b> ${r.demo?aBadge('DEMO','amber'):''}`],['Amount',r=>r.amount+' BDT'],['Method',r=>esc(r.method)+' · '+esc(r.details||'')],['Status',r=>aBadge(r.status)],['Actions',r=>['approved','processing','paid','rejected'].map(st=>`<button class="btn sm ghost" onclick="adminSectionAct('finance',{action:'payout-status',id:'${r.id}',status:'${st}'})">${st}</button>`).join(' ')]])}
+ <h4>Ledger (never edited — corrections are new entries)</h4>${aRows((d.ledger||[]).slice(0,50),[['Type',r=>aBadge(r.type)],['Amount',r=>r.amount+' BDT'],['Detail',r=>esc(r.detail)],['Ref',r=>esc(r.ref)],['When',r=>aFmtDate(r.at)]])}
+ <h4>Invoices</h4>${aRows((d.invoices||[]).slice(0,50),[['Number',r=>esc(r.number)],['Title',r=>esc(r.title)],['Amount',r=>r.amount+' BDT'],['Commission',r=>r.commission+' BDT'],['Status',r=>aBadge(r.status)]])}
+ <p><button class="btn sm ghost" onclick="adminExport('ledger')">Export ledger CSV</button> <button class="btn sm ghost" onclick="adminExport('payouts')">Export payouts CSV</button> <button class="btn sm ghost" onclick="adminExport('invoices')">Export invoices CSV</button></p></div>`}
+async function adminExport(kind){const r=await fetch('/api/admin/export?kind='+kind,{headers:{Authorization:'Bearer '+adminToken}});if(!r.ok){toast('Export denied');return}const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='meet-'+kind+'.csv';a.click();toast('Export downloaded')}
+function adminSupport(){const rows=adminData.dash.tickets||[];return `<div class="panel"><h3>🎧 Customer Support</h3><p class="mut">Tickets with priority, assignment, internal notes and SLA-style age. Contact form messages also become tickets.</p>
+ ${aRows(rows,[['Ticket',r=>`<b>${esc(r.subject)}</b> ${r.demo?aBadge('DEMO','amber'):''}<br><span class="mut">${esc(r.name)} · ${esc(r.category)} · ${aFmtDate(r.at)}</span><br>${(r.messages||[]).map(m=>`<div class="mut">${esc(m.from)}: ${esc(m.text)}</div>`).join('')}`],['Priority',r=>aBadge(r.priority,r.priority==='urgent'?'coral':'amber')],['Status',r=>aBadge(r.status)],['Actions',r=>`<button class="btn sm" onclick="adminTicketReply('${r.id}')">Reply</button> <button class="btn sm ghost" onclick="adminSectionAct('support',{action:'assign',id:'${r.id}'})">Assign to me</button> <button class="btn sm ghost" onclick="adminSectionAct('support',{action:'status',id:'${r.id}',status:'resolved'})">Resolve</button> <button class="btn sm ghost" onclick="adminSectionAct('support',{action:'status',id:'${r.id}',status:'closed'})">Close</button>`]])}</div>`}
+function adminTicketReply(id){showModal(`<h3>Reply to ticket</h3><textarea id="tk_reply"></textarea><p><button class="btn" onclick="adminSectionAct('support',{action:'reply',id:'${id}',text:$('#tk_reply').value});closeModal()">Send reply</button></p>`)}
+function adminCollaboration(){const d=adminData.dash.collabExtra||{companies:[],deals:[],requests:adminData.collaborations||[]};
+ return `<div class="panel"><h3>🏢 Company Collaboration</h3><p class="mut">People hunt · Skill hunt · Skill sharing. Approve + show logo puts the company in the carousel above the footer.</p>
+ <h4>Requests</h4>${aRows(d.requests||[],[['Company',r=>`<b>${esc(r.company)}</b><br><span class="mut">${esc(r.contactName)} · ${esc(r.email)} · ${esc(r.phone||'')}</span><br>${esc(r.detail)}`],['Type',r=>aBadge(r.type)],['Logo',r=>r.logoUrl?`<img src="${esc(r.logoUrl)}" style="max-height:44px;background:#fff;border-radius:8px">`:'—'],['Status',r=>aBadge(r.status)],['Actions',r=>`<button class="btn sm" onclick="adminAct({action:'collaboration-approve',requestId:'${r.id}'})">Approve + show logo</button> <button class="btn sm ghost" onclick="adminAct({action:'collaboration-reject',requestId:'${r.id}'})">Reject</button>`]])}
+ <h4>Company directory</h4>${aRows(d.companies||[],[['Company',r=>`<b>${esc(r.name)}</b> ${r.demo?aBadge('DEMO','amber'):''}`],['Industry',r=>esc(r.industry||'')],['Place',r=>esc((r.district||'')+' '+(r.country||''))],['Verified',r=>r.verified?aBadge('Verified','green'):aBadge('No','grey')],['Status',r=>aBadge(r.status)]])}
+ <h4>B2B deals</h4><div class="filters"><input id="deal_company" placeholder="Company"><input id="deal_title" placeholder="Deal title"><input id="deal_value" type="number" placeholder="Value BDT"><button class="btn sm" onclick="adminSectionAct('collaboration',{action:'deal-create',company:$('#deal_company').value,title:$('#deal_title').value,value:Number($('#deal_value').value)})">Add deal</button></div>
+ ${aRows(d.deals||[],[['Deal',r=>`<b>${esc(r.title)}</b> ${r.demo?aBadge('DEMO','amber'):''}<br><span class="mut">${esc(r.company)}</span>`],['Value',r=>r.value+' BDT'],['Status',r=>aBadge(r.status)],['Actions',r=>['accepted','active','completed','declined'].map(st=>`<button class="btn sm ghost" onclick="adminSectionAct('collaboration',{action:'deal-status',id:'${r.id}',status:'${st}'})">${st}</button>`).join(' ')]])}</div>`}
+function adminNotifications(){const d=adminData.dash.notifyExtra||{templates:[],emailLogs:[],campaigns:[]};
+ return `<div class="panel"><h3>🔔 Notifications & Email Center</h3><p class="mut">In-app templates, broadcast announcements, email delivery logs. SMTP secrets stay in server env, never shown.</p>
+ <div class="filters"><input id="bc_title" placeholder="Announcement title"><input id="bc_text" placeholder="Announcement text"><button class="btn sm" onclick="adminSectionAct('notifications',{action:'broadcast',title:$('#bc_title').value,text:$('#bc_text').value})">Broadcast to members</button></div>
+ <h4>Templates</h4>${aRows(d.templates||[],[['Event',r=>aBadge(r.event)],['Channel',r=>esc(r.channel)],['Text',r=>esc(r.text)],['Active',r=>r.active?aBadge('On','green'):aBadge('Off','grey')]])}
+ <h4>Campaigns</h4>${aRows(d.campaigns||[],[['Title',r=>esc(r.title)],['Recipients',r=>r.recipients],['Status',r=>aBadge(r.status)],['When',r=>aFmtDate(r.at)]])}
+ <h4>Email logs</h4>${aRows((d.emailLogs||[]).slice(0,50),[['Kind',r=>aBadge(r.kind)],['To',r=>esc(r.to)],['Subject',r=>esc(r.subject)],['Sent',r=>r.sent?aBadge('Sent','green'):aBadge('Not sent','amber')],['When',r=>aFmtDate(r.at)]])}</div>`}
+function adminSystem(){const d=adminData.dash.system||{health:adminData.dash.health||{},auditLogs:[],loginLogs:[],securityLogs:[]};const h=d.health||{};
+ return `<div class="panel"><h3>🖥️ System & Platform Health</h3>
+ <div class="kpigrid">${aKpi('🟢',h.site||'up','Site','')}${aKpi('✉️',h.smtpConfigured?'ON':'OFF','SMTP email','owner sets env keys')}${aKpi('🤖',h.aiConfigured?'ON':'OFF','AI Consultant','key never shown')}${aKpi('💳','Manual','Payments','provider not connected yet')}${aKpi('👥',h.users||0,'Users','')}${aKpi('💬',h.chats||0,'Chats','')}</div>
+ <p class="mut">Database: ${esc(h.database||'')}</p>
+ <p><button class="btn sm ghost" onclick="adminSectionAct('system',{action:'maintenance',value:${h.maintenance?'false':'true'}})">${h.maintenance?'Turn maintenance OFF':'Turn maintenance ON'}</button>
+ <button class="btn sm ghost" onclick="if(confirm('Remove DEMO data?'))adminSectionAct('system',{action:'remove-demo'})">Remove demo data</button></p>
+ <h4>Audit log (who did what)</h4>${aRows((d.auditLogs||[]).slice(0,80),[['Actor',r=>esc(r.actor)],['Action',r=>aBadge(r.action)],['Target',r=>esc(r.target)],['When',r=>aFmtDate(r.at)]])}
+ <h4>Login log</h4>${aRows((d.loginLogs||[]).slice(0,50),[['Kind',r=>aBadge(r.kind)],['Name',r=>esc(r.name||'')],['Source/Country',r=>esc((r.source||'')+' '+(r.country||''))],['When',r=>aFmtDate(r.at)]])}
+ <h4>Security log</h4>${aRows((d.securityLogs||[]).slice(0,50),[['Kind',r=>aBadge(r.kind,'coral')],['Who',r=>esc(r.who||'')],['When',r=>aFmtDate(r.at)]])}</div>`}
+function adminPersonal(){const d=adminData.dash.personal||{};const a=d.admin||{};
+ return `<div class="panel"><h3>👤 My Admin Profile</h3><p><b>${esc(a.name||'')}</b> · @${esc(a.username||'')} · ${esc(a.roleName||'')}</p>
+ <h4>Action notifications</h4>${(d.notifications||[]).map(n=>`<p><button class="btn sm ghost" onclick="adminSection('${n.section}')">${esc(n.label)}: ${n.count}</button></p>`).join('')||'<p class="mut">Nothing pending.</p>'}
+ <p><button class="btn sm ghost" onclick="adminSection('kanban')">My tasks (Kanban)</button> <button class="btn sm ghost" onclick="adminLogout()">Logout</button></p></div>`}
+function adminExports(){return `<div class="panel"><h3>⬇️ Export Center</h3><p class="mut">CSV export respects your role. Contact details only for Super Admin. Every export is audit-logged.</p>
+ ${['users','country','traffic','categories','chats','ledger','payments','payouts','invoices','orders'].map(k=>`<p><button class="btn sm ghost" onclick="adminExport('${k}')">Export ${k} CSV</button></p>`).join('')}</div>`}
+function adminHealth(){const h=adminData.dash.health||adminData.ov.health||{};return `<div class="panel"><h3>❤️ Platform Health</h3><p>Site: <b>${esc(h.site||'up')}</b> · SMTP: <b>${h.smtpConfigured?'ON':'OFF'}</b> · AI: <b>${h.aiConfigured?'ON':'OFF'}</b> · Payments: ${esc(h.paymentProvider||'manual')}</p><p class="mut">${esc(h.database||'')}</p><p>Pending email verification: ${h.pendingVerification||0} · Visits: ${h.visits||0}</p></div>`}
+
 async function adminPage(){
   if(!adminToken){app.innerHTML=`<div class="adminlogin"><div class="box"><img src="/logo.png" alt="Meet the People">
   <h2>Admin Login</h2><p class="mut">Sign in to the Meet the People dashboard.</p>
@@ -808,36 +994,46 @@ async function adminPage(){
   <p style="text-align:center"><a href="#/">← Back to website</a></p></div></div>`;return}
   const H={Authorization:'Bearer '+adminToken};
   const get=async p=>{const r=await fetch(p,{headers:H});const j=await r.json();if(!r.ok)throw new Error(j.error||'Admin load failed');return j};
-  const [ov,us,ch,rp,ct,co,em,catsAdmin,siteSettings,topics,analytics]=await Promise.all([
-    get('/api/admin/overview'),get('/api/admin/users'),get('/api/admin/chats?limit=500'),
-    get('/api/admin/reports'),get('/api/admin/contact'),get('/api/admin/collaborations'),get('/api/admin/email-settings'),
-    get('/api/admin/categories'),get('/api/admin/settings'),get('/api/admin/top-topics'),get('/api/admin/analytics?category='+encodeURIComponent(adminState.analyticsCategory))]);
-  adminData={ov,users:us.users,chats:ch.chats,chatTotal:ch.total,reports:rp.reports,contact:ct.contact,collaborations:co.collaborations||[],em,
-    categories:catsAdmin.categories,siteSettings,topics:topics.topics||topics.topTopics,analytics};
+  const meAdmin=(await get('/api/admin/me')).admin;const perms=meAdmin.permissions||[];const has=p=>perms.includes(p);
+  const emptyOv={users:0,liveChats:0,reportsOpen:0,categories:0,pendingVerification:0,online:0,series14:[],trafficSources:[],countryViews:[],topTopics:[],payments:{pending:0,revenue:0},members:{premium:0,free:0},store:{products:0,outOfStock:0}};
+  const [ov,us,ch,rp,ct,co,em,catsAdmin,siteSettings,topics,analytics,members,payments,content,events,rolesData,market]=await Promise.all([
+    has('overview')?get('/api/admin/overview'):emptyOv,has('users')?get('/api/admin/users'):{users:[]},has('chats')?get('/api/admin/chats?limit=500'):{chats:[],total:0},
+    has('reports')?get('/api/admin/reports'):{reports:[]},has('contact')?get('/api/admin/contact'):{contact:[]},has('crm')?get('/api/admin/collaborations'):{collaborations:[]},
+    has('email')?get('/api/admin/email-settings'):{smtp:{configured:false},note:'No email permission',templates:{verification:{subject:'',body:''},welcome:{subject:'',body:''},passwordReset:{subject:'',body:''}},pending:[]},
+    has('categories')?get('/api/admin/categories'):{categories:[]},has('settings')?get('/api/admin/settings'):{settings:{},categoryRequests:[]},
+    has('analytics')?get('/api/admin/top-topics'):{topics:[]},has('analytics')?get('/api/admin/analytics?category='+encodeURIComponent(adminState.analyticsCategory)):{selected:null,categories:[],all:null},
+    has('members')?get('/api/admin/members'):{plans:[],members:[],counts:{}},has('payments')?get('/api/admin/payments'):{payments:[],summary:{}},
+    has('content')?get('/api/admin/content'):{pitches:[],stories:[],battles:[],sessions:[]},has('events')?get('/api/admin/events'):{events:[]},
+    has('roles')?get('/api/admin/roles'):{roles:[],permissions:[],admins:[]},has('store')?get('/api/admin/marketplace'):{products:[],orders:[],commissionPercent:10,summary:{}}]);
+  const dash=await get('/api/admin/dashboard-data').catch(()=>({}));const modules={};await Promise.all(['store','projects','crm','travel','stock','social','kanban','gallery','files','calendar'].map(async m=>{modules[m]=has(m)?(await get('/api/admin/module?module='+m)).items:[]}));
+  adminData={meAdmin,perms,ov:{...emptyOv,...ov},users:us.users,chats:ch.chats,chatTotal:ch.total,reports:rp.reports,contact:ct.contact,collaborations:co.collaborations||[],em,
+    categories:catsAdmin.categories,siteSettings,dash,topics:topics.topics||topics.topTopics||[],analytics,members,payments,content,events:events.events,rolesData,modules,market};
   window._em=em;
+  if(!has(adminPerm(adminState.section)))adminState.section=perms[0]||'overview';
   renderAdminShell();
 }
 function renderAdminShell(){
   if(!adminData)return;
   const d=adminData,ov=d.ov;
-  const nav=[['overview','▦','Overview',''],['users','👥','Users',ov.users],['chats','💬','Conversations',ov.liveChats+' live'],
-    ['topics','🔥','Top Topics',''],['traffic','📈','Traffic',''],['analytics','📊','Analytics',''],['reports','🚩','Reports',ov.reportsOpen],['categories','🗂️','Categories',ov.categories],
-    ['email','✉️','Email Settings',ov.pendingVerification||''],['sitesettings','⚙️','Site Settings',''],['contact','📩','Contact',d.contact.length]];
-  const titles={overview:'Dashboard Overview',users:'Users',chats:'Conversations',topics:'Top Topics',reports:'Reports',
-    categories:'Categories',email:'Email Settings',contact:'Contact Messages',traffic:'Traffic',analytics:'Analytics'};
+  const allNav=[['overview','▦','Overview',''],['topics','🔥','Top Topics',''],['traffic','📈','Traffic',''],['analytics','📊','Analytics',''],
+    ['users','👥','Users',ov.users],['members','👑','Members',''],['chats','💬','Chat',ov.liveChats+' live'],['reports','🚩','Reports',ov.reportsOpen],
+    ['categories','🗂️','Categories',ov.categories],['content','📝','Content',''],['events','📅','Events',''],['payments','💳','Payments',ov.payments?.pending||''],
+    ['store','🛒','Ecommerce / Store',''],['projects','🗂️','Project Management',''],['crm','🤝','CRM',''],['travel','✈️','Travel Agency',''],
+    ['stock','📈','Stock',''],['social','🌐','Social',''],['kanban','📌','Kanban',''],['gallery','🖼️','Gallery',''],['files','🗄️','File Manager',''],['calendar','🗓️','Calendar',''],
+    ['verification','🛡️','Verification & Trust',''],['matching','🎯','Matching',''],['finance','💰','Commission & Finance',''],['support','🎧','Support',''],['collaboration','🏢','Company Collaboration',''],['notifications','🔔','Notifications',''],['exports','⬇️','Export Center',''],['health','❤️','Platform Health',''],['system','🖥️','System & Audit',''],['personal','👤','My Profile',''],
+    ['email','✉️','Email',ov.pendingVerification||''],['contact','📩','Contact',d.contact.length],['sitesettings','⚙️','Site Settings',''],['roles','👑','User Roles','']];
+  const nav=allNav.filter(x=>aHas(x[0]));
   const navBtn=([k,ic,label,count])=>`<button class="${adminState.section===k?'on':''}" onclick="adminSection('${k}')"><span>${ic}</span>${label}${count!==''?`<span class="count">${count}</span>`:''}</button>`;
   app.innerHTML=`<div class="adminshell">
     <aside class="adminside"><div class="adminbrand"><img src="/logo.png" alt="Meet the People"></div>
-      <p class="sub">Dashboard</p>
-      <nav class="adminnav">${navBtn(nav[0])}</nav>
-      <p class="sub">Manage</p>
-      <nav class="adminnav">${nav.slice(1,8).map(navBtn).join('')}</nav>
-      <p class="sub">System</p>
-      <nav class="adminnav">${nav.slice(8).map(navBtn).join('')}
+      <p class="sub">Dashboard</p><nav class="adminnav">${nav.slice(0,4).map(navBtn).join('')}</nav>
+      <p class="sub">People & Matching</p><nav class="adminnav">${nav.filter(x=>['users','members','verification','matching','chats','reports'].includes(x[0])).map(navBtn).join('')}</nav><p class="sub">Marketplace & Money</p><nav class="adminnav">${nav.filter(x=>['store','finance','payments','events','collaboration'].includes(x[0])).map(navBtn).join('')}</nav><p class="sub">Manage</p><nav class="adminnav">${nav.filter(x=>['categories','content','support','notifications'].includes(x[0])).map(navBtn).join('')}</nav>
+      <p class="sub">Phoenix Apps</p><nav class="adminnav">${nav.filter(x=>['projects','crm','travel','stock','social','kanban','gallery','files','calendar'].includes(x[0])).map(navBtn).join('')}</nav>
+      <p class="sub">System</p><nav class="adminnav">${nav.filter(x=>['exports','health','system','personal','email','contact','sitesettings','roles'].includes(x[0])).map(navBtn).join('')}
         <button onclick="location.hash='#/'"><span>🌐</span>View website</button>
         <button onclick="adminLogout()"><span>⏻</span>Logout</button>
       </nav>
-      <div class="sysbox">AI Consultant: <b>${ov.aiConfigured?'ON':'OFF'}</b><br>SMTP email: <b>${ov.smtpConfigured?'ON':'OFF'}</b><br>${ov.online} online · ${ov.liveChats} live chats</div>
+      <div class="sysbox">${esc(adminData.meAdmin.name)} · ${esc(adminData.meAdmin.roleName)}<br>AI Consultant: <b>${ov.aiConfigured?'ON':'OFF'}</b><br>SMTP email: <b>${ov.smtpConfigured?'ON':'OFF'}</b><br>${ov.online} online · ${ov.liveChats} live chats</div>
     </aside>
     <section class="adminmain">
       <div class="admintop"><button class="burgeric" aria-label="Menu">☰</button>
@@ -846,7 +1042,7 @@ function renderAdminShell(){
           <button title="Refresh" onclick="route()">↻</button>
           <button title="Open reports" onclick="adminSection('reports')">🔔${ov.reportsOpen?`<span class="nbdot">${ov.reportsOpen}</span>`:''}</button>
           <button title="Categories" onclick="adminSection('categories')">▦</button>
-          <div class="avatar" title="Admin">A</div>
+          <div class="avatar" title="${esc(adminData.meAdmin.name)} · ${esc(adminData.meAdmin.roleName)}">${esc((adminData.meAdmin.name||'A')[0])}</div>
         </div>
       </div>
       <div id="admincontent"></div>
@@ -857,7 +1053,7 @@ function adminLogout(){adminToken='';adminData=null;sessionStorage.removeItem('m
 function renderAdminContent(){
   const el=$('#admincontent');if(!el||!adminData)return;
   const fn={overview:adminOverview,users:adminUsers,chats:adminChats,topics:adminTopics,traffic:adminTraffic,analytics:adminAnalytics,reports:adminReports,
-    categories:adminCategories,email:adminEmail,sitesettings:adminSiteSettings,contact:adminContact}[adminState.section]||adminOverview;
+    categories:adminCategories,email:adminEmail,sitesettings:adminSiteSettings,contact:adminContact,roles:adminRoles,members:adminMembers,payments:adminPayments,content:adminContent,events:()=>adminEvents()+adminEventsExtra(),store:()=>adminStore()+adminMarketExtra(),projects:()=>adminModule('projects','🗂️ Project Management','Projects, Gantt-style dates, progress value'),crm:()=>adminModule('crm','🤝 CRM','Leads, companies, collaboration pipeline'),travel:()=>adminModule('travel','✈️ Travel Agency','Meetup trips, mentor visits, travel plans'),stock:()=>adminModule('stock','📈 Stock','Inventory, session seats, vouchers'),social:()=>adminModule('social','🌐 Social','Social posts and campaigns'),kanban:()=>adminModule('kanban','📌 Kanban','To do / Doing / Done board'),gallery:()=>adminModule('gallery','🖼️ Gallery','Brand and event images'),files:()=>adminModule('files','🗄️ File Manager','Site files and documents'),calendar:()=>adminModule('calendar','🗓️ Calendar','Sessions and admin calendar'),verification:adminVerification,matching:adminMatching,finance:adminFinance,support:adminSupport,collaboration:adminCollaboration,notifications:adminNotifications,system:adminSystem,personal:adminPersonal,exports:adminExports,health:adminHealth}[adminState.section]||adminOverview;
   const titles={users:'Users',chats:'Conversations',topics:'Top Topics',reports:'Reports',
     categories:'Categories',email:'Email Settings',sitesettings:'Site Settings',contact:'Contact Messages',traffic:'Traffic',analytics:'Analytics'};
   const subs={users:'Everyone who joined — registered and guests',chats:'Who is talking with whom, and for how long',
@@ -915,6 +1111,11 @@ function adminOverview(){
       <div><b>${ov.online} online</b><small>${ov.onlineRegistered} registered · ${ov.onlineGuests} guests</small></div>
       <div><b>${ov.reportsOpen} open reports</b><small>${ov.pendingVerification||0} pending verification</small></div>
     </div></div>
+  <div class="actionstrip">${(ov.actionCenter||[]).map(x=>`<div class="actioncard" onclick="adminSection('${x.section}')"><b>${x.count}</b><div>${esc(x.label)}</div><small class="mut">${x.oldestAt?'oldest '+aFmtDate(x.oldestAt):'clear'}</small></div>`).join('')}</div>
+  <div class="kpigrid">${aKpi('🔎',ov.seekers||0,'Seekers','looking for help')}${aKpi('🎁',ov.providers||0,'Providers',(ov.verifiedProviders||0)+' verified')}${aKpi('🏢',ov.companies||0,'Companies','collaboration')}${aKpi('🧾',(ov.gmv||0)+' BDT','GMV','orders + sessions')}${aKpi('💰',(ov.commission||0)+' BDT','Commission','platform earned')}${aKpi('🎓',ov.sessionsBooked||0,'Session bookings',(ov.sessionsCompleted||0)+' completed')}</div>
+  <div class="panel"><h3>Matching funnel</h3><p class="mut">Searches/visits ${ov.funnel?.searches||0} → Requests ${ov.funnel?.requests||0} → Connected ${ov.funnel?.connected||0} → Transactions ${ov.funnel?.transactions||0}</p>
+  <h4>Live activity</h4>${(ov.liveActivity||[]).map(x=>`<p>${x.active?'🟢':'⚪'} ${esc(x.text)} <span class="mut">${aFmtDate(x.at)}</span></p>`).join('')||'<p class="mut">No talks yet</p>'}
+  <h4>Latest reviews</h4>${(ov.recentReviews||[]).map(r=>`<p>★${r.rating} ${esc(r.title)} — ${esc(r.text)} ${r.demo?aBadge('DEMO','amber'):''}</p>`).join('')||'<p class="mut">No reviews yet</p>'}</div>
   <div class="panel"><div class="panelhead"><div><h3>Total activity</h3><span class="sub2">Visits, new users and chats across all channels — last 14 days</span></div></div>
     <div class="phx-biggrid">
       <div>${stat('Total users',ov.users,'+'+(ov.newUsersToday||0)+' today')}
@@ -1047,14 +1248,18 @@ function adminTraffic(){
   return `<div class="panel"><div class="panelhead"><div><h3>Total activity</h3><span class="sub2">Visits, new users and chats — last 14 days</span></div></div>${aActivityChart()}</div>
   <div class="chartgrid"><div class="panel"><div class="panelhead"><div><h3>Traffic sources</h3><span class="sub2">Ranked by visits + users</span></div></div>${aSourceBars()}</div>
   ${aDonut('Top two sources',top.source,top.visits,second.source,second.visits)}</div>
-  <div class="panel"><div class="panelhead"><div><h3>Traffic by source</h3><span class="sub2">Share links with ?utm_source=facebook (or youtube/google/tiktok) to track campaigns exactly</span></div></div>${aTrafficTable()}</div>`;
+  <div class="panel"><div class="panelhead"><div><h3>Traffic by source</h3><span class="sub2">Share links with ?utm_source=facebook (or youtube/google/tiktok) to track campaigns exactly</span></div></div>${aTrafficTable()}</div><div class="panel"><div class="panelhead"><div><h3>🌍 Country-wise views</h3><span class="sub2">Views, users, chats, revenue by country</span></div></div>${aCountryTable()}</div>`;
 }
+function aCountryTable(){const rows=adminData.ov.countryViews||[];return `<div class="admintable"><table><tr><th>Country</th><th>Views</th><th>Share</th><th>Users</th><th>Online</th><th>Chats</th><th>Revenue</th><th>Conv.</th></tr>${rows.map(r=>`<tr><td><b>${esc(r.country)}</b></td><td>${r.views}</td><td>${r.viewPct}%</td><td>${r.users} (${r.registered} reg)</td><td>${r.online}</td><td>${r.chats}</td><td>${r.revenue} BDT</td><td>${r.convRate}%</td></tr>`).join('')||'<tr><td>No country data yet</td></tr>'}</table></div>`}
 function aFilteredUsers(){
   const q=adminState.q;
   return adminData.users.filter(u=>{
     if(adminState.userType==='registered'&&u.guest)return false;
     if(adminState.userType==='guest'&&!u.guest)return false;
     if(adminState.userType==='online'&&!u.online)return false;
+    if(['seeker','provider','company'].includes(adminState.userType)&&u.accountType!==adminState.userType)return false;
+    if(adminState.userType==='suspended'&&!(u.suspended||u.banned))return false;
+    if(adminState.userType==='archived'&&!u.archived)return false;
     if(adminState.userScope!=='all'&&u.scope!==adminState.userScope)return false;
     if(adminState.userVerified==='verified'&&(u.guest||!u.emailVerified))return false;
     if(adminState.userVerified==='unverified'&&(u.guest||u.emailVerified))return false;
@@ -1068,7 +1273,7 @@ function adminUsers(){
   return `<div class="panel"><div class="panelhead"><div><h3>Users</h3><span class="mut">${list.length} shown · online first</span></div><div class="sp"></div>
     <div class="filters">
       <select onchange="adminFilter('userType',this.value)">
-        ${[['all','All types'],['registered','Registered'],['guest','Guests'],['online','Online now']].map(([v,l])=>`<option value="${v}" ${adminState.userType===v?'selected':''}>${l}</option>`).join('')}</select>
+        ${[['all','All'],['seeker','Seekers'],['provider','Providers'],['company','Companies'],['registered','Registered'],['guest','Guests'],['online','Online'],['suspended','Suspended'],['archived','Archived']].map(([v,l])=>`<option value="${v}" ${adminState.userType===v?'selected':''}>${l}</option>`).join('')}</select>
       <select onchange="adminFilter('userScope',this.value)">
         ${[['all','All scopes'],['BD','Bangladesh'],['GLOBAL','Global']].map(([v,l])=>`<option value="${v}" ${adminState.userScope===v?'selected':''}>${l}</option>`).join('')}</select>
       <select onchange="adminFilter('userVerified',this.value)">
@@ -1088,7 +1293,10 @@ function adminUsers(){
       <td><button class="btn sm" onclick="adminOpenUser('${u.id}')">View</button>
       ${u.guest?'':`<button class="btn sm ghost" onclick="adminResetPassword('${u.id}')">Reset password</button>`}
       <button class="btn sm ghost" onclick="adminBadge('${u.id}')">Badge</button>
-      <button class="btn sm ghost" onclick="adminAct({action:'${u.banned?'unban':'ban'}',userId:'${u.id}'})">${u.banned?'Unban':'Ban'}</button></td></tr>`).join('')
+      <button class="btn sm ghost" onclick="adminAct({action:'${u.banned?'unban':'ban'}',userId:'${u.id}'})">${u.banned?'Unban':'Ban'}</button>
+      <button class="btn sm ghost" onclick="adminAct({action:'user-suspend',userId:'${u.id}',value:${u.suspended?'false':'true'}})">${u.suspended?'Unsuspend':'Suspend'}</button>
+      <button class="btn sm ghost" onclick="adminAct({action:'user-featured',userId:'${u.id}'})">Feature</button>
+      <button class="btn sm ghost" onclick="adminAct({action:'user-type',userId:'${u.id}',accountType:'${u.accountType==='provider'?'seeker':'provider'}'})">Make ${u.accountType==='provider'?'seeker':'provider'}</button></td></tr>`).join('')
       ||'<tr><td colspan="9">No users match these filters.</td></tr>'}</table></div>
     ${aPager('user',pg.page,pg.pages,pg.total)}</div>`;
 }
@@ -1151,18 +1359,32 @@ function adminCategories(){
     ${adminData.categories.map(c=>`<tr><td><b>${esc(c.icon)} ${esc(c.name)}</b><br><span class="mut mono">${esc(c.id)}</span></td><td>${esc(c.group)}</td>
       <td>${c.focus?aBadge('Focus','coral'):'—'}</td><td>${c.disclaimer?aBadge('Yes','amber'):'—'}</td>
       <td>${c.hidden?aBadge('Hidden','grey'):aBadge('Visible','green')}</td>
-      <td><button class="btn sm ghost" onclick="adminAct({action:'category-hide',categoryId:'${c.id}'})">${c.hidden?'Show':'Hide'}</button></td></tr>`).join('')}
+      <td><button class="btn sm ghost" onclick="adminAct({action:'category-hide',categoryId:'${c.id}'})">${c.hidden?'Show':'Hide'}</button>
+      <button class="btn sm ghost" onclick="adminAct({action:'category-focus',categoryId:'${c.id}'})">Toggle focus</button>
+      <button class="btn sm ghost" onclick="adminEditCategory('${c.id}','${esc(c.name)}')">Edit</button></td></tr>`).join('')}
     </table></div></div>`;
 }
+function adminEditCategory(id,name){showModal(`<h3>Edit category</h3><label>Name</label><input id="ec_name" value="${name}"><label>Description</label><textarea id="ec_desc"></textarea><label>Parent category id</label><input id="ec_parent"><p><button class="btn" onclick="adminAct({action:'category-edit',categoryId:'${id}',name:$('#ec_name').value,description:$('#ec_desc').value,parent:$('#ec_parent').value});closeModal()">Save</button></p>`)}
 function adminSiteSettings(){const st=adminData.siteSettings||{settings:{},categoryRequests:[]};const set=st.settings||{};
  return `<div class="panel"><h3>Site settings</h3>
  <label><input type="checkbox" id="as_photo" ${set.photoUpload?'checked':''} style="width:auto"> Photo upload ON at registration/profile</label>
  <label>Registration form fields (comma separated)</label><input id="as_reg" value="${esc((set.registrationFields||[]).join(', '))}">
  <label>Login form fields (comma separated)</label><input id="as_login" value="${esc((set.loginFields||[]).join(', '))}">
- <p><button class="btn" onclick="adminAct({action:'settings',photoUpload:document.querySelector('#as_photo').checked,registrationFields:document.querySelector('#as_reg').value.split(',').map(x=>x.trim()),loginFields:document.querySelector('#as_login').value.split(',').map(x=>x.trim())})">Save settings</button></p></div>
+ <label>Site name</label><input id="as_site" value="${esc(set.siteName||'Meet the People')}">
+ <label>Announcement</label><input id="as_ann" value="${esc(set.announcement||'')}">
+ <label>Marketplace commission %</label><input id="as_comm" type="number" value="${set.commissionPercent??10}">
+ <label>Session commission %</label><input id="as_scomm" type="number" value="${set.sessionCommissionPercent??10}">
+ <label>Minimum payout BDT</label><input id="as_minpay" type="number" value="${set.minPayout??500}">
+ <label><input type="checkbox" id="as_maint" ${set.maintenance?'checked':''} style="width:auto"> Maintenance mode</label>
+ <label><input type="checkbox" id="as_hidden" ${set.hiddenMode!==false?'checked':''} style="width:auto"> Hidden mode allowed</label>
+ <label><input type="checkbox" id="as_listing" ${set.listingApproval!==false?'checked':''} style="width:auto"> Listing approval required</label>
+ <label>Trust / safety text</label><textarea id="as_trust">${esc(set.trustText||'')}</textarea>
+ <label>SEO title</label><input id="as_seo" value="${esc(set.seoTitle||'')}">
+ <p><button class="btn" onclick="adminSaveSettings()">Save settings</button></p></div>
  <div class="panel"><h3>Category requests (admin approval)</h3>
  ${(st.categoryRequests||[]).map(r=>`<div class="card" style="margin:8px 0"><b>${esc(r.name)}</b> ${aBadge(r.status)}<p>${esc(r.detail)}</p><p class="mut">Skill: ${esc(r.skill||'')} · Group: ${esc(r.group||'')}</p>
  ${r.status==='pending'?`<button class="btn sm" onclick="adminAct({action:'category-request-approve',requestId:'${r.id}'})">Approve</button> <button class="btn sm ghost" onclick="adminAct({action:'category-request-reject',requestId:'${r.id}'})">Reject</button>`:''}</div>`).join('')||'<p class="mut">No category requests</p>'}</div>`}
+async function adminSaveSettings(){await adminAct({action:'settings',settings:{photoUpload:$('#as_photo').checked,registrationFields:$('#as_reg').value.split(',').map(x=>x.trim()).filter(Boolean),loginFields:$('#as_login').value.split(',').map(x=>x.trim()).filter(Boolean),siteName:$('#as_site').value,announcement:$('#as_ann').value,commissionPercent:Number($('#as_comm').value),sessionCommissionPercent:Number($('#as_scomm').value),minPayout:Number($('#as_minpay').value),maintenance:$('#as_maint').checked,hiddenMode:$('#as_hidden').checked,listingApproval:$('#as_listing').checked,trustText:$('#as_trust').value,seoTitle:$('#as_seo').value}})}
 function adminContact(){
   return `<div class="panel"><h3>Contact messages</h3><p class="mut">${adminData.contact.length} messages</p>
   ${adminData.contact.map(c=>`<div class="card" style="margin:8px 0"><b>${esc(c.name)}</b> · ${esc(c.email)}
@@ -1186,7 +1408,7 @@ function adminEmail(){
     <tr><td>SMTP_FROM</td><td>${esc(em.smtp.from||'— not set')}</td></tr></table></div>
     <p class="mut">Owner sets these in Render → Environment. Never put the SMTP password in chat.</p></div>
   <div class="panel"><h3>Email templates</h3><p class="mut">Placeholders: <span class="mono">{{name}}</span> <span class="mono">{{link}}</span> <span class="mono">{{code}}</span></p>
-    ${[['verification','Verification email'],['welcome','Welcome email'],['passwordReset','Password reset email']].map(([k,label])=>`
+    ${Object.keys(em.templates).map(k=>[k,k+' email']).map(([k,label])=>`
     <div class="card" style="margin:8px 0"><b>${label}</b>
     <label>Subject</label><input id="tpl_${k}_subject" value="${esc(em.templates[k].subject)}">
     <label>Body</label><textarea id="tpl_${k}_body" rows="7">${esc(em.templates[k].body)}</textarea></div>`).join('')}
