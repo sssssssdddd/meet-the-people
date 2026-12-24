@@ -129,6 +129,61 @@ async function api(path, body, token) {
     r = await api('/api/categories'); ok('new category listed', r.j.categories.some(x => x.name === 'Test Category XYZ'));
     r = await api('/api/admin/action', { action: 'badge', userId: b.j.me.id, badge: 'Verified Mentor' }, at); ok('admin badge', r.j.ok);
     r = await api('/api/admin/chats', null, at); ok('admin chats history', r.j.chats.length >= 2);
+    const adminChat = r.j.chats.find(x => x.id === chatId);
+    ok('admin chat who/category/mode/scope/duration/history',
+      adminChat && adminChat.a && adminChat.b && adminChat.aUser.type && adminChat.bUser.type
+      && adminChat.category === 'Business / Startup / Product Idea' && adminChat.categoryId === 'business'
+      && adminChat.mode === 'Hidden' && adminChat.scopeLabel === 'Bangladesh'
+      && adminChat.startedAt && adminChat.endedAt && typeof adminChat.durationMinutes === 'number'
+      && adminChat.messageCount >= 1 && adminChat.messages[0].senderName);
+    r = await api('/api/admin/chat?id=' + chatId, null, at);
+    ok('admin single chat full history', r.j.chat && r.j.chat.id === chatId && r.j.chat.messages.length >= 1);
+    r = await api('/api/admin/users', null, at);
+    const adminA = r.j.users.find(u => u.email === 'rahim@test.bd');
+    const adminGuest = r.j.users.find(u => u.guest);
+    ok('admin users type/category/verified/joined/scope/chat totals',
+      adminA && adminA.type === 'Registered' && adminA.categoryNames.includes('Business / Startup / Product Idea')
+      && adminA.role === 'Idea Giver' && adminA.verifiedStatus === 'Verified' && !!adminA.joinedAt
+      && adminA.scopeLabel === 'Bangladesh' && adminA.chatCount >= 1
+      && typeof adminA.totalChatMinutes === 'number' && adminGuest && adminGuest.type === 'Guest');
+    r = await api('/api/admin/overview', null, at);
+    ok('admin overview totals + top topics',
+      r.j.guests >= 1 && r.j.verified >= 2 && r.j.totalMessages >= 1
+      && typeof r.j.totalChatMinutes === 'number' && Array.isArray(r.j.topTopics)
+      && r.j.topTopics[0].categoryId === 'business' && r.j.topTopics[0].chats >= 2
+      && r.j.topTopics[0].users >= 2);
+    r = await api('/api/admin/top-topics', null, at);
+    ok('admin top topics endpoint', r.j.topTopics.length >= 1 && r.j.topTopics[0].score > 0);
+    r = await api('/api/admin/reset-password', { userId: b.j.me.id }, at);
+    ok('admin reset password generates temporary', r.j.ok === true && !!r.j.temporaryPassword
+      && r.j.temporaryPassword.length >= 6);
+    const tempPw = r.j.temporaryPassword;
+    r = await api('/api/login', { who: 'karim@test.bd', password: 'secret2' });
+    ok('old password rejected after admin reset', r.status === 401);
+    r = await api('/api/login', { who: 'karim@test.bd', password: tempPw });
+    ok('temporary password logs in', !!r.j.token);
+    r = await api('/api/admin/action', { action: 'reset-password', userId: b.j.me.id, newPassword: 'newpass123' }, at);
+    ok('admin reset password via action', r.j.ok === true && r.j.temporaryPassword === 'newpass123');
+    r = await api('/api/login', { who: 'karim@test.bd', password: 'newpass123' });
+    ok('admin-set password logs in', !!r.j.token);
+    r = await api('/api/admin/reset-password', { userId: c.j.me.id }, at);
+    ok('guest password reset rejected', r.status === 400);
+    r = await api('/api/visit', { path: '#/', scope: 'BD', referrer: '' }, a.j.token);
+    ok('visit tracking', r.j.ok === true);
+    r = await api('/api/admin/overview', null, at);
+    ok('admin overview visits + 14-day series',
+      r.j.visits >= 1 && r.j.visitsToday >= 1 && Array.isArray(r.j.series14)
+      && r.j.series14.length === 14 && r.j.series14[13].users >= 3
+      && typeof r.j.series14[13].visits === 'number');
+    r = await api('/api/admin/user?id=' + a.j.me.id, null, at);
+    ok('admin user detail drawer data', r.j.user && r.j.user.email === 'rahim@test.bd'
+      && Array.isArray(r.j.chats) && r.j.chats.length >= 1 && Array.isArray(r.j.pitches));
+    r = await fetch(BASE + '/');
+    const homeHtml = await r.text();
+    ok('phoenix dark admin dashboard UI present',
+      homeHtml.includes('adminshell') && homeHtml.includes('Top topics')
+      && homeHtml.includes('Activity — last 14 days') && homeHtml.includes('#0f172a')
+      && homeHtml.includes('adminOpenUser') && homeHtml.includes('adminOpenChat'));
     // email templates editable + test send
     r = await api('/api/admin/email-templates', { templates: { verification:
       { subject: 'CUSTOM verify {{name}}', body: 'Hi {{name}} link {{link}} code {{code}}' } } }, at);

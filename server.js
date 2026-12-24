@@ -76,7 +76,7 @@ const DEFAULT_EMAIL_TEMPLATES = {
     body: 'Hello {{name}},\n\nYour Meet the People password has been reset. If this was you, login here: {{link}}\nIf this was not you, contact admin from the Contact page right away.\n\n— Meet the People',
   },
 };
-let db = { users: [], chats: [], pitches: [], reports: [], categories: [], sessions: [], announcements: [], contact: [], waitlist: [], emailTemplates: null, seq: 1 };
+let db = { users: [], chats: [], pitches: [], reports: [], categories: [], sessions: [], announcements: [], contact: [], waitlist: [], visits: [], emailTemplates: null, seq: 1 };
 function emailTemplates() {
   if (!db.emailTemplates) db.emailTemplates = JSON.parse(JSON.stringify(DEFAULT_EMAIL_TEMPLATES));
   for (const k of Object.keys(DEFAULT_EMAIL_TEMPLATES)) {
@@ -187,6 +187,7 @@ function seedCategories() {
 function load() {
   try { if (fs.existsSync(DATA_FILE)) db = Object.assign(db, JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'))); } catch (e) { console.error('data load', e.message); }
   if (!Array.isArray(db.waitlist)) db.waitlist = [];
+  if (!Array.isArray(db.visits)) db.visits = [];
   emailTemplates();
   // Legacy registered users (created before email verification existed) stay verified.
   db.users.forEach(u => { if (!u.guest && u.emailVerified === undefined) u.emailVerified = true; });
@@ -224,6 +225,100 @@ function publicUser(u, viewer) {
     favorite: viewer ? viewer.favorites.includes(u.id) : false };
 }
 function notify(u, text, kind) { if (u) { u.notifications.unshift({ id: id('n'), text, kind: kind || 'info', at: now(), read: false }); u.notifications = u.notifications.slice(0, 50); } }
+// ---- Admin analytics helpers (English dashboard data) ----
+const scopeLabel = s => s === 'GLOBAL' ? 'Global' : 'Bangladesh';
+const categoryById = cid => db.categories.find(c => c.id === cid) || null;
+const categoryName = cid => { const c = categoryById(cid); return c ? c.name : (cid || 'General'); };
+const round1 = n => Math.round(n * 10) / 10;
+function chatDurationSeconds(c, at) {
+  const end = c.endedAt || at || now();
+  return Math.max(0, Math.round((end - (c.createdAt || end)) / 1000));
+}
+function adminUserSummary(u) {
+  if (!u) return { id: '', name: 'Deleted user', type: 'Unknown', guest: false, online: false };
+  return {
+    id: u.id, name: u.guest ? (u.name || 'Guest') : u.name, alias: u.alias,
+    type: u.guest ? 'Guest' : 'Registered', guest: !!u.guest,
+    role: u.role || '', helper: !!u.helper, badge: u.badge || '',
+    categories: u.categories || [], categoryNames: (u.categories || []).map(categoryName),
+    scope: u.scope || 'BD', scopeLabel: scopeLabel(u.scope), country: scopeLabel(u.scope),
+    online: online(u), banned: !!u.banned,
+    emailVerified: u.guest ? true : !!u.emailVerified,
+    verifiedStatus: u.guest ? 'Guest (no email)' : (u.emailVerified ? 'Verified' : 'Unverified'),
+  };
+}
+function adminUserView(u) {
+  const chats = db.chats.filter(c => c.a === u.id || c.b === u.id);
+  const totalSeconds = chats.reduce((sum, c) => sum + chatDurationSeconds(c), 0);
+  return {
+    ...publicUser(u, null), ...adminUserSummary(u),
+    phone: u.phone || '', email: u.email || '',
+    joinedAt: u.createdAt, createdAt: u.createdAt, lastSeen: u.lastSeen,
+    chatCount: chats.length,
+    liveChatCount: chats.filter(c => c.active).length,
+    endedChatCount: chats.filter(c => !c.active).length,
+    totalChatSeconds: totalSeconds,
+    totalChatMinutes: round1(totalSeconds / 60),
+    messagesSent: chats.reduce((sum, c) => sum + c.messages.filter(m => m.from === u.id).length, 0),
+    pitchCount: db.pitches.filter(p => p.uid === u.id).length,
+    favoritesCount: (u.favorites || []).length,
+    blockedCount: (u.blocked || []).length,
+  };
+}
+function adminChatView(c) {
+  const aUser = adminUserSummary(byId(c.a));
+  const bUser = adminUserSummary(byId(c.b));
+  const durationSeconds = chatDurationSeconds(c);
+  const lastMessage = c.messages.length ? c.messages[c.messages.length - 1] : null;
+  return {
+    id: c.id,
+    a: aUser.name, b: bUser.name, aUser, bUser,
+    category: categoryName(c.category), categoryId: c.category,
+    categoryIcon: (categoryById(c.category) || {}).icon || '',
+    scope: c.scope || 'BD', scopeLabel: scopeLabel(c.scope),
+    hidden: !!c.hidden, mode: c.hidden ? 'Hidden' : 'Public',
+    revealed: Array.isArray(c.revealed) && c.revealed.length > 0,
+    active: !!c.active, status: c.active ? 'Live' : 'Ended',
+    startedAt: c.createdAt, createdAt: c.createdAt, endedAt: c.endedAt || null,
+    lastMessageAt: lastMessage ? lastMessage.at : null,
+    durationSeconds, durationMinutes: round1(durationSeconds / 60),
+    messageCount: c.messages.length,
+    messages: c.messages.map(m => {
+      const sender = m.from === c.a ? aUser : (m.from === c.b ? bUser : adminUserSummary(byId(m.from)));
+      return { ...m, senderName: sender.name, senderType: sender.type };
+    }),
+  };
+}
+function topTopics(limit) {
+  const rows = new Map();
+  const rowFor = cid => {
+    if (!rows.has(cid)) {
+      const cat = categoryById(cid);
+      rows.set(cid, { categoryId: cid, category: categoryName(cid), name: categoryName(cid),
+        icon: cat ? cat.icon : '', group: cat ? cat.group : '',
+        users: 0, onlineUsers: 0, registeredUsers: 0, guestUsers: 0,
+        chats: 0, liveChats: 0, messages: 0, totalChatMinutes: 0, waitlist: 0, score: 0 });
+    }
+    return rows.get(cid);
+  };
+  db.categories.forEach(c => rowFor(c.id));
+  db.users.forEach(u => (u.categories || []).forEach(cid => {
+    const r = rowFor(cid); r.users++;
+    if (online(u)) r.onlineUsers++;
+    if (u.guest) r.guestUsers++; else r.registeredUsers++;
+  }));
+  db.chats.forEach(c => {
+    const r = rowFor(c.category); r.chats++;
+    if (c.active) r.liveChats++;
+    r.messages += c.messages.length;
+    r.totalChatMinutes = round1(r.totalChatMinutes + chatDurationSeconds(c) / 60);
+  });
+  (db.waitlist || []).forEach(w => { rowFor(w.category).waitlist++; });
+  const list = [...rows.values()].map(r => ({
+    ...r, score: r.chats * 10 + r.messages + r.users * 2 + r.onlineUsers * 3 + r.waitlist * 5,
+  })).sort((x, y) => y.score - x.score || y.chats - x.chats || y.users - x.users || x.category.localeCompare(y.category));
+  return limit ? list.slice(0, limit) : list;
+}
 function chatView(c, me) {
   const other = byId(c.a === me.id ? c.b : c.a);
   const hiddenForMe = c.hidden && !c.revealed.includes(me.id);
@@ -246,6 +341,22 @@ function newChat(a, b, category, scope, hidden) {
     messages: [], active: true, createdAt: now(), endedAt: null, call: null, ratedBy: [] };
   db.chats.push(c); save(); return c;
 }
+const dayKey = ts => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ts));
+function activitySeries(days) {
+  const out = [];
+  const today = new Date(dayKey(now()) + 'T00:00:00+06:00').getTime();
+  for (let i = days - 1; i >= 0; i--) {
+    const start = today - i * 86400000, key = dayKey(start);
+    out.push({ date: key, label: key.slice(5), visits: 0, users: 0, registered: 0, guests: 0, chats: 0, messages: 0 });
+  }
+  const byKey = Object.fromEntries(out.map(x => [x.date, x]));
+  (db.visits || []).forEach(v => { const r = byKey[dayKey(v.at)]; if (r) r.visits++; });
+  db.users.forEach(u => { const r = byKey[dayKey(u.createdAt || now())]; if (r) { r.users++; if (u.guest) r.guests++; else r.registered++; } });
+  db.chats.forEach(c => { const r = byKey[dayKey(c.createdAt || now())]; if (r) r.chats++;
+    c.messages.forEach(m => { const mr = byKey[dayKey(m.at || c.createdAt || now())]; if (mr) mr.messages++; }); });
+  return out;
+}
+
 const queue = []; // {uid, category, scope, hidden, at}
 function tryMatch(me, category, scope, hidden) {
   for (let i = 0; i < queue.length; i++) {
@@ -331,6 +442,18 @@ const server = http.createServer(async (req, res) => {
       if (isUnverified(me)) { send(res, 403, { error: 'email_not_verified', message: 'Please verify your email first. Check your inbox or resend the verification email.' }); return true; } return false; };
 
     if (p === '/api/health') return send(res, 200, { ok: true, users: db.users.length, chats: db.chats.length, categories: db.categories.length, aiConfigured: !!process.env.AI_API_KEY, smtpConfigured: smtpConfig().configured });
+    if (p === '/api/visit' && req.method === 'POST') {
+      const visitPath = clean(body.path, 120) || '/';
+      if (!visitPath.includes('admin')) {
+        db.visits.push({ id: id('v'), at: now(), path: visitPath,
+          scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
+          referrer: clean(body.referrer, 200), uid: me && !me.admin ? me.id : '',
+          guest: !!(me && me.guest) });
+        if (db.visits.length > 10000) db.visits = db.visits.slice(-10000);
+        save();
+      }
+      return send(res, 200, { ok: true });
+    }
     if (p === '/api/categories') {
       const counts = {};
       db.users.forEach(u => { if (online(u)) u.categories.forEach(c => counts[c] = (counts[c] || 0) + 1); });
@@ -614,20 +737,81 @@ const server = http.createServer(async (req, res) => {
     }
     if (p.startsWith('/api/admin/')) {
       if (!me || !me.admin) return send(res, 401, { error: 'admin login required' });
-      if (p === '/api/admin/overview') return send(res, 200, {
-        users: db.users.length, registered: db.users.filter(u => !u.guest).length,
-        online: db.users.filter(online).length, chats: db.chats.length,
-        liveChats: db.chats.filter(c => c.active).length, pitches: db.pitches.length,
-        reportsOpen: db.reports.filter(r => r.status === 'open').length,
-        aiConfigured: !!process.env.AI_API_KEY, categories: db.categories.length,
-        smtpConfigured: smtpConfig().configured,
-        pendingVerification: db.users.filter(u => isUnverified(u)).length });
-      if (p === '/api/admin/users') return send(res, 200, { users: db.users.slice().reverse().map(u => ({
-        ...publicUser(u, null), phone: u.phone, email: u.email, banned: u.banned, createdAt: u.createdAt,
-        emailVerified: u.guest ? true : !!u.emailVerified })) });
-      if (p === '/api/admin/chats') return send(res, 200, { chats: db.chats.slice().reverse().slice(0, 100).map(c => ({
-        id: c.id, category: c.category, hidden: c.hidden, active: c.active, createdAt: c.createdAt, endedAt: c.endedAt,
-        a: byId(c.a) ? byId(c.a).name : '?', b: byId(c.b) ? byId(c.b).name : '?', messages: c.messages })) });
+      if (p === '/api/admin/overview') {
+        const totalChatSeconds = db.chats.reduce((sum, c) => sum + chatDurationSeconds(c), 0);
+        const topics = topTopics(10);
+        const series14 = activitySeries(14);
+        const todayRow = series14[series14.length - 1] || {};
+        return send(res, 200, {
+          users: db.users.length,
+          registered: db.users.filter(u => !u.guest).length,
+          guests: db.users.filter(u => u.guest).length,
+          verified: db.users.filter(u => !u.guest && u.emailVerified).length,
+          unverified: db.users.filter(u => isUnverified(u)).length,
+          online: db.users.filter(online).length,
+          onlineRegistered: db.users.filter(u => !u.guest && online(u)).length,
+          onlineGuests: db.users.filter(u => u.guest && online(u)).length,
+          bangladeshUsers: db.users.filter(u => (u.scope || 'BD') === 'BD').length,
+          globalUsers: db.users.filter(u => u.scope === 'GLOBAL').length,
+          banned: db.users.filter(u => u.banned).length,
+          chats: db.chats.length,
+          liveChats: db.chats.filter(c => c.active).length,
+          endedChats: db.chats.filter(c => !c.active).length,
+          hiddenChats: db.chats.filter(c => c.hidden).length,
+          publicChats: db.chats.filter(c => !c.hidden).length,
+          totalMessages: db.chats.reduce((sum, c) => sum + c.messages.length, 0),
+          totalChatMinutes: round1(totalChatSeconds / 60),
+          averageChatMinutes: db.chats.length ? round1(totalChatSeconds / 60 / db.chats.length) : 0,
+          pitches: db.pitches.length,
+          reports: db.reports.length,
+          reportsOpen: db.reports.filter(r => r.status === 'open').length,
+          contactMessages: db.contact.length,
+          waitlist: (db.waitlist || []).length,
+          aiConfigured: !!process.env.AI_API_KEY, categories: db.categories.length,
+          smtpConfigured: smtpConfig().configured,
+          pendingVerification: db.users.filter(u => isUnverified(u)).length,
+          visits: (db.visits || []).length,
+          visitsToday: todayRow.visits || 0,
+          newUsersToday: todayRow.users || 0,
+          chatsToday: todayRow.chats || 0,
+          messagesToday: todayRow.messages || 0,
+          series14, activitySeries: series14,
+          topTopics: topics, topCategories: topics,
+        });
+      }
+      if (p === '/api/admin/top-topics') return send(res, 200, { topTopics: topTopics(20), topics: topTopics() });
+      if (p === '/api/admin/users') {
+        const q = (url.searchParams.get('q') || '').toLowerCase();
+        const type = url.searchParams.get('type') || '';
+        let list = db.users.slice().sort((a, b) =>
+          (online(b) - online(a)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+        if (type === 'registered') list = list.filter(u => !u.guest);
+        if (type === 'guest') list = list.filter(u => u.guest);
+        if (q) list = list.filter(u => [u.name, u.email, u.phone, u.role, ...(u.categories || []).map(categoryName)]
+          .join(' ').toLowerCase().includes(q));
+        return send(res, 200, { users: list.map(adminUserView), total: list.length });
+      }
+      if (p === '/api/admin/chats') {
+        const limit = Math.max(1, Math.min(500, Number(url.searchParams.get('limit')) || 100));
+        const offset = Math.max(0, Number(url.searchParams.get('offset')) || 0);
+        const sorted = db.chats.slice().sort((a, b) =>
+          ((b.active ? 1 : 0) - (a.active ? 1 : 0)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+        return send(res, 200, { chats: sorted.slice(offset, offset + limit).map(adminChatView),
+          total: sorted.length, limit, offset });
+      }
+      if (p === '/api/admin/chat') {
+        const c = db.chats.find(x => x.id === url.searchParams.get('id'));
+        if (!c) return send(res, 404, { error: 'chat not found' });
+        return send(res, 200, { chat: adminChatView(c) });
+      }
+      if (p === '/api/admin/user') {
+        const u = byId(url.searchParams.get('id'));
+        if (!u) return send(res, 404, { error: 'user not found' });
+        const chats = db.chats.filter(c => c.a === u.id || c.b === u.id)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 50).map(adminChatView);
+        return send(res, 200, { user: adminUserView(u), chats,
+          pitches: db.pitches.filter(x => x.uid === u.id).reverse() });
+      }
       if (p === '/api/admin/reports') return send(res, 200, { reports: db.reports.slice().reverse() });
       if (p === '/api/admin/categories') return send(res, 200, { categories: db.categories });
       if (p === '/api/admin/contact') return send(res, 200, { contact: db.contact.slice().reverse() });
@@ -669,7 +853,32 @@ const server = http.createServer(async (req, res) => {
           message: r.sent ? 'Test email sent to ' + to
             : 'SMTP not configured / send failed — preview below shows exactly what would be sent.' });
       }
+      const resetUserPassword = async () => {
+        const u = byId(body.userId);
+        if (!u) return send(res, 404, { error: 'User not found.' });
+        if (u.guest) return send(res, 400, { error: 'Guests do not have a password to reset.' });
+        let temporaryPassword = String(body.newPassword || body.password || '');
+        const generated = !temporaryPassword;
+        if (!temporaryPassword) {
+          temporaryPassword = 'Meet-' + crypto.randomBytes(4).toString('hex') + '-' +
+            Math.floor(100 + Math.random() * 900);
+        }
+        if (temporaryPassword.length < 6) return send(res, 400, { error: 'New password must be 6+ characters.' });
+        u.salt = crypto.randomBytes(8).toString('hex');
+        u.passHash = hash(temporaryPassword, u.salt);
+        for (const [token, uid] of tokens.entries()) if (uid === u.id) tokens.delete(token);
+        notify(u, 'Your password was reset by admin. Please login with the new password given by admin.', 'info');
+        save();
+        const mail = await sendTemplatedEmail('passwordReset', u, { link: appBase(req) + '/#/login' })
+          .catch(e => ({ sent: false, smtpConfigured: smtpConfig().configured, reason: e.message }));
+        return send(res, 200, { ok: true, userId: u.id, name: u.name, email: u.email,
+          temporaryPassword, generated, emailSent: !!mail.sent,
+          smtpConfigured: !!mail.smtpConfigured,
+          message: 'Password reset for ' + u.name + '. Share the temporary password securely; old login sessions were signed out.' });
+      };
+      if (p === '/api/admin/reset-password' && req.method === 'POST') return resetUserPassword();
       if (p === '/api/admin/action' && req.method === 'POST') {
+        if (body.action === 'reset-password') return resetUserPassword();
         if (body.action === 'ban') { const u = byId(body.userId); if (u) u.banned = true; }
         if (body.action === 'unban') { const u = byId(body.userId); if (u) u.banned = false; }
         if (body.action === 'badge') { const u = byId(body.userId); if (u) u.badge = clean(body.badge, 80); }
