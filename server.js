@@ -71,12 +71,17 @@ const DEFAULT_EMAIL_TEMPLATES = {
     subject: 'Welcome to Meet the People, {{name}}!',
     body: 'Hello {{name}},\n\nYour email is verified. You can now Talk Now, create a Pitch Card and meet people by purpose — Business, Startup and Product Ideas first.\n\nOpen Meet the People: {{link}}\n\n— Meet the People',
   },
+  order: { subject:'Your Meet the People order update', body:'Hello {{name}},\n\nYour order update is ready. Open your account: {{link}}\n\n— Meet the People' },
+  session: { subject:'Your Meet the People session update', body:'Hello {{name}},\n\nYour session update is ready: {{link}}\n\n— Meet the People' },
+  payout: { subject:'Your Meet the People payout update', body:'Hello {{name}},\n\nYour payout update is ready: {{link}}\n\n— Meet the People' },
+  collaboration: { subject:'Meet the People collaboration update', body:'Hello {{name}},\n\nYour collaboration request update: {{link}}\n\n— Meet the People' },
+  support: { subject:'Meet the People support reply', body:'Hello {{name}},\n\nSupport replied to your ticket: {{link}}\n\n— Meet the People' },
   passwordReset: {
     subject: 'Your Meet the People password was reset',
     body: 'Hello {{name}},\n\nYour Meet the People password has been reset. If this was you, login here: {{link}}\nIf this was not you, contact admin from the Contact page right away.\n\n— Meet the People',
   },
 };
-let db = { users: [], chats: [], pitches: [], reports: [], categories: [], sessions: [], announcements: [], contact: [], waitlist: [], visits: [], calls: [], emailTemplates: null, seq: 1, categoryRequests: [], stories: [], battles: [], collaborations: [], settings: null };
+let db = { users: [], chats: [], pitches: [], reports: [], categories: [], sessions: [], announcements: [], contact: [], waitlist: [], visits: [], calls: [], emailTemplates: null, seq: 1, categoryRequests: [], stories: [], battles: [], collaborations: [], settings: null, admins: [], adminRoles: [], adminModules: null, membershipPlans: [], payments: [], products: [], orders: [], auditLogs:[], loginLogs:[], securityLogs:[], verifications:[], matchRequests:[], tickets:[], ledger:[], payouts:[], invoices:[], disputes:[], reviews:[], coupons:[], articles:[], emailLogs:[], campaigns:[], files:[], courses:[], enrollments:[], companies:[], deals:[], segments:[], stockMovements:[], commissionRules:[], notificationTemplates:[], availability:[], inquiries:[] };
 function emailTemplates() {
   if (!db.emailTemplates) db.emailTemplates = JSON.parse(JSON.stringify(DEFAULT_EMAIL_TEMPLATES));
   for (const k of Object.keys(DEFAULT_EMAIL_TEMPLATES)) {
@@ -160,6 +165,7 @@ async function sendTemplatedEmail(kind, user, vars) {
   const tpl = emailTemplates()[kind] || DEFAULT_EMAIL_TEMPLATES[kind];
   const { subject, body } = renderTemplate(tpl, { name: user.name || '', link: '', code: '', ...vars });
   const r = await smtpSend({ to: user.email, subject, body });
+  db.emailLogs=db.emailLogs||[]; db.emailLogs.unshift({id:'em_'+Date.now().toString(36),kind,to:user.email,subject,sent:!!r.sent,smtpConfigured:!!r.smtpConfigured,reason:r.reason||'',at:Date.now()}); db.emailLogs=db.emailLogs.slice(0,500);
   return { ...r, preview: { subject, body } };
 }
 function appBase(req) {
@@ -190,11 +196,11 @@ function load() {
   if (!Array.isArray(db.visits)) db.visits = [];
   if (!Array.isArray(db.calls)) db.calls = [];
   emailTemplates();
-  ['categoryRequests','stories','battles','collaborations'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
-  if(!db.settings)db.settings={photoUpload:true,registrationFields:['name','phone','email','password','accountType','intent','categories','photo','district'],loginFields:['who','password']};
+  ['categoryRequests','stories','battles','collaborations','admins','adminRoles','membershipPlans','payments','products','orders','auditLogs','loginLogs','securityLogs','verifications','matchRequests','tickets','ledger','payouts','invoices','disputes','reviews','coupons','articles','emailLogs','campaigns','files','courses','enrollments','companies','deals','segments','stockMovements','commissionRules','notificationTemplates','availability','inquiries'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]}); seedAdminData(); seedMarketplace(); seedDashboard();
+  if(!db.settings)db.settings={}; const _ds={commissionPercent:10,sessionCommissionPercent:10,photoUpload:true,registrationFields:['name','phone','email','password','accountType','intent','categories','photo','district','gender','role','skills','bio'],loginFields:['who','password'],siteName:'Meet the People',defaultScope:'BD',language:'English',timezone:'Asia/Dhaka',currency:'BDT',maintenance:false,announcement:'',hiddenMode:true,chatLoginRequired:true,emailVerifiedForChat:true,callDefaultOff:true,listingApproval:true,sellerVerificationThreshold:10000,couponsEnabled:true,minPayout:500,payoutSchedule:'weekly',referralInviterPoints:50,referralInviteePoints:30,matchingWeights:{skills:30,relevance:20,budget:15,location:10,availability:10,rating:10,verification:5},trustText:'No MLM/crypto, no advance-fee, no fake investor/expert claims. Hidden mode is not an NDA.',seoTitle:'Meet the People — Business, Startup & Product Idea People',seoDescription:'Meet people by purpose. Business, startup, product ideas, education and adda.',demoData:true}; for(const k in _ds)if(db.settings[k]===undefined)db.settings[k]=_ds[k];
   // Legacy registered users (created before email verification existed) stay verified.
   db.users.forEach(u => { if (!u.guest && u.emailVerified === undefined) u.emailVerified = true; });
-  seedCategories(); seedDemo();
+  seedCategories(); seedDemo(); seedAdminData();
 }
 let saveTimer = null;
 function save() {
@@ -213,7 +219,7 @@ function makeUser(fields) {
     favorites: [], blocked: [], notifications: [], lastSeen: now(), createdAt: now(),
     callOn: false, gender: '', emailVerified: false, verifyCode: '', verifyToken: '', verifyExpires: 0, verifySentAt: 0,
     alias: 'Person#' + Math.floor(1000 + Math.random() * 9000),
-    source: 'Direct', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '', accountType:'seeker', intent:'learn', photo:'', district:'', points:0, streak:0, lastActiveDay:'', referralCode:'MTP'+Math.random().toString(36).slice(2,8).toUpperCase(), referredBy:'', quickQuestions:['What are you working on?','How can I help you?','What is your biggest challenge?'], demo:false,
+    source: 'Direct', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '', accountType:'seeker', intent:'learn', suspended:false, archived:false, adminNotes:'', verifications:{email:false,phone:false,identity:false,business:false,credential:false,address:false}, featured:false, photo:'', district:'', points:0, streak:0, lastActiveDay:'', referralCode:'MTP'+Math.random().toString(36).slice(2,8).toUpperCase(), referredBy:'', quickQuestions:['What are you working on?','How can I help you?','What is your biggest challenge?'], demo:false,
   }, fields);
 }
 const byId = uid => db.users.find(u => u.id === uid);
@@ -224,10 +230,116 @@ function publicUser(u, viewer) {
     skills: u.skills, categories: u.categories, scope: u.scope, helper: u.helper, badge: u.badge,
     acceptHidden: u.acceptHidden, online: online(u), emailVerified: u.guest ? true : !!u.emailVerified,
     accountType:u.accountType||'seeker', intent:u.intent||'learn', photo:u.photo||'', district:u.district||'', points:u.points||0, streak:u.streak||0, demo:!!u.demo, callOn:!!u.callOn,
-    rating: u.ratingCount ? Math.round(u.ratingSum / u.ratingCount * 10) / 10 : null, ratingCount: u.ratingCount,
+    membership:membershipOf(u),country:u.country||'',verifications:u.verifications||{},featured:!!u.featured,suspended:!!u.suspended,rating: u.ratingCount ? Math.round(u.ratingSum / u.ratingCount * 10) / 10 : null, ratingCount: u.ratingCount,
     favorite: viewer ? viewer.favorites.includes(u.id) : false };
 }
 function notify(u, text, kind) { if (u) { u.notifications.unshift({ id: id('n'), text, kind: kind || 'info', at: now(), read: false }); u.notifications = u.notifications.slice(0, 50); } }
+
+const ADMIN_PERMISSIONS=['overview','analytics','traffic','users','members','payments','finance','chats','reports','categories','content','store','projects','crm','travel','stock','social','email','events','kanban','gallery','files','calendar','contact','settings','roles','verification','matching','support','collaboration','notifications','system','personal'];
+const PRESET_ROLES=[
+ {id:'super-admin',name:'Super Admin',permissions:ADMIN_PERMISSIONS,preset:true},
+ {id:'store-manager',name:'Store Manager',permissions:['overview','store','stock','events','personal'],preset:true},
+ {id:'chat-manager',name:'Chat Manager',permissions:['overview','chats','reports','matching','personal'],preset:true},
+ {id:'user-manager',name:'User Manager',permissions:['overview','users','members','personal'],preset:true},
+ {id:'verification-manager',name:'Verification Manager',permissions:['overview','verification','users','files','personal'],preset:true},
+ {id:'moderator',name:'Moderator',permissions:['overview','reports','chats','content','social','store','personal'],preset:true},
+ {id:'finance',name:'Finance',permissions:['overview','finance','payments','members','analytics','personal'],preset:true},
+ {id:'content-manager',name:'Content Manager',permissions:['overview','content','categories','social','gallery','events','email','notifications','personal'],preset:true},
+ {id:'events-manager',name:'Events Manager',permissions:['overview','events','calendar','travel','personal'],preset:true},
+ {id:'collaboration-manager',name:'Collaboration Manager',permissions:['overview','collaboration','crm','projects','kanban','personal'],preset:true},
+ {id:'operations',name:'Operations',permissions:['overview','projects','kanban','calendar','events','travel','crm','files','stock','personal'],preset:true},
+ {id:'analyst',name:'Analyst',permissions:['overview','analytics','traffic','personal'],preset:true},
+ {id:'support',name:'Support',permissions:['overview','support','contact','email','reports','personal'],preset:true}];
+const MODULES=['store','projects','crm','travel','stock','social','kanban','gallery','files','calendar'];
+function allRoles(){return [...PRESET_ROLES,...(db.adminRoles||[])]}
+function roleById(id){return allRoles().find(r=>r.id===id)}
+function seedAdminData(){
+ if(!db.membershipPlans.length)db.membershipPlans=[
+  {id:'free',name:'Free Member',price:0,currency:'BDT',days:0,features:'Browse, Talk Now after verification, pitch cards'},
+  {id:'premium-monthly',name:'Premium Monthly',price:499,currency:'BDT',days:30,features:'Priority matching, paid-session discounts, premium badge'},
+  {id:'premium-yearly',name:'Premium Yearly',price:3999,currency:'BDT',days:365,features:'All Premium benefits for one year'}];
+ if(!db.adminModules){db.adminModules={};const seed={
+  store:[['Demo: Mentor Session Voucher','Paid session voucher product',500,20],['Demo: Premium Monthly','Membership product',499,999],['Demo: Pitch Review Pack','Expert pitch review',999,10]],
+  projects:[['Demo: Launch Business Category','Grow startup community',0,70],['Demo: University Outreach','Education partners',0,40],['Demo: Company Collaboration Drive','People/skill hunt partners',0,55]],
+  crm:[['Demo Lead: Acme BD','Company collaboration lead',0,0],['Demo Lead: Startup Hub','Mentor partner',0,0],['Demo Lead: University Club','Education partner',0,0]],
+  travel:[['Demo: Dhaka Founders Meet Trip','Dhanmondi meetup travel',0,0],['Demo: Chattogram Mentor Visit','Partner visit',0,0]],
+  stock:[['Demo: Session Vouchers','Digital stock',500,20],['Demo: Event Seats','Pitch night seats',0,50],['Demo: Premium Slots','Monthly premium capacity',499,100]],
+  social:[['Demo: Facebook Pitch Night Post','Scheduled social content',0,0],['Demo: YouTube Mentor Clip','Video content plan',0,0],['Demo: TikTok Adda Hook','Short video plan',0,0]],
+  kanban:[['Demo: Approve company logos','To do',0,0],['Demo: Review reports','Doing',0,0],['Demo: Publish success story','Done',0,0]],
+  gallery:[['Meet the People Logo','Brand logo','/logo.png',0],['Social Share Image','OG image','/og-image.png',0],['Favicon','App icon','/favicon.png',0]],
+  files:[['logo.png','Brand file',0,0],['og-image.png','Share image',0,0],['robots.txt','SEO file',0,0]],
+  calendar:[['Demo: Pitch Night','Weekly session',0,0],['Demo: Mentor Office Hour','Weekly',0,0],['Demo: Company Review','Collaboration approvals',0,0]]};
+  for(const m of MODULES)db.adminModules[m]=(seed[m]||[]).map((x,i)=>({id:'demo_'+m+'_'+(i+1),title:x[0],detail:x[1],value:x[2]||0,qty:x[3]||0,url:m==='gallery'?x[2]:'',status:m==='kanban'?x[1].split(':')[0]&&['To do','Doing','Done'][i%3]:'active',date:new Date(Date.now()+(i+1)*86400000).toISOString().slice(0,10),demo:true,at:Date.now()}));}
+ db.sessions.forEach(x=>{if(x.price===undefined)x.price=x.id==='demo_s2'?500:0;if(!x.currency)x.currency='BDT';if(!x.bookings)x.bookings=[];if(!x.capacity)x.capacity=50});
+}
+function countryFrom(body,req){
+ const h=(req&&req.headers)||{};const code=String(h['cf-ipcountry']||h['x-country-code']||'').toUpperCase();
+ const codes={BD:'Bangladesh',IN:'India',US:'USA',GB:'United Kingdom',AE:'UAE',SA:'Saudi Arabia',MY:'Malaysia',SG:'Singapore',AU:'Australia',CA:'Canada',DE:'Germany',JP:'Japan',CN:'China',PK:'Pakistan',NP:'Nepal'};
+ if(codes[code])return codes[code];
+ const b=body||{};const si=b.sourceInfo||{};
+ if(b.country||si.country)return clean(b.country||si.country,60);
+ const tz=String(b.timezone||si.timezone||'');
+ const zones={'Asia/Dhaka':'Bangladesh','Asia/Kolkata':'India','Asia/Karachi':'Pakistan','Asia/Kathmandu':'Nepal','Asia/Dubai':'UAE','Asia/Riyadh':'Saudi Arabia','Asia/Kuala_Lumpur':'Malaysia','Asia/Singapore':'Singapore','Europe/London':'United Kingdom','America/New_York':'USA','America/Chicago':'USA','America/Los_Angeles':'USA','Australia/Sydney':'Australia','Asia/Tokyo':'Japan'};
+ return zones[tz]||(tz?tz.split('/')[1]?.replace(/_/g,' ')||'Unknown':'Unknown');
+}
+function countryViews(){
+ const by={};const row=c=>by[c]||(by[c]={country:c,views:0,visits:0,users:0,registered:0,guests:0,online:0,chats:0,revenue:0,transactions:0});
+ (db.visits||[]).forEach(v=>{const r=row(v.country||'Unknown');r.views++;r.visits++});
+ db.users.forEach(u=>{const r=row(u.country||'Unknown');r.users++;u.guest?r.guests++:r.registered++;if(online(u))r.online++;r.chats+=db.chats.filter(c=>c.a===u.id||c.b===u.id).length});
+ (db.payments||[]).filter(p=>p.status==='approved').forEach(p=>{const u=byId(p.uid);const r=row((u&&u.country)||p.country||'Unknown');r.revenue+=Number(p.amount)||0;r.transactions++});
+ const total=Math.max(1,(db.visits||[]).length);
+ return Object.values(by).map(r=>({...r,viewPct:round1(r.views/total*100),convRate:r.users?round1(r.transactions/r.users*100):0})).sort((a,b)=>b.views-a.views||b.users-a.users);
+}
+function membershipOf(u){const m=(u&&u.membership)||{plan:'free',expiresAt:0};const active=m.plan==='free'||!m.expiresAt||m.expiresAt>now();return{plan:active?m.plan:'free',expiresAt:m.expiresAt||0,premium:active&&m.plan!=='free'}}
+function seedMarketplace(){if(db.products.length)return;db.products.push(
+ {id:'demo_prod1',sellerId:'demo_1',sellerName:'Demo — Arif Rahman',title:'Demo: 1-hour Startup Mentoring',detail:'Demo service product for marketplace testing.',price:1000,stock:10,status:'approved',demo:true,at:Date.now()},
+ {id:'demo_prod2',sellerId:'demo_6',sellerName:'Demo — Sharmin Akter',title:'Demo: Marketing Plan Review',detail:'Demo consultancy product.',price:1500,stock:5,status:'approved',demo:true,at:Date.now()},
+ {id:'demo_prod3',sellerId:'demo_2',sellerName:'Demo — Nusrat Jahan',title:'Demo: Product UI Feedback',detail:'Demo design feedback service.',price:800,stock:8,status:'approved',demo:true,at:Date.now()});}
+function applyPayment(p,status){
+ const was=p.status; p.status=status;p.reviewedAt=now();
+ if(status==='approved'&&was!=='approved'&&!p.ledgerDone){p.ledgerDone=true;
+   if(p.type==='order'){const o=db.orders.find(x=>x.id===p.orderId);if(o){ledgerEntry('gmv',p.uid,o.total,'Marketplace order '+o.title,o.id);ledgerEntry('commission','platform',o.commission,'Marketplace commission '+o.commissionPercent+'%',o.id);ledgerEntry('seller-payable',o.sellerId,o.sellerEarning,'Seller earning: '+o.title,o.id);makeInvoice(p.uid,'Order: '+o.title,o.total,o.commission,o.id);db.stockMovements.unshift({id:id('stk'),productId:o.productId,title:o.title,qty:-o.qty,reason:'order confirmed',at:now()})}}
+   else if(p.type==='session'){const sess=db.sessions.find(x=>x.id===p.sessionId);const pct=commissionFor('session',sess&&sess.category,sess&&sess.providerId);const comm=Math.round(p.amount*pct)/100;p.commissionPercent=pct;p.commission=comm;p.providerEarning=p.amount-comm;ledgerEntry('gmv',p.uid,p.amount,'Paid session '+p.title,p.sessionId);ledgerEntry('commission','platform',comm,'Session commission '+pct+'%',p.sessionId);if(sess&&sess.providerId)ledgerEntry('provider-payable',sess.providerId,p.providerEarning,'Session earning: '+p.title,p.sessionId);makeInvoice(p.uid,'Session: '+p.title,p.amount,comm,p.sessionId)}
+   else if(p.type==='membership'){ledgerEntry('revenue',p.uid,p.amount,'Membership '+p.title,p.planId);makeInvoice(p.uid,'Membership: '+p.title,p.amount,0,p.planId)}
+   else if(p.type==='course'){ledgerEntry('gmv',p.uid,p.amount,'Course '+p.title,p.courseId);const comm=Math.round(p.amount*commissionFor('session','education',''))/100;ledgerEntry('commission','platform',comm,'Course commission',p.courseId);makeInvoice(p.uid,'Course: '+p.title,p.amount,comm,p.courseId)}
+ }
+ if(status==='approved'){
+  if(p.type==='membership'){const u=byId(p.uid),plan=db.membershipPlans.find(x=>x.id===p.planId);if(u&&plan){u.membership={plan:plan.id,expiresAt:plan.days?now()+plan.days*86400000:0,paidAt:now()};notify(u,'Your '+plan.name+' membership is active.','payment')}}
+  if(p.type==='session'){const sess=db.sessions.find(x=>x.id===p.sessionId),u=byId(p.uid);if(sess){sess.bookings=sess.bookings||[];const bk=sess.bookings.find(x=>x.uid===p.uid);if(bk)bk.status='confirmed';sess.joined=sess.joined||[];if(!sess.joined.includes(p.uid))sess.joined.push(p.uid)}if(u)notify(u,'Paid session booking confirmed: '+(sess?sess.title:''),'payment')}
+ }
+ if(p.type==='order'){const o=db.orders.find(x=>x.id===p.orderId);if(o){o.status=status==='approved'?'confirmed':'rejected';if(status==='approved'){const prod=db.products.find(x=>x.id===o.productId);if(prod)prod.stock=Math.max(0,prod.stock-o.qty);const seller=byId(o.sellerId);if(seller)notify(seller,'Order confirmed: '+o.title+' · you earn '+o.sellerEarning+' BDT after commission.','payment')}}}
+ if(status==='rejected'&&p.type==='session'){const sess=db.sessions.find(x=>x.id===p.sessionId);const bk=sess&&(sess.bookings||[]).find(x=>x.uid===p.uid);if(bk)bk.status='rejected'}
+}
+
+function publicProduct(x){const {sellerId,sellerName,sellerContact,sellerEmail,sellerPhone,sellerAddress,company,...rest}=x;return {...rest,sellerLabel:'Seller via Meet the People',contactMode:'platform-mediated',tradeAssurance:!!x.tradeAssurance}}
+function auditLog(actor,action,target,detail){db.auditLogs=db.auditLogs||[];db.auditLogs.unshift({id:id('aud'),actor:actor?(actor.username||actor.name||actor.id):'system',action,target:String(target||''),detail:clean(detail,500),at:now()});db.auditLogs=db.auditLogs.slice(0,1000)}
+function ledgerEntry(type,uid,amount,detail,ref){const e={id:id('led'),type,uid:uid||'',amount:Math.round(Number(amount||0)*100)/100,currency:'BDT',detail:clean(detail,300),ref:String(ref||''),at:now()};db.ledger.unshift(e);return e}
+function makeInvoice(uid,title,amount,commission,ref){const inv={id:id('inv'),number:'MTP-'+new Date().getFullYear()+'-'+String((db.invoices.length+1)).padStart(5,'0'),uid,title,amount,currency:'BDT',commission:commission||0,ref:String(ref||''),status:'issued',at:now()};db.invoices.unshift(inv);return inv}
+function walletOf(uid){const entries=(db.ledger||[]).filter(x=>x.uid===uid);const payable=entries.filter(x=>['seller-payable','provider-payable','adjustment'].includes(x.type)).reduce((n,x)=>n+x.amount,0);const paid=(db.payouts||[]).filter(x=>x.uid===uid&&x.status==='paid').reduce((n,x)=>n+x.amount,0);const pending=(db.payouts||[]).filter(x=>x.uid===uid&&['requested','under-review','approved','processing'].includes(x.status)).reduce((n,x)=>n+x.amount,0);return{payable:Math.round(payable*100)/100,paidOut:paid,pendingPayout:pending,available:Math.round((payable-paid-pending)*100)/100,entries:entries.slice(0,100)}}
+function commissionFor(kind,category,providerId){const rules=(db.commissionRules||[]).filter(r=>r.active!==false&&r.kind===kind);const pick=rules.find(r=>providerId&&r.providerId===providerId)||rules.find(r=>category&&r.category===category)||rules.find(r=>!r.category&&!r.providerId);if(pick)return Number(pick.percent)||0;return kind==='session'?(Number(db.settings.sessionCommissionPercent)||0):(Number(db.settings.commissionPercent)||0)}
+function seedDashboard(){
+ const seedOnce=(key,rows)=>{if(!db[key].length)db[key]=rows};
+ seedOnce('commissionRules',[{id:'cr_market',kind:'marketplace',category:'',providerId:'',percent:10,active:true,demo:false,at:now()},{id:'cr_session',kind:'session',category:'',providerId:'',percent:10,active:true,demo:false,at:now()}]);
+ seedOnce('coupons',[{id:'demo_coupon',code:'DEMO10',percent:10,active:true,demo:true,at:now()}]);
+ seedOnce('articles',[
+  {id:'demo_art1',slug:'validate-startup-idea',title:'Demo: Validate your startup idea with real people',category:'business',author:'Meet the People Studio',body:'Demo article. Talk to seekers and providers, test the problem, then build.',status:'published',demo:true,at:now()-86400000},
+  {id:'demo_art2',slug:'find-cofounder',title:'Demo: How to find a co-founder',category:'cofounder',author:'Meet the People Studio',body:'Demo article. Look for complementary skills and clear roles.',status:'published',demo:true,at:now()-2*86400000},
+  {id:'demo_art3',slug:'mentor-session-guide',title:'Demo: Get the best from a mentor session',category:'mentorship',author:'Meet the People Studio',body:'Demo article. Prepare questions and one clear decision.',status:'published',demo:true,at:now()-3*86400000}]);
+ seedOnce('courses',[{id:'demo_course1',title:'Demo: Startup Basics Course',providerId:'demo_1',providerName:'Demo — Arif Rahman',category:'education',price:999,currency:'BDT',lessons:8,status:'published',demo:true,at:now()}]);
+ seedOnce('companies',[{id:'demo_company1',name:'Demo: DemoTech BD',industry:'Technology',country:'Bangladesh',district:'Dhaka',verified:true,status:'approved',demo:true,at:now()}]);
+ seedOnce('deals',[{id:'demo_deal1',company:'Demo: DemoTech BD',title:'Demo: Skill hunt partnership',value:50000,commissionPercent:10,status:'negotiating',demo:true,at:now()}]);
+ seedOnce('tickets',[{id:'demo_ticket1',uid:'demo_1',name:'Demo — Arif Rahman',email:'',subject:'Demo: How do paid sessions work?',category:'sessions',priority:'normal',status:'open',messages:[{from:'user',text:'Demo ticket for admin testing.',at:now()}],demo:true,at:now()}]);
+ seedOnce('verifications',[{id:'demo_ver1',uid:'demo_1',name:'Demo — Arif Rahman',type:'credential',detail:'Demo credential application for admin testing.',docName:'demo-credential.pdf',status:'pending',demo:true,at:now()}]);
+ seedOnce('reviews',[{id:'demo_rev1',uid:'demo_2',name:'Demo — Nusrat Jahan',targetType:'product',targetId:'demo_prod1',title:'Demo: 1-hour Startup Mentoring',rating:5,text:'Demo review — clear and practical.',status:'published',demo:true,at:now()}]);
+ seedOnce('files',[{id:'demo_file1',name:'logo.png',folder:'Product Media',url:'/logo.png',owner:'system',restricted:false,demo:false,at:now()},{id:'demo_file2',name:'demo-credential.pdf',folder:'Verification Documents',url:'',owner:'demo_1',restricted:true,demo:true,at:now()}]);
+ seedOnce('notificationTemplates',[{id:'nt_match',event:'match',channel:'in-app',text:'You matched with someone in {{category}}',active:true},{id:'nt_order',event:'order',channel:'email',text:'Your order update is ready',active:true},{id:'nt_session',event:'session',channel:'in-app',text:'Session reminder: {{title}}',active:true}]);
+ seedOnce('segments',[{id:'seg_business_dhaka',name:'Business providers in Dhaka',filter:{type:'provider',category:'business',district:'Dhaka'},at:now()}]);
+ if(!db.products.find(x=>x.id==='demo_wholesale1'))db.products.push({id:'demo_wholesale1',sellerId:'demo_seller',sellerName:'Demo Seller (admin only)',sellerContact:'demo-seller@example.com',title:'Demo: Almonds 1kg — Retail & Wholesale',detail:'Demo product. Retail single pack or wholesale bulk tiers. Seller identity is platform-mediated.',price:850,retailPrice:850,saleMode:'both',moq:20,tiers:[{minQty:20,unitPrice:720},{minQty:50,unitPrice:650},{minQty:100,unitPrice:590}],sampleAvailable:true,samplePrice:200,leadTimeDays:5,tradeAssurance:true,stock:500,type:'product',category:'business',sku:'DEMO-ALMOND-1KG',variants:'1kg pack',delivery:'Dhaka 2 days, nationwide courier',status:'approved',demo:true,at:now()});
+ db.products.forEach(x=>{if(!x.saleMode)x.saleMode='retail';if(x.retailPrice===undefined)x.retailPrice=x.price;if(!x.tiers)x.tiers=[];if(x.moq===undefined)x.moq=0;if(x.leadTimeDays===undefined)x.leadTimeDays=3;if(x.tradeAssurance===undefined)x.tradeAssurance=true;if(!x.type)x.type='service';if(!x.category)x.category='business';if(!x.sku)x.sku=x.id.toUpperCase();if(!x.fulfillment)x.fulfillment='digital'});
+ db.orders.forEach(o=>{if(!o.fulfillmentStatus)o.fulfillmentStatus=o.status==='confirmed'?'processing':'pending';if(!o.paymentStatus)o.paymentStatus=o.status==='confirmed'?'paid-manual':'pending'});
+ db.sessions.forEach(x=>{if(!x.providerId)x.providerId='';if(!x.status)x.status='scheduled'});
+}
+
 load();
 // ---- Admin analytics helpers (English dashboard data) ----
 const scopeLabel = s => s === 'GLOBAL' ? 'Global' : 'Bangladesh';
@@ -512,7 +624,8 @@ function auth(req) {
   const t = (req.headers.authorization || '').replace('Bearer ', '');
   const uid = tokens.get(t);
   if (!uid) return null;
-  if (uid === 'admin') return { admin: true, id: 'admin', name: 'Admin' };
+  if (uid === 'admin') return { admin: true, superAdmin:true, id: 'admin', name: 'Super Admin', username:ADMIN_USER, roleId:'super-admin', roleName:'Super Admin', permissions:ADMIN_PERMISSIONS };
+  if (String(uid).startsWith('admin:')) { const a=(db.admins||[]).find(x=>x.id===String(uid).slice(6)); if(!a||a.active===false)return null; const role=roleById(a.roleId); return {admin:true,superAdmin:false,id:a.id,name:a.name,username:a.username,email:a.email,roleId:a.roleId,roleName:role?role.name:a.roleId,permissions:a.permissions&&a.permissions.length?a.permissions:(role?role.permissions:[])}; }
   const u = byId(uid);
   if (u) u.lastSeen = now();
   return u || null;
@@ -547,6 +660,46 @@ async function aiConsultant(message, category) {
   return j.choices && j.choices[0] && j.choices[0].message.content;
 }
 
+function financeSummary(){const L=db.ledger||[];const sum=t=>Math.round(L.filter(x=>x.type===t).reduce((n,x)=>n+x.amount,0)*100)/100;
+ const confirmed=db.orders.filter(o=>o.status==='confirmed');
+ return{gmv:sum('gmv'),commission:sum('commission'),revenue:Math.round((sum('commission')+sum('revenue'))*100)/100,membershipRevenue:sum('revenue'),
+ sellerPayable:sum('seller-payable'),providerPayable:sum('provider-payable'),refunds:Math.abs(sum('refund')),
+ pendingPayouts:db.payouts.filter(x=>['requested','under-review','approved','processing'].includes(x.status)).length,
+ pendingPayoutAmount:db.payouts.filter(x=>['requested','under-review','approved','processing'].includes(x.status)).reduce((n,x)=>n+x.amount,0),
+ paidOut:db.payouts.filter(x=>x.status==='paid').reduce((n,x)=>n+x.amount,0),
+ orders:db.orders.length,confirmedOrders:confirmed.length,pendingPayments:db.payments.filter(x=>x.status==='pending').length,
+ paymentNote:'Manual payment records only until a payment provider is connected with owner keys and a live test succeeds.'}}
+function actionCenter(){const oldest=list=>list.length?Math.min(...list.map(x=>x.at||now())):null;
+ const rows=[
+  ['verification','Pending verifications',db.verifications.filter(x=>x.status==='pending')],
+  ['store','Pending listings',db.products.filter(x=>x.status==='pending')],
+  ['categories','Pending category requests',db.categoryRequests.filter(x=>x.status==='pending')],
+  ['collaboration','Pending collaborations',db.collaborations.filter(x=>x.status==='pending')],
+  ['finance','Pending payouts',db.payouts.filter(x=>['requested','under-review'].includes(x.status))],
+  ['payments','Pending payments',db.payments.filter(x=>x.status==='pending')],
+  ['reports','Open reports',db.reports.filter(x=>x.status==='open')],
+  ['store','Open disputes',db.disputes.filter(x=>x.status==='open')],
+  ['support','Open support tickets',db.tickets.filter(x=>['open','assigned','waiting'].includes(x.status))],
+  ['email','Pending email verification',db.users.filter(u=>isUnverified(u)).map(u=>({at:u.createdAt}))]];
+ return rows.map(([section,label,list])=>({section,label,count:list.length,oldestAt:oldest(list)}))}
+function platformHealth(){return{site:'up',database:'file data.json (ephemeral on free hosting — move to Postgres/Supabase before real money)',smtpConfigured:smtpConfig().configured,aiConfigured:!!process.env.AI_API_KEY,paymentProvider:'manual records only — not connected',pendingVerification:db.users.filter(u=>isUnverified(u)).length,users:db.users.length,chats:db.chats.length,visits:(db.visits||[]).length,storage:{users:db.users.length,messages:db.chats.reduce((n,c)=>n+c.messages.length,0),files:(db.files||[]).length},maintenance:!!db.settings.maintenance,keepAlive:'external cron (owner setup)',errors:(db.securityLogs||[]).slice(0,10)}}
+function dashboardData(me){const has=perm=>me.permissions&&me.permissions.includes(perm);const out={};
+ if(has('verification'))out.verifications=db.verifications.slice(0,200);
+ if(has('matching'))out.matching={requests:db.matchRequests.slice(0,200),weights:db.settings.matchingWeights,featured:db.users.filter(u=>u.featured).map(u=>adminUserView(u)),queue:queue.length,waitlist:db.waitlist.slice().reverse()};
+ if(has('finance')||has('payments'))out.finance={summary:financeSummary(),ledger:db.ledger.slice(0,300),payouts:db.payouts.slice(0,200),invoices:db.invoices.slice(0,200),commissionRules:db.commissionRules,coupons:db.coupons};
+ if(has('support')||has('contact'))out.tickets=db.tickets.slice(0,200);
+ if(has('store'))out.marketExtra={disputes:db.disputes.slice(0,200),reviews:db.reviews.slice(0,200),coupons:db.coupons,stockMovements:db.stockMovements.slice(0,200),inquiries:db.inquiries.slice(0,200),lowStock:db.products.filter(x=>x.stock<=(x.lowStock||3)),outOfStock:db.products.filter(x=>x.stock<=0)};
+ if(has('collaboration')||has('crm'))out.collabExtra={companies:db.companies,deals:db.deals,requests:db.collaborations.slice().reverse()};
+ if(has('content'))out.contentExtra={articles:db.articles.slice().reverse(),courses:db.courses,enrollments:db.enrollments.slice(0,200),segments:db.segments,referrals:db.users.filter(u=>u.referredBy).map(u=>({name:u.name,referredBy:u.referredBy,joinedAt:u.createdAt}))};
+ if(has('events'))out.eventsExtra={bookings:db.sessions.flatMap(x=>(x.bookings||[]).map(b=>({...b,sessionId:x.id,title:x.title,date:x.date,time:x.time,price:x.price,mentor:x.mentor}))),courses:db.courses,enrollments:db.enrollments.slice(0,200),availability:db.availability.slice(0,100)};
+ if(has('notifications')||has('email'))out.notifyExtra={templates:db.notificationTemplates,emailLogs:db.emailLogs.slice(0,200),campaigns:db.campaigns.slice(0,100)};
+ if(has('files'))out.files=db.files.slice(0,300);
+ if(has('system')||me.superAdmin)out.system={health:platformHealth(),auditLogs:db.auditLogs.slice(0,300),loginLogs:db.loginLogs.slice(0,200),securityLogs:db.securityLogs.slice(0,200)};
+ out.actionCenter=actionCenter().filter(x=>has(x.section)||me.superAdmin);
+ out.health=platformHealth();
+ out.personal={admin:{name:me.name,username:me.username,email:me.email||'',roleName:me.roleName},myTasks:(db.adminModules.kanban||[]).filter(x=>x.assignee===me.username),notifications:actionCenter().filter(x=>x.count>0)};
+ return out}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
@@ -572,6 +725,7 @@ const server = http.createServer(async (req, res) => {
     const needVerified = () => { if (needRegistered()) return true;
       if (isUnverified(me)) { send(res, 403, { error: 'email_not_verified', message: 'Please verify your email first. Check your inbox or resend the verification email.' }); return true; } return false; };
 
+    if(db.settings&&db.settings.maintenance&&!p.startsWith('/api/admin')&&p!=='/api/health'&&p!=='/api/settings')return send(res,503,{error:'maintenance',message:'Meet the People is under maintenance. Please come back soon.'});
     if (p === '/api/health') return send(res, 200, { ok: true, users: db.users.length, chats: db.chats.length, categories: db.categories.length, aiConfigured: !!process.env.AI_API_KEY, smtpConfigured: smtpConfig().configured });
     if (p === '/api/visit' && req.method === 'POST') {
       const visitPath = clean(body.path, 120) || '/';
@@ -579,9 +733,9 @@ const server = http.createServer(async (req, res) => {
         const sf = sourceFields(body);
         db.visits.push({ id: id('v'), at: now(), path: visitPath,
           scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
-          ...sf, uid: me && !me.admin ? me.id : '',
+          ...sf, country:countryFrom(body,req), uid: me && !me.admin ? me.id : '',
           guest: !!(me && me.guest) });
-        if (me && !me.admin && (!me.source || me.source === 'Direct') && sf.source !== 'Direct') Object.assign(me, sf);
+        if(me&&!me.admin&&!me.country)me.country=countryFrom(body,req); if (me && !me.admin && (!me.source || me.source === 'Direct') && sf.source !== 'Direct') Object.assign(me, sf);
         if (db.visits.length > 10000) db.visits = db.visits.slice(-10000);
         save();
       }
@@ -601,7 +755,7 @@ const server = http.createServer(async (req, res) => {
       const u = makeUser({ name, phone, email, scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
         categories: Array.isArray(body.categories) ? body.categories.slice(0, 50) : [], accountType:body.accountType==='provider'?'provider':'seeker', intent:['learn','teach','both'].includes(body.intent)?body.intent:'learn', district:clean(body.district,60), photo:(db.settings&&db.settings.photoUpload&&typeof body.photo==='string'&&body.photo.startsWith('data:image/')&&body.photo.length<1500000)?body.photo:'',
         role: clean(body.role, 60), skills: Array.isArray(body.skills) ? body.skills.slice(0, 10).map(s => clean(s, 30)) : [],
-        bio: clean(body.bio, 300), helper: !!body.helper, acceptHidden: body.acceptHidden !== false, gender: cleanGender(body.gender), ...sourceFields(body) });
+        bio: clean(body.bio, 300), helper: !!body.helper, acceptHidden: body.acceptHidden !== false, gender: cleanGender(body.gender), country:countryFrom(body,req), ...sourceFields(body) });
       u.passHash = hash(pw, u.salt); award(u,20);
       const ref=db.users.find(x=>x.referralCode&&x.referralCode===clean(body.referral,20).toUpperCase());
       if(ref&&ref.id!==u.id){u.referredBy=ref.id;award(ref,50);award(u,30);notify(ref,'Referral reward: +50 points','reward')}
@@ -641,15 +795,15 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/login' && req.method === 'POST') {
       const who = clean(body.who, 80).toLowerCase();
       const u = db.users.find(x => !x.guest && (x.email === who || x.phone === body.who || x.name.toLowerCase() === who));
-      if (!u || hash(body.password || '', u.salt) !== u.passHash) return send(res, 401, { error: 'Wrong login or password.' });
+      if (!u || hash(body.password || '', u.salt) !== u.passHash) {db.securityLogs.unshift({id:id('sec'),kind:'member-login-failed',who,at:now()});save();return send(res, 401, { error: 'Wrong login or password.' });}
       if (u.banned) return send(res, 403, { error: 'banned' });
-      u.lastSeen = now(); award(u,5); save();
+      u.lastSeen = now(); award(u,5); db.loginLogs.unshift({id:id('log'),kind:'member',uid:u.id,name:u.name,country:u.country||'',source:u.source||'',at:now()}); save();
       const t = id('t'); tokens.set(t, u.id);
       return send(res, 200, { token: t, me: publicUser(u, u), emailVerified: !!u.emailVerified });
     }
     if (p === '/api/guest' && req.method === 'POST') {
       const u = makeUser({ guest: true, emailVerified: true, name: 'Guest', scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
-        categories: Array.isArray(body.categories) ? body.categories.slice(0, 5) : [], gender: cleanGender(body.gender), ...sourceFields(body) });
+        categories: Array.isArray(body.categories) ? body.categories.slice(0, 5) : [], gender: cleanGender(body.gender), country:countryFrom(body,req), ...sourceFields(body) });
       db.users.push(u); save();
       const t = id('t'); tokens.set(t, u.id);
       return send(res, 200, { token: t, me: publicUser(u, u) });
@@ -740,7 +894,7 @@ const server = http.createServer(async (req, res) => {
       if (hidden && !other.acceptHidden) return send(res, 403, { error: 'This person does not accept hidden requests.' });
       let c = db.chats.find(x => x.active && ((x.a === me.id && x.b === other.id) || (x.a === other.id && x.b === me.id)));
       if (!c) c = newChat(me.id, other.id, clean(body.category, 40) || 'business', me.scope, hidden);
-      notify(other, (hidden ? me.alias : me.name) + ' wants to talk with you', 'request'); save();
+      db.matchRequests.unshift({id:id('mr'),from:me.id,to:other.id,fromName:me.name,toName:other.name,category:clean(body.category,40)||'business',intent:clean(body.intent,60),mode:hidden?'hidden':'public',status:'connected',chatId:c.id,at:now()});notify(other, (hidden ? me.alias : me.name) + ' wants to talk with you', 'request'); save();
       return send(res, 200, { chat: chatView(c, me) });
     }
     if (p === '/api/my-chats') {
@@ -865,7 +1019,7 @@ const server = http.createServer(async (req, res) => {
         message:'Collaboration request sent for admin approval. Your logo appears above the footer after approval.'});
     }
     if (p === '/api/contact' && req.method === 'POST') {
-      db.contact.push({ id: id('ct'), name: clean(body.name, 60), email: clean(body.email, 80), message: clean(body.message, 1000), at: now() });
+      const ct={ id: id('ct'), name: clean(body.name, 60), email: clean(body.email, 80), message: clean(body.message, 1000), at: now() };db.contact.push(ct);db.tickets.unshift({id:id('tk'),uid:me&&!me.admin?me.id:'',name:ct.name,email:ct.email,subject:clean(body.subject,120)||'Contact message',category:clean(body.category,40)||'general',priority:'normal',status:'open',messages:[{from:'user',text:ct.message,at:now()}],demo:false,at:now()});
       save(); return send(res, 200, { ok: true });
     }
     if (p === '/api/ai' && req.method === 'POST') {
@@ -917,7 +1071,34 @@ const server = http.createServer(async (req, res) => {
         live:{online:db.users.filter(u=>online(u)&&!u.demo).length,liveChats:db.chats.filter(c=>c.active).length}});
     }
     if (p === '/api/sessions') return send(res,200,{sessions:db.sessions.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))});
-    if (p === '/api/session-join' && req.method==='POST'){if(needRegistered())return;const s=db.sessions.find(x=>x.id===body.id);if(!s)return send(res,404,{error:'session not found'});s.joined=s.joined||[];if(!s.joined.includes(me.id)){s.joined.push(me.id);award(me,10);notify(me,'Joined session: '+s.title,'session')}save();return send(res,200,{ok:true,session:s})}
+if (p === '/api/products') return send(res,200,{products:db.products.filter(x=>x.status==='approved').slice().reverse().map(publicProduct),commissionPercent:db.settings.commissionPercent});
+    if (p === '/api/product-create' && req.method==='POST'){if(needVerified())return;const title=clean(body.title,100),price=Math.max(0,Number(body.price)||0);if(!title||!price)return send(res,400,{error:'title and price required'});
+      const prod={id:id('prod'),sellerId:me.id,sellerName:me.name,title,detail:clean(body.detail,500),price,stock:Math.max(0,Number(body.stock)||0),status:db.settings.listingApproval?'pending':'approved',demo:false,at:now(),type:body.type==='product'?'product':'service',category:clean(body.category,40)||'business',sku:clean(body.sku,40)||id('sku').toUpperCase(),variants:clean(body.variants,200),delivery:clean(body.delivery,200),duration:clean(body.duration,60),packages:clean(body.packages,300),image:clean(body.image,500),lowStock:Math.max(0,Number(body.lowStock)||3),saleMode:['retail','wholesale','both'].includes(body.saleMode)?body.saleMode:'retail',retailPrice:price,
+ moq:Math.max(0,Number(body.moq)||0),tiers:(Array.isArray(body.tiers)?body.tiers:[]).slice(0,6).map(t=>({minQty:Math.max(1,Number(t.minQty)||1),unitPrice:Math.max(0,Number(t.unitPrice)||0)})).filter(t=>t.unitPrice>0).sort((a,b)=>a.minQty-b.minQty),
+ sampleAvailable:!!body.sampleAvailable,samplePrice:Math.max(0,Number(body.samplePrice)||0),leadTimeDays:Math.max(0,Number(body.leadTimeDays)||3),tradeAssurance:body.tradeAssurance!==false,
+ sellerContact:me.email||'',sellerPhone:me.phone||''};db.products.push(prod);save();return send(res,200,{ok:true,product:prod,message:(prod.status==='approved'?'Listing published. ':'Listing submitted for admin approval. ')+'Commission '+commissionFor('marketplace',prod.category,me.id)+'% on each sale.'})}
+    if (p === '/api/order' && req.method==='POST'){if(needVerified())return;const prod=db.products.find(x=>x.id===body.productId&&x.status==='approved');if(!prod)return send(res,404,{error:'product not found'});const qty=Math.max(1,Math.min(100,Number(body.qty)||1));if(prod.stock<qty)return send(res,409,{error:'out of stock'});
+      let unitPrice=prod.retailPrice??prod.price,orderMode='retail';
+ if(body.sample){if(!prod.sampleAvailable)return send(res,400,{error:'Sample not available'});unitPrice=prod.samplePrice||prod.price;orderMode='sample'}
+ else if(prod.saleMode!=='retail'&&prod.moq&&qty>=prod.moq){const tier=(prod.tiers||[]).filter(t=>qty>=t.minQty).sort((a,b)=>b.minQty-a.minQty)[0];if(tier){unitPrice=tier.unitPrice;orderMode='wholesale'}}
+ else if(prod.saleMode==='wholesale')return send(res,400,{error:'Wholesale only — minimum order quantity (MOQ) is '+prod.moq});
+ const subtotal=unitPrice*qty;const coupon=db.settings.couponsEnabled?(db.coupons||[]).find(c=>c.active&&c.code===clean(body.coupon,30).toUpperCase()):null;const discount=coupon?Math.round(subtotal*coupon.percent)/100:0;const total=subtotal-discount,commissionPercent=commissionFor('marketplace',prod.category,prod.sellerId),commission=Math.round(total*commissionPercent)/100;
+      const order={id:id('ord'),productId:prod.id,title:prod.title,qty,price:prod.price,total,commissionPercent,commission,sellerEarning:total-commission,buyerId:me.id,buyerName:me.name,sellerId:prod.sellerId,sellerName:prod.sellerName,status:'pending-payment',paymentStatus:'pending',fulfillmentStatus:'pending',subtotal,discount,coupon:coupon?coupon.code:'',address:clean(body.address,300),category:prod.category,orderMode,unitPrice,leadTimeDays:prod.leadTimeDays,tradeAssurance:!!prod.tradeAssurance,at:now()};
+      const pay={id:id('pay'),uid:me.id,type:'order',orderId:order.id,title:prod.title,amount:total,currency:'BDT',method:clean(body.method,30)||'manual',transactionId:clean(body.transactionId,80),status:'pending',country:me.country||countryFrom(body,req),at:now()};
+      order.paymentId=pay.id;db.orders.push(order);db.payments.push(pay);save();return send(res,200,{ok:true,order:{...order,sellerName:'Seller via Meet the People',sellerId:''},payment:pay,message:'Order placed. Payment approval confirms it.'})}
+    if (p === '/api/my-orders'){if(needRegistered())return;return send(res,200,{orders:db.orders.filter(o=>o.buyerId===me.id||o.sellerId===me.id).slice().reverse().map(o=>o.sellerId===me.id?o:({...o,sellerName:'Seller via Meet the People',sellerId:''})),commissionPercent:db.settings.commissionPercent})}
+    if (p === '/api/membership-plans') return send(res,200,{plans:db.membershipPlans});
+    if (p === '/api/membership-buy' && req.method==='POST'){if(needVerified())return;const plan=db.membershipPlans.find(x=>x.id===body.planId);if(!plan)return send(res,404,{error:'plan not found'});
+      if(!plan.price){me.membership={plan:plan.id,expiresAt:0};save();return send(res,200,{ok:true,membership:membershipOf(me)})}
+      const pay={id:id('pay'),uid:me.id,type:'membership',planId:plan.id,title:plan.name,amount:plan.price,currency:plan.currency,method:clean(body.method,30)||'manual',transactionId:clean(body.transactionId,80),status:'pending',country:me.country||countryFrom(body,req),at:now()};db.payments.push(pay);save();return send(res,200,{ok:true,payment:pay,message:'Payment submitted for admin approval.'})}
+    if (p === '/api/my-payments'){if(needRegistered())return;return send(res,200,{payments:db.payments.filter(x=>x.uid===me.id).slice().reverse(),membership:membershipOf(me),bookings:db.sessions.flatMap(x=>(x.bookings||[]).filter(b=>b.uid===me.id).map(b=>({...b,sessionId:x.id,title:x.title,date:x.date,time:x.time,price:x.price})))})}
+    if (p === '/api/session-book' && req.method==='POST'){if(needVerified())return;const sess=db.sessions.find(x=>x.id===body.sessionId||x.id===body.id);if(!sess)return send(res,404,{error:'session not found'});
+      sess.bookings=sess.bookings||[];sess.joined=sess.joined||[];
+      if(sess.capacity&&sess.joined.length>=sess.capacity)return send(res,409,{error:'Session full'});
+      if(!sess.price){if(!sess.joined.includes(me.id))sess.joined.push(me.id);if(!sess.bookings.find(b=>b.uid===me.id))sess.bookings.push({uid:me.id,status:'confirmed',at:now()});save();return send(res,200,{ok:true,session:sess})}
+      let bk=sess.bookings.find(b=>b.uid===me.id);if(!bk){bk={uid:me.id,status:'pending-payment',at:now()};sess.bookings.push(bk)}
+      const pay={id:id('pay'),uid:me.id,type:'session',sessionId:sess.id,title:sess.title,amount:sess.price,currency:sess.currency||'BDT',method:clean(body.method,30)||'manual',transactionId:clean(body.transactionId,80),status:'pending',country:me.country||countryFrom(body,req),at:now()};db.payments.push(pay);save();return send(res,200,{ok:true,payment:pay,booking:bk,message:'Paid session booking submitted for payment approval.'})}
+    if (p === '/api/session-join' && req.method==='POST'){if(needRegistered())return;const s=db.sessions.find(x=>x.id===body.id);if(!s)return send(res,404,{error:'session not found'});if(s.price&&!s.joined?.includes(me.id))return send(res,402,{error:'paid_session',message:'This is a paid session. Please book and pay first.',price:s.price,currency:s.currency});s.joined=s.joined||[];if(!s.joined.includes(me.id)){s.joined.push(me.id);award(me,10);notify(me,'Joined session: '+s.title,'session')}save();return send(res,200,{ok:true,session:s})}
     if (p === '/api/pitch-vote' && req.method==='POST'){if(needRegistered())return;const x=db.pitches.find(y=>y.id===body.id);if(!x)return send(res,404,{error:'pitch not found'});x.voters=x.voters||[];if(!x.voters.includes(me.id)){x.voters.push(me.id);x.votes=(x.votes||0)+1;award(me,2)}save();return send(res,200,{ok:true,votes:x.votes})}
     if (p === '/api/battle-vote' && req.method==='POST'){if(needRegistered())return;const x=db.battles.find(y=>y.id===body.id);if(!x)return send(res,404,{error:'battle not found'});x.voters=x.voters||{};if(!x.voters[me.id]){x.voters[me.id]=body.side;if(body.side==='a')x.votesA++;else x.votesB++;award(me,2)}save();return send(res,200,{ok:true,battle:x})}
     if (p === '/api/category-request' && req.method==='POST'){if(needRegistered())return;
@@ -939,15 +1120,196 @@ const server = http.createServer(async (req, res) => {
       if(type==='cofounder')list=list.filter(u=>u.categories.includes('cofounder')||u.categories.includes('business'));
       if(type==='skill')list=list.filter(u=>u.accountType==='provider');
       return send(res,200,{people:list.slice(0,50).map(u=>publicUser(u,me&&!me.admin?me:null))})}
+
+    if(p==='/api/bulk-inquiry'&&req.method==='POST'){if(needVerified())return;const prod=db.products.find(x=>x.id===body.productId&&x.status==='approved');if(!prod)return send(res,404,{error:'product not found'});
+      const inq={id:id('inq'),buyerId:me.id,buyerName:me.name,productId:prod.id,title:prod.title,sellerId:prod.sellerId,qty:Math.max(1,Number(body.qty)||prod.moq||1),message:clean(body.message,1000),targetPrice:Number(body.targetPrice)||0,status:'open',demo:false,at:now()};
+      db.inquiries.unshift(inq);notify(byId(prod.sellerId),'New wholesale bulk inquiry for '+prod.title+' ('+inq.qty+' pcs) via Meet the People.','inquiry');save();
+      return send(res,200,{ok:true,inquiry:{id:inq.id,title:inq.title,qty:inq.qty,status:inq.status},message:'Bulk inquiry sent through Meet the People. Seller contact stays platform-mediated.'})}
+    if(p==='/api/my-inquiries'){if(needRegistered())return;return send(res,200,{inquiries:db.inquiries.filter(i=>i.buyerId===me.id||i.sellerId===me.id).map(i=>({id:i.id,title:i.title,qty:i.qty,message:i.message,targetPrice:i.targetPrice,status:i.status,at:i.at,role:i.buyerId===me.id?'buyer':'seller'}))})}
+    if(p==='/api/articles'){return send(res,200,{articles:db.articles.filter(a=>a.status==='published').slice().reverse()})}
+    if(p==='/api/article'){const a=db.articles.find(x=>x.id===url.searchParams.get('id')||x.slug===url.searchParams.get('id'));if(!a)return send(res,404,{error:'article not found'});return send(res,200,{article:a})}
+    if(p==='/api/courses'){return send(res,200,{courses:db.courses.filter(c=>c.status==='published').slice().reverse()})}
+    if(p==='/api/course-enroll'&&req.method==='POST'){if(needVerified())return;const c=db.courses.find(x=>x.id===body.courseId&&x.status==='published');if(!c)return send(res,404,{error:'course not found'});
+      if(db.enrollments.find(e=>e.uid===me.id&&e.courseId===c.id&&e.status==='active'))return send(res,200,{ok:true,message:'Already enrolled'});
+      const en={id:id('en'),uid:me.id,courseId:c.id,title:c.title,status:c.price?'pending-payment':'active',at:now()};db.enrollments.unshift(en);
+      if(c.price){const pay={id:id('pay'),uid:me.id,type:'course',courseId:c.id,title:c.title,amount:c.price,currency:c.currency||'BDT',method:clean(body.method,30)||'manual',transactionId:clean(body.transactionId,80),status:'pending',country:me.country||'',at:now()};db.payments.push(pay);save();return send(res,200,{ok:true,enrollment:en,payment:pay,message:'Enrollment submitted for payment approval.'})}
+      save();return send(res,200,{ok:true,enrollment:en,message:'Enrolled'})}
+    if(p==='/api/verification-apply'&&req.method==='POST'){if(needRegistered())return;const type=['phone','identity','business','credential','address'].includes(body.type)?body.type:'identity';
+      const v={id:id('ver'),uid:me.id,name:me.name,type,detail:clean(body.detail,1000),docName:clean(body.docName,120),status:'pending',demo:false,at:now()};db.verifications.unshift(v);
+      if(v.docName)db.files.unshift({id:id('file'),name:v.docName,folder:'Verification Documents',url:'',owner:me.id,restricted:true,demo:false,at:now()});
+      save();return send(res,200,{ok:true,verification:v,message:'Verification application sent for admin review.'})}
+    if(p==='/api/support-ticket'&&req.method==='POST'){if(needRegistered())return;const t={id:id('tk'),uid:me.id,name:me.name,email:me.email,subject:clean(body.subject,120)||'Support request',category:clean(body.category,40)||'general',priority:['low','normal','high','urgent'].includes(body.priority)?body.priority:'normal',status:'open',messages:[{from:'user',text:clean(body.message,2000),at:now()}],demo:false,at:now()};if(!t.messages[0].text)return send(res,400,{error:'message required'});db.tickets.unshift(t);save();return send(res,200,{ok:true,ticket:t})}
+    if(p==='/api/my-tickets'){if(needRegistered())return;return send(res,200,{tickets:db.tickets.filter(t=>t.uid===me.id)})}
+    if(p==='/api/review'&&req.method==='POST'){if(needVerified())return;const r={id:id('rev'),uid:me.id,name:me.name,targetType:clean(body.targetType,30)||'product',targetId:clean(body.targetId,60),title:clean(body.title,120),rating:Math.max(1,Math.min(5,Number(body.rating)||5)),text:clean(body.text,1000),status:'published',demo:false,at:now()};db.reviews.unshift(r);save();return send(res,200,{ok:true,review:r})}
+    if(p==='/api/reviews'){const tid=url.searchParams.get('targetId')||'';return send(res,200,{reviews:db.reviews.filter(r=>r.status==='published'&&(!tid||r.targetId===tid)).slice(0,100)})}
+    if(p==='/api/dispute'&&req.method==='POST'){if(needVerified())return;const d={id:id('dis'),uid:me.id,name:me.name,targetType:clean(body.targetType,30)||'order',targetId:clean(body.targetId,60),reason:clean(body.reason,120),detail:clean(body.detail,1000),status:'open',demo:false,at:now()};if(!d.targetId||!d.reason)return send(res,400,{error:'target and reason required'});db.disputes.unshift(d);save();return send(res,200,{ok:true,dispute:d,message:'Dispute opened for admin review.'})}
+    if(p==='/api/payout-request'&&req.method==='POST'){if(needVerified())return;const amount=Math.max(0,Number(body.amount)||0);const w=walletOf(me.id);
+      if(amount<(db.settings.minPayout||0))return send(res,400,{error:'Minimum payout is '+(db.settings.minPayout||0)+' BDT'});
+      if(amount>w.available)return send(res,400,{error:'Amount exceeds available balance '+w.available+' BDT'});
+      const po={id:id('po'),uid:me.id,name:me.name,amount,currency:'BDT',method:clean(body.method,30)||'bKash',details:clean(body.details,200),status:'requested',demo:false,at:now()};db.payouts.unshift(po);save();return send(res,200,{ok:true,payout:po,wallet:walletOf(me.id)})}
+    if(p==='/api/session-availability'&&req.method==='POST'){if(needVerified())return;const title=clean(body.title,100);if(!title)return send(res,400,{error:'title required'});
+      const sess={id:id('s'),title,topic:clean(body.topic,200),mentor:me.name,providerId:me.id,date:clean(body.date,20),time:clean(body.time,20),mode:body.mode==='physical'?'physical':'virtual',venue:clean(body.venue,200),category:clean(body.category,40)||'business',price:Math.max(0,Number(body.price)||0),currency:'BDT',capacity:Math.max(1,Number(body.capacity)||20),joined:[],bookings:[],status:'scheduled',demo:false};db.sessions.push(sess);db.availability.unshift({id:id('av'),uid:me.id,sessionId:sess.id,date:sess.date,time:sess.time,at:now()});save();return send(res,200,{ok:true,session:sess})}
+    if(p==='/api/change-password'&&req.method==='POST'){if(needRegistered())return;if(hash(body.current||'',me.salt)!==me.passHash)return send(res,401,{error:'Current password is wrong'});const pw=String(body.password||'');if(pw.length<6)return send(res,400,{error:'New password 6+ characters'});me.salt=crypto.randomBytes(8).toString('hex');me.passHash=hash(pw,me.salt);save();return send(res,200,{ok:true})}
+    if(p==='/api/delete-account'&&req.method==='POST'){if(needRegistered())return;me.archived=true;me.banned=true;me.name='Deleted user';me.email='deleted-'+me.id+'@deleted.local';me.phone='';for(const[t,uid]of tokens)if(uid===me.id)tokens.delete(t);save();return send(res,200,{ok:true,message:'Account archived. Financial records are kept for audit.'})}
+    if(p==='/api/my-account'){if(needRegistered())return;return send(res,200,{me:{...publicUser(me,me),email:me.email,phone:me.phone,referralCode:me.referralCode,points:me.points,streak:me.streak},wallet:walletOf(me.id),
+      invoices:db.invoices.filter(x=>x.uid===me.id),payments:db.payments.filter(x=>x.uid===me.id).slice().reverse(),payouts:db.payouts.filter(x=>x.uid===me.id),
+      orders:db.orders.filter(o=>o.buyerId===me.id||o.sellerId===me.id).slice().reverse().map(o=>o.sellerId===me.id?o:({...o,sellerName:'Seller via Meet the People',sellerId:''})),listings:db.products.filter(x=>x.sellerId===me.id).slice().reverse(),
+      bookings:db.sessions.flatMap(x=>(x.bookings||[]).filter(b=>b.uid===me.id).map(b=>({...b,sessionId:x.id,title:x.title,date:x.date,time:x.time,price:x.price,mentor:x.mentor,mode:x.mode,venue:x.venue}))),
+      mySessions:db.sessions.filter(x=>x.providerId===me.id),enrollments:db.enrollments.filter(e=>e.uid===me.id),
+      pitches:db.pitches.filter(x=>x.uid===me.id).reverse(),favorites:me.favorites.map(x=>publicUser(byId(x),me)).filter(Boolean),
+      notifications:me.notifications,verifications:db.verifications.filter(v=>v.uid===me.id),tickets:db.tickets.filter(t=>t.uid===me.id),
+      disputes:db.disputes.filter(d=>d.uid===me.id),reviews:db.reviews.filter(r=>r.uid===me.id),
+      referrals:db.users.filter(u=>u.referredBy&&me.referralCode&&u.referredBy===me.referralCode).map(u=>({name:u.name,joinedAt:u.createdAt})),
+      categoryRequests:db.categoryRequests.filter(x=>x.uid===me.id).reverse()})}
     // ---- Admin ----
     if (p === '/api/admin/login' && req.method === 'POST') {
       if (body.user === ADMIN_USER && body.password === ADMIN_PASS) {
-        const t = id('t'); tokens.set(t, 'admin'); return send(res, 200, { token: t });
+        const t = id('t'); tokens.set(t, 'admin'); db.loginLogs.unshift({id:id('log'),kind:'admin',name:'Super Admin',at:now()}); auditLog({username:ADMIN_USER},'admin-login','admin','Super Admin login'); save(); return send(res, 200, { token: t, admin:{name:'Super Admin',roleName:'Super Admin',permissions:ADMIN_PERMISSIONS,superAdmin:true} });
       }
-      return send(res, 401, { error: 'Wrong admin login.' });
+      const adm=(db.admins||[]).find(a=>a.active!==false&&(a.username===clean(body.user,60)||a.email===clean(body.user,80).toLowerCase()));
+      if(adm&&hash(body.password||'',adm.salt)===adm.passHash){adm.lastLogin=now();save();const t=id('t');tokens.set(t,'admin:'+adm.id);const role=roleById(adm.roleId);return send(res,200,{token:t,admin:{name:adm.name,username:adm.username,roleName:role?role.name:adm.roleId,permissions:adm.permissions?.length?adm.permissions:(role?role.permissions:[]),superAdmin:false}})}
+      db.securityLogs.unshift({id:id('sec'),kind:'admin-login-failed',who:clean(body.user,60),at:now()});save();return send(res, 401, { error: 'Wrong admin login.' });
     }
     if (p.startsWith('/api/admin/')) {
       if (!me || !me.admin) return send(res, 401, { error: 'admin login required' });
+      const permMap={'/api/admin/overview':'overview','/api/admin/analytics':'analytics','/api/admin/traffic':'traffic','/api/admin/top-topics':'analytics','/api/admin/users':'users','/api/admin/user':'users','/api/admin/chats':'chats','/api/admin/chat':'chats','/api/admin/settings':'settings','/api/admin/reports':'reports','/api/admin/categories':'categories','/api/admin/contact':'contact','/api/admin/collaborations':'crm','/api/admin/email-settings':'email','/api/admin/email-templates':'email','/api/admin/email-test':'email','/api/admin/reset-password':'users','/api/admin/members':'members','/api/admin/payments':'payments','/api/admin/content':'content','/api/admin/marketplace':'store','/api/admin/events':'events','/api/admin/roles':'roles','/api/admin/admins':'roles','/api/admin/dashboard-data':'overview','/api/admin/section-action':'overview','/api/admin/export':'analytics'};
+      const needPerm=perm=>{if(perm&&!me.permissions?.includes(perm)){send(res,403,{error:'permission_denied',permission:perm,message:'Your admin role does not have '+perm+' permission.'});return true}return false};
+      if(p==='/api/admin/me')return send(res,200,{admin:{id:me.id,name:me.name,username:me.username,email:me.email||'',roleId:me.roleId,roleName:me.roleName,permissions:me.permissions,superAdmin:!!me.superAdmin},allPermissions:ADMIN_PERMISSIONS});
+      if(p==='/api/admin/module'){
+        const mod=clean(url.searchParams.get('module')||body.module,30);if(!MODULES.includes(mod))return send(res,400,{error:'unknown module'});
+        if(needPerm(mod))return;
+        if(req.method==='GET')return send(res,200,{module:mod,items:db.adminModules[mod]||[]});
+        if(req.method==='POST'){const list=db.adminModules[mod]=db.adminModules[mod]||[];
+          if(body.action==='delete'){db.adminModules[mod]=list.filter(x=>x.id!==body.id)}
+          else if(body.action==='status'){const it=list.find(x=>x.id===body.id);if(it)it.status=clean(body.status,30)||it.status}
+          else{const title=clean(body.title,100);if(!title)return send(res,400,{error:'title required'});list.unshift({id:id('mod'),title,detail:clean(body.detail,500),value:Number(body.value)||0,qty:Number(body.qty)||0,url:clean(body.url,500),status:clean(body.status,30)||'active',date:clean(body.date,20),demo:false,at:now(),createdBy:me.username})}
+          save();return send(res,200,{ok:true,module:mod,items:db.adminModules[mod]})}
+      }
+
+      if(p==='/api/admin/dashboard-data'){return send(res,200,dashboardData(me))}
+      if(p==='/api/admin/export'){
+        const kind=url.searchParams.get('kind')||'users';
+        const moneyKinds=['ledger','payments','payouts','invoices','orders'];
+        if(moneyKinds.includes(kind)&&needPerm('finance'))return;
+        if(kind==='chats'&&needPerm('chats'))return;
+        let rows=[];
+        if(kind==='users')rows=db.users.map(u=>({name:u.name,type:u.guest?'guest':u.accountType,country:u.country||'Unknown',source:u.source||'Direct',joined:new Date(u.createdAt).toISOString(),email:me.superAdmin?u.email:'',phone:me.superAdmin?u.phone:''}));
+        else if(kind==='ledger')rows=db.ledger; else if(kind==='payments')rows=db.payments; else if(kind==='payouts')rows=db.payouts;
+        else if(kind==='invoices')rows=db.invoices; else if(kind==='orders')rows=db.orders;
+        else if(kind==='chats')rows=db.chats.map(c=>({id:c.id,category:c.category,mode:c.hidden?'hidden':'public',messages:c.messages.length,started:new Date(c.createdAt).toISOString(),status:c.active?'live':'ended'}));
+        else if(kind==='country')rows=countryViews(); else if(kind==='traffic')rows=trafficSources();
+        else if(kind==='categories')rows=topTopics();
+        const keys=rows.length?Object.keys(rows[0]).filter(k=>typeof rows[0][k]!=='object'):[];
+        const csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');
+        auditLog(me,'export',kind,rows.length+' rows');save();
+        res.writeHead(200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="meet-'+kind+'.csv"'});return res.end(csv);
+      }
+      if(p==='/api/admin/section-action'&&req.method==='POST'){
+        const section=clean(body.section,30),action=clean(body.action,40);
+        const secPerm={verification:'verification',matching:'matching',finance:'finance',support:'support',collaboration:'collaboration',content:'content',events:'events',notifications:'notifications',email:'email',files:'files',system:'system',store:'store',users:'users',chats:'chats',categories:'categories',settings:'settings'}[section];
+        if(secPerm&&needPerm(secPerm))return;
+        const find=(arr)=>arr.find(x=>x.id===body.id);
+        if(section==='verification'){const v=find(db.verifications);if(v){if(action==='approve'){v.status='approved';const u=byId(v.uid);if(u){u.verifications=u.verifications||{};u.verifications[v.type]=true;u.badge=(v.type==='credential'?'Credential Verified':v.type==='business'?'Business Verified':v.type==='identity'?'Identity Verified':u.badge);notify(u,'Your '+v.type+' verification was approved.','verification')}}
+          else if(action==='reject'){v.status='rejected';v.reason=clean(body.reason,300)}else if(action==='resubmit'){v.status='resubmission-required'}else if(action==='revoke'){v.status='revoked';const u=byId(v.uid);if(u&&u.verifications)u.verifications[v.type]=false}else v.status=clean(body.status,30)||v.status;v.reviewedBy=me.username;v.reviewedAt=now()}}
+        else if(section==='matching'){if(action==='weights'&&body.weights)db.settings.matchingWeights={...db.settings.matchingWeights,...body.weights};
+          if(action==='featured'){const u=byId(body.userId);if(u)u.featured=!u.featured}
+          const r=find(db.matchRequests);if(r&&action==='status')r.status=clean(body.status,30)||r.status}
+        else if(section==='finance'){
+          if(action==='commission-rule'){const kind=body.kind==='session'?'session':'marketplace';let r=db.commissionRules.find(x=>x.kind===kind&&x.category===clean(body.category,40)&&x.providerId===clean(body.providerId,60));
+            if(!r){r={id:id('cr'),kind,category:clean(body.category,40),providerId:clean(body.providerId,60),active:true,at:now()};db.commissionRules.push(r)}r.percent=Math.max(0,Math.min(90,Number(body.percent)||0));r.effectiveAt=now();
+            if(kind==='marketplace'&&!r.category&&!r.providerId)db.settings.commissionPercent=r.percent;if(kind==='session'&&!r.category&&!r.providerId)db.settings.sessionCommissionPercent=r.percent}
+          if(action==='payout-status'){const po=find(db.payouts);if(po){po.status=clean(body.status,30)||po.status;po.reviewedBy=me.username;if(po.status==='paid'&&!po.ledgerDone){po.ledgerDone=true;ledgerEntry('payout',po.uid,-po.amount,'Payout paid via '+po.method,po.id);makeInvoice(po.uid,'Payout',po.amount,0,po.id)}notify(byId(po.uid),'Payout update: '+po.status,'payment')}}
+          if(action==='adjustment'){ledgerEntry('adjustment',clean(body.userId,60),Number(body.amount)||0,clean(body.detail,300)||'Admin adjustment',me.username)}
+          if(action==='coupon'){db.coupons.unshift({id:id('cp'),code:clean(body.code,30).toUpperCase(),percent:Math.max(0,Math.min(90,Number(body.percent)||0)),active:true,demo:false,at:now()})}
+        }
+        else if(section==='support'){const t=find(db.tickets);if(t){if(action==='reply'){t.messages.push({from:'admin',text:clean(body.text,2000),at:now(),by:me.username});t.status='waiting';notify(byId(t.uid),'Support replied to your ticket: '+t.subject,'support')}
+          else if(action==='note'){t.messages.push({from:'internal-note',text:clean(body.text,2000),at:now(),by:me.username})}
+          else if(action==='assign'){t.assignee=clean(body.assignee,60)||me.username;t.status='assigned'}else t.status=clean(body.status,30)||t.status}}
+        else if(section==='collaboration'){
+          if(action==='deal-create')db.deals.unshift({id:id('deal'),company:clean(body.company,80),title:clean(body.title,120),value:Number(body.value)||0,commissionPercent:Number(body.commissionPercent)||0,status:clean(body.status,30)||'pending',demo:false,at:now()});
+          const d=find(db.deals);if(d&&action==='deal-status')d.status=clean(body.status,30)||d.status;
+          const c=find(db.companies);if(c&&action==='company-status'){c.status=clean(body.status,30)||c.status;c.verified=c.status==='approved'}
+        }
+        else if(section==='content'){
+          if(action==='article-save'){let a=find(db.articles);if(!a){a={id:id('art'),slug:clean(body.title,80).toLowerCase().replace(/[^a-z0-9]+/g,'-'),demo:false,at:now()};db.articles.unshift(a)}
+            Object.assign(a,{title:clean(body.title,140)||a.title,category:clean(body.category,40)||'business',author:clean(body.author,60)||'Meet the People Studio',body:clean(body.body,5000),status:body.status==='published'?'published':'draft'})}
+          if(action==='article-delete')db.articles=db.articles.filter(x=>x.id!==body.id);
+          if(action==='course-save'){let c=find(db.courses);if(!c){c={id:id('course'),demo:false,at:now()};db.courses.unshift(c)}
+            Object.assign(c,{title:clean(body.title,140)||c.title,category:clean(body.category,40)||'education',price:Math.max(0,Number(body.price)||0),lessons:Number(body.lessons)||0,status:body.status==='published'?'published':'draft',providerName:clean(body.providerName,80)||c.providerName||'Meet Provider'})}
+          if(action==='segment-save')db.segments.unshift({id:id('seg'),name:clean(body.name,80),filter:body.filter||{},at:now()});
+        }
+        else if(section==='events'){const sess=db.sessions.find(x=>x.id===body.sessionId);
+          if(sess&&action==='booking-status'){const bk=(sess.bookings||[]).find(b=>b.uid===body.userId);if(bk)bk.status=clean(body.status,30)||bk.status}
+          if(sess&&action==='session-status')sess.status=clean(body.status,30)||sess.status;
+          if(action==='course-status'){const c=find(db.courses);if(c)c.status=clean(body.status,30)||c.status}
+        }
+        else if(section==='notifications'){
+          if(action==='template-save'){let t=find(db.notificationTemplates);if(!t){t={id:id('nt')};db.notificationTemplates.unshift(t)}Object.assign(t,{event:clean(body.event,40),channel:clean(body.channel,20)||'in-app',text:clean(body.text,500),active:body.active!==false})}
+          if(action==='broadcast'){const targets=db.users.filter(u=>!u.guest&&!u.banned);targets.forEach(u=>notify(u,clean(body.text,500),'announcement'));db.campaigns.unshift({id:id('camp'),title:clean(body.title,120),text:clean(body.text,500),channel:'in-app',recipients:targets.length,status:'sent-in-app',demo:false,at:now(),by:me.username})}
+        }
+        else if(section==='files'){
+          if(action==='file-add')db.files.unshift({id:id('file'),name:clean(body.name,120),folder:clean(body.folder,60)||'System',url:clean(body.url,500),owner:me.username,restricted:!!body.restricted,demo:false,at:now()});
+          if(action==='file-delete'){if(!me.superAdmin)return send(res,403,{error:'Super Admin only'});db.files=db.files.filter(x=>x.id!==body.id)}
+          if(action==='file-open'){const f=find(db.files);if(f&&f.restricted&&!me.superAdmin&&!me.permissions.includes('verification'))return send(res,403,{error:'Restricted document'});auditLog(me,'file-open',body.id,f?f.name:'')}
+        }
+        else if(section==='store'){
+          const d=find(db.disputes);if(d){if(action==='dispute-refund'){d.status='refunded';ledgerEntry('refund',d.uid,-(Number(body.amount)||0),'Dispute refund: '+d.reason,d.id);const o=db.orders.find(x=>x.id===d.targetId);if(o){o.status='refunded';o.fulfillmentStatus='returned';o.paymentStatus='refunded'}}
+            else if(action==='dispute-release'){d.status='seller-paid'}else if(action==='dispute-status')d.status=clean(body.status,30)||d.status}
+          const r=find(db.reviews);if(r&&action==='review-status')r.status=clean(body.status,30)||r.status;
+          const o=db.orders.find(x=>x.id===body.id);if(o&&action==='order-fulfillment')o.fulfillmentStatus=clean(body.status,30)||o.fulfillmentStatus;
+          if(action==='coupon')db.coupons.unshift({id:id('cp'),code:clean(body.code,30).toUpperCase(),percent:Number(body.percent)||0,active:true,demo:false,at:now()});
+          const inq=db.inquiries.find(x=>x.id===body.id);if(inq&&action==='inquiry-status')inq.status=clean(body.status,30)||inq.status;
+        }
+        else if(section==='chats'){
+          const c=db.chats.find(x=>x.id===body.chatId);
+          if(action==='warn'){notify(byId(body.userId),'Admin warning: please follow community guidelines.','moderation')}
+          if(action==='restrict'){const u=byId(body.userId);if(u)u.suspended=true}
+          if(c&&action==='remove-message'){c.messages=c.messages.filter(m=>m.id!==body.messageId)}
+          if(action==='chat-settings'&&body.settings)Object.assign(db.settings,body.settings);
+        }
+        else if(section==='system'){if(action==='maintenance')db.settings.maintenance=!!body.value;
+          if(action==='announcement')db.settings.announcement=clean(body.text,300);
+          if(action==='remove-demo'){db.users=db.users.filter(u=>!u.demo);db.products=db.products.filter(x=>!x.demo);db.pitches=db.pitches.filter(x=>!x.demo);db.stories=db.stories.filter(x=>!x.demo);db.articles=db.articles.filter(x=>!x.demo);db.settings.demoData=false}}
+        auditLog(me,section+':'+action,body.id||body.userId||'',JSON.stringify(body).slice(0,300));
+        save();return send(res,200,{ok:true,data:dashboardData(me)});
+      }
+      if(needPerm(permMap[p]))return;
+      if(p==='/api/admin/roles'){
+        if(req.method==='GET')return send(res,200,{roles:allRoles(),permissions:ADMIN_PERMISSIONS,admins:(db.admins||[]).map(a=>({id:a.id,username:a.username,name:a.name,email:a.email,roleId:a.roleId,roleName:(roleById(a.roleId)||{}).name||a.roleId,permissions:a.permissions?.length?a.permissions:((roleById(a.roleId)||{}).permissions||[]),active:a.active!==false,createdAt:a.createdAt,lastLogin:a.lastLogin||null}))});
+        if(req.method==='POST'){
+          if(body.action==='role-create'){const name=clean(body.name,60);if(!name)return send(res,400,{error:'role name required'});const perms=(Array.isArray(body.permissions)?body.permissions:[]).filter(x=>ADMIN_PERMISSIONS.includes(x));const role={id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Math.random().toString(36).slice(2,5),name,permissions:perms,preset:false};db.adminRoles.push(role);save();return send(res,200,{ok:true,role})}
+          if(body.action==='role-delete'){db.adminRoles=db.adminRoles.filter(r=>r.id!==body.roleId);save();return send(res,200,{ok:true})}
+          if(body.action==='admin-create'){const username=clean(body.username,40).toLowerCase(),name=clean(body.name,60),email=clean(body.email,80).toLowerCase(),pw=String(body.password||'');if(!username||!name||pw.length<6)return send(res,400,{error:'username, name and 6+ password required'});if(username===ADMIN_USER||db.admins.find(a=>a.username===username))return send(res,409,{error:'username already exists'});const role=roleById(body.roleId);if(!role)return send(res,400,{error:'choose a role'});const salt=crypto.randomBytes(8).toString('hex');const adm={id:id('adm'),username,name,email,roleId:role.id,permissions:(Array.isArray(body.permissions)&&body.permissions.length)?body.permissions.filter(x=>ADMIN_PERMISSIONS.includes(x)):[],salt,passHash:hash(pw,salt),active:true,createdAt:now(),createdBy:me.username};db.admins.push(adm);save();return send(res,200,{ok:true,admin:{id:adm.id,username,name,email,roleId:role.id}})}
+          const adm=db.admins.find(a=>a.id===body.adminId);
+          if(body.action==='admin-toggle'&&adm){adm.active=adm.active===false;for(const[t,uid]of tokens)if(uid==='admin:'+adm.id)tokens.delete(t)}
+          if(body.action==='admin-role'&&adm&&roleById(body.roleId)){adm.roleId=body.roleId;adm.permissions=[]}
+          if(body.action==='admin-reset'&&adm){const pw=String(body.password||('Meet-'+crypto.randomBytes(4).toString('hex')));if(pw.length<6)return send(res,400,{error:'password 6+'});adm.salt=crypto.randomBytes(8).toString('hex');adm.passHash=hash(pw,adm.salt);for(const[t,uid]of tokens)if(uid==='admin:'+adm.id)tokens.delete(t);save();return send(res,200,{ok:true,temporaryPassword:pw})}
+          if(body.action==='admin-delete'){db.admins=db.admins.filter(a=>a.id!==body.adminId);for(const[t,uid]of tokens)if(uid==='admin:'+body.adminId)tokens.delete(t)}
+          save();return send(res,200,{ok:true});
+        }
+      }
+      if(p==='/api/admin/members'){
+        if(req.method==='GET')return send(res,200,{plans:db.membershipPlans,members:db.users.filter(u=>!u.guest).map(u=>({...adminUserView(u),membership:membershipOf(u)})),counts:{total:db.users.filter(u=>!u.guest).length,premium:db.users.filter(u=>membershipOf(u).premium).length,free:db.users.filter(u=>!u.guest&&!membershipOf(u).premium).length}});
+        if(req.method==='POST'){if(body.action==='plan-save'){const plan=db.membershipPlans.find(x=>x.id===body.planId);if(plan){plan.price=Math.max(0,Number(body.price)||0);plan.days=Math.max(0,Number(body.days)||0);plan.features=clean(body.features,300)||plan.features}save();return send(res,200,{ok:true,plans:db.membershipPlans})}
+          const u=byId(body.userId),plan=db.membershipPlans.find(x=>x.id===body.planId);if(!u||!plan)return send(res,404,{error:'member/plan not found'});u.membership={plan:plan.id,expiresAt:plan.days?now()+plan.days*86400000:0,assignedBy:me.username};save();return send(res,200,{ok:true,membership:membershipOf(u)})}
+      }
+      if(p==='/api/admin/payments'){
+        const list=db.payments.slice().reverse().map(x=>({...x,userName:(byId(x.uid)||{}).name||'Deleted',userEmail:(byId(x.uid)||{}).email||''}));
+        if(req.method==='GET')return send(res,200,{payments:list,summary:{pending:list.filter(x=>x.status==='pending').length,approved:list.filter(x=>x.status==='approved').length,rejected:list.filter(x=>x.status==='rejected').length,revenue:list.filter(x=>x.status==='approved').reduce((n,x)=>n+(Number(x.amount)||0),0),pendingAmount:list.filter(x=>x.status==='pending').reduce((n,x)=>n+(Number(x.amount)||0),0)}});
+        if(req.method==='POST'){const pay=db.payments.find(x=>x.id===body.paymentId);if(!pay)return send(res,404,{error:'payment not found'});if(body.action==='approve')applyPayment(pay,'approved');else if(body.action==='reject')applyPayment(pay,'rejected');pay.reviewedBy=me.username;save();return send(res,200,{ok:true,payment:pay})}
+      }
+      if(p==='/api/admin/marketplace'){
+        if(req.method==='GET'){const confirmed=db.orders.filter(o=>o.status==='confirmed');return send(res,200,{products:db.products.slice().reverse(),orders:db.orders.slice().reverse(),commissionPercent:db.settings.commissionPercent,summary:{orders:db.orders.length,pending:db.orders.filter(o=>o.status==='pending-payment').length,gross:confirmed.reduce((n,o)=>n+o.total,0),commission:Math.round(confirmed.reduce((n,o)=>n+o.commission,0)*100)/100,sellerEarnings:Math.round(confirmed.reduce((n,o)=>n+o.sellerEarning,0)*100)/100}})}
+        if(req.method==='POST'){if(body.action==='commission')db.settings.commissionPercent=Math.max(0,Math.min(90,Number(body.commissionPercent)||0));
+          if(body.action==='product-status'){const prod=db.products.find(x=>x.id===body.id);if(prod)prod.status=['approved','hidden','pending'].includes(body.status)?body.status:prod.status}
+          if(body.action==='order-status'){const o=db.orders.find(x=>x.id===body.id);if(o)o.status=clean(body.status,30)}
+          save();return send(res,200,{ok:true,commissionPercent:db.settings.commissionPercent})}
+      }
+      if(p==='/api/admin/content')return send(res,200,{pitches:db.pitches.slice().reverse(),stories:db.stories.slice().reverse(),battles:db.battles.slice().reverse(),sessions:db.sessions});
+      if(p==='/api/admin/events'){
+        if(req.method==='GET')return send(res,200,{events:db.sessions.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))});
+        if(req.method==='POST'){if(body.action==='delete')db.sessions=db.sessions.filter(x=>x.id!==body.id);else{const title=clean(body.title,100);if(!title)return send(res,400,{error:'title required'});db.sessions.push({id:id('s'),title,topic:clean(body.topic,200),mentor:clean(body.mentor,80),date:clean(body.date,20),time:clean(body.time,20),mode:body.mode==='physical'?'physical':'virtual',venue:clean(body.venue,200),category:clean(body.category,40)||'business',price:Math.max(0,Number(body.price)||0),currency:'BDT',capacity:Math.max(1,Number(body.capacity)||50),joined:[],bookings:[],demo:false})}save();return send(res,200,{ok:true,events:db.sessions})}
+      }
       if (p === '/api/admin/overview') {
         const totalChatSeconds = db.chats.reduce((sum, c) => sum + chatDurationSeconds(c), 0);
         const topics = topTopics(10);
@@ -994,7 +1356,18 @@ const server = http.createServer(async (req, res) => {
           audioCalls: (db.calls||[]).filter(c=>c.type==='audio').length,
           videoCalls: (db.calls||[]).filter(c=>c.type==='video').length,
           callMinutes: round1((db.calls||[]).reduce((n,c)=>n+(c.durationSeconds||0),0)/60),
-          topTopics: topics, topCategories: topics,
+          topTopics: topics, topCategories: topics, countryViews:countryViews(), payments:{pending:db.payments.filter(x=>x.status==='pending').length,revenue:db.payments.filter(x=>x.status==='approved').reduce((n,x)=>n+(Number(x.amount)||0),0)},members:{premium:db.users.filter(u=>membershipOf(u).premium).length,free:db.users.filter(u=>!u.guest&&!membershipOf(u).premium).length},store:{products:(db.adminModules.store||[]).length,outOfStock:(db.adminModules.stock||[]).filter(x=>!(x.qty>0)).length},
+          seekers:db.users.filter(u=>!u.guest&&u.accountType==='seeker').length,providers:db.users.filter(u=>!u.guest&&u.accountType==='provider').length,
+          both:db.users.filter(u=>u.intent==='both').length,companies:db.companies.length,verifiedProviders:db.users.filter(u=>u.accountType==='provider'&&u.verifications&&(u.verifications.credential||u.verifications.business)).length,
+          ordersToday:db.orders.filter(o=>dayKey(o.at)===dayKey(now())).length,gmv:financeSummary().gmv,commission:financeSummary().commission,revenue:financeSummary().revenue,
+          sessionsBooked:db.sessions.reduce((n,x)=>n+(x.bookings||[]).length,0),sessionsCompleted:db.sessions.reduce((n,x)=>n+(x.bookings||[]).filter(b=>b.status==='completed').length,0),
+          pendingPayouts:financeSummary().pendingPayouts,pendingPayoutAmount:financeSummary().pendingPayoutAmount,
+          actionCenter:actionCenter(),health:platformHealth(),finance:financeSummary(),
+          funnel:{searches:(db.visits||[]).length,requests:db.matchRequests.length,accepted:db.matchRequests.filter(x=>x.status==='connected'||x.status==='accepted').length,connected:db.chats.length,transactions:db.orders.filter(o=>o.status==='confirmed').length+db.payments.filter(x=>x.type==='session'&&x.status==='approved').length},
+          liveActivity:db.chats.slice(-10).reverse().map(c=>({text:(byId(c.a)||{}).name+' ↔ '+(byId(c.b)||{}).name+' · '+categoryName(c.category),at:c.createdAt,active:c.active})),
+          recentReviews:db.reviews.slice(0,10),recentUsers:db.users.slice(-10).reverse().map(u=>adminUserView(u)),
+          topProviders:db.users.filter(u=>u.accountType==='provider').sort((a,b)=>(b.points||0)-(a.points||0)).slice(0,10).map(u=>adminUserView(u)),
+          rangeNote:'Counts are all-time unless labelled today; demo content is labelled DEMO in lists.',
         });
       }
       if (p === '/api/admin/analytics') {
@@ -1003,7 +1376,7 @@ const server = http.createServer(async (req, res) => {
           categories: db.categories.map(c => categoryAnalytics(c.id)),
           all: categoryAnalytics('all') });
       }
-      if (p === '/api/admin/traffic') return send(res, 200, { trafficSources: trafficSources(), visits: (db.visits || []).length, series14: activitySeries(14) });
+      if (p === '/api/admin/traffic') return send(res, 200, { trafficSources: trafficSources(), countryViews:countryViews(), visits: (db.visits || []).length, series14: activitySeries(14) });
       if (p === '/api/admin/top-topics') return send(res, 200, { topTopics: topTopics(20), topics: topTopics() });
       if (p === '/api/admin/users') {
         const q = (url.searchParams.get('q') || '').toLowerCase();
@@ -1012,6 +1385,14 @@ const server = http.createServer(async (req, res) => {
           (online(b) - online(a)) || ((b.createdAt || 0) - (a.createdAt || 0)));
         if (type === 'registered') list = list.filter(u => !u.guest);
         if (type === 'guest') list = list.filter(u => u.guest);
+        if(['seeker','provider','both','company'].includes(type))list=list.filter(u=>type==='both'?u.intent==='both':u.accountType===type);
+        if(type==='suspended')list=list.filter(u=>u.suspended||u.banned);
+        if(type==='archived')list=list.filter(u=>u.archived);
+        const catF=url.searchParams.get('category')||'',genderF=url.searchParams.get('gender')||'',countryF=url.searchParams.get('country')||'',sourceF=url.searchParams.get('source')||'';
+        if(catF)list=list.filter(u=>(u.categories||[]).includes(catF));
+        if(genderF)list=list.filter(u=>cleanGender(u.gender)===genderF);
+        if(countryF)list=list.filter(u=>(u.country||'Unknown')===countryF);
+        if(sourceF)list=list.filter(u=>(u.source||'Direct')===sourceF);
         if (q) list = list.filter(u => [u.name, u.email, u.phone, u.role, ...(u.categories || []).map(categoryName)]
           .join(' ').toLowerCase().includes(q));
         return send(res, 200, { users: list.map(adminUserView), total: list.length });
@@ -1027,15 +1408,21 @@ const server = http.createServer(async (req, res) => {
       if (p === '/api/admin/chat') {
         const c = db.chats.find(x => x.id === url.searchParams.get('id'));
         if (!c) return send(res, 404, { error: 'chat not found' });
-        return send(res, 200, { chat: adminChatView(c) });
+        auditLog(me,'chat-history-view',c.id,categoryName(c.category));save();return send(res, 200, { chat: adminChatView(c) });
       }
       if (p === '/api/admin/user') {
         const u = byId(url.searchParams.get('id'));
         if (!u) return send(res, 404, { error: 'user not found' });
         const chats = db.chats.filter(c => c.a === u.id || c.b === u.id)
           .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 50).map(adminChatView);
-        return send(res, 200, { user: adminUserView(u), chats,
-          pitches: db.pitches.filter(x => x.uid === u.id).reverse() });
+        auditLog(me,'user-view',u.id,u.name);save();
+        return send(res, 200, { user: adminUserView(u), chats, pitches: db.pitches.filter(x => x.uid === u.id).reverse(),
+          wallet:walletOf(u.id),invoices:db.invoices.filter(x=>x.uid===u.id),orders:db.orders.filter(o=>o.buyerId===u.id||o.sellerId===u.id),
+          listings:db.products.filter(x=>x.sellerId===u.id),bookings:db.sessions.flatMap(x=>(x.bookings||[]).filter(b=>b.uid===u.id).map(b=>({...b,title:x.title}))),
+          verifications:db.verifications.filter(v=>v.uid===u.id),reports:db.reports.filter(r=>r.against===u.id||r.from===u.id),
+          tickets:db.tickets.filter(t=>t.uid===u.id),matchRequests:db.matchRequests.filter(m=>m.from===u.id||m.to===u.id),
+          favorites:(u.favorites||[]),blocked:(u.blocked||[]),notifications:u.notifications||[],adminNotes:u.adminNotes||'',
+          loginHistory:db.loginLogs.filter(l=>l.uid===u.id).slice(0,50) });
       }
       if (p === '/api/admin/settings') return send(res,200,{settings:db.settings,categoryRequests:db.categoryRequests.slice().reverse()});
       if (p === '/api/admin/reports') return send(res, 200, { reports: db.reports.slice().reverse() });
@@ -1058,7 +1445,7 @@ const server = http.createServer(async (req, res) => {
       }
       if (p === '/api/admin/email-templates' && req.method === 'POST') {
         const incoming = body.templates || {};
-        for (const k of ['verification', 'welcome', 'passwordReset']) {
+        for (const k of Object.keys(DEFAULT_EMAIL_TEMPLATES)) {
           if (incoming[k]) {
             const subject = clean(incoming[k].subject, 200), bodyText = String(incoming[k].body || '').slice(0, 5000);
             if (!subject || !bodyText) return send(res, 400, { error: k + ' template needs subject and body.' });
@@ -1105,6 +1492,9 @@ const server = http.createServer(async (req, res) => {
       };
       if (p === '/api/admin/reset-password' && req.method === 'POST') return resetUserPassword();
       if (p === '/api/admin/action' && req.method === 'POST') {
+        const actionPerm={'ban':'users','unban':'users','badge':'users','verify-user':'users','resend-verification':'email','report-close':'reports','category-add':'categories','category-hide':'categories','category-request-approve':'categories','category-request-reject':'categories','collaboration-approve':'crm','collaboration-reject':'crm','settings':'settings','content-delete':'content','user-edit':'users','user-type':'users','user-suspend':'users','user-archive':'users','user-note':'users','user-featured':'matching','category-edit':'categories','category-focus':'categories','contact-close':'contact','report-status':'reports'}[body.action];
+        if(actionPerm&&needPerm(actionPerm))return;
+        if(body.action==='content-delete'){db.pitches=db.pitches.filter(x=>x.id!==body.id);db.stories=db.stories.filter(x=>x.id!==body.id);db.battles=db.battles.filter(x=>x.id!==body.id)}
         if (body.action === 'reset-password') return resetUserPassword();
         if (body.action === 'ban') { const u = byId(body.userId); if (u) u.banned = true; }
         if (body.action === 'unban') { const u = byId(body.userId); if (u) u.banned = false; }
@@ -1133,6 +1523,20 @@ const server = http.createServer(async (req, res) => {
           if(r){r.status='approved';r.approvedAt=now();} }
         if (body.action === 'collaboration-reject') { const r=(db.collaborations||[]).find(x=>x.id===body.requestId); if(r)r.status='rejected'; }
         if (body.action === 'category-hide') { const c = db.categories.find(x => x.id === body.categoryId); if (c) c.hidden = !c.hidden; }
+        if(body.action==='user-edit'){const u=byId(body.userId);if(u){if(body.name)u.name=clean(body.name,60);if(body.role!==undefined)u.role=clean(body.role,60);if(body.bio!==undefined)u.bio=clean(body.bio,500);if(body.district!==undefined)u.district=clean(body.district,60)}}
+        if(body.action==='user-type'){const u=byId(body.userId);if(u&&['seeker','provider','company'].includes(body.accountType))u.accountType=body.accountType;if(u&&['learn','teach','both'].includes(body.intent))u.intent=body.intent}
+        if(body.action==='user-suspend'){const u=byId(body.userId);if(u)u.suspended=body.value!==false}
+        if(body.action==='user-archive'){const u=byId(body.userId);if(u)u.archived=body.value!==false}
+        if(body.action==='user-note'){const u=byId(body.userId);if(u)u.adminNotes=clean(body.note,1000)}
+        if(body.action==='user-featured'){const u=byId(body.userId);if(u)u.featured=!u.featured}
+        if(body.action==='category-edit'){const c=db.categories.find(x=>x.id===body.categoryId);if(c){if(body.name)c.name=clean(body.name,60);if(body.description!==undefined)c.description=clean(body.description,500);if(body.group)c.group=clean(body.group,40);if(body.parent!==undefined)c.parent=clean(body.parent,40);if(body.icon)c.icon=clean(body.icon,4)}}
+        if(body.action==='category-focus'){const c=db.categories.find(x=>x.id===body.categoryId);if(c)c.focus=!c.focus}
+        if(body.action==='contact-close'){const c=db.contact.find(x=>x.id===body.id);if(c)c.status='closed'}
+        if(body.action==='report-status'){const r=db.reports.find(x=>x.id===body.reportId);if(r)r.status=clean(body.status,30)||r.status}
+        if(body.action==='settings'&&body.settings&&typeof body.settings==='object'){const allowed=['commissionPercent','sessionCommissionPercent','photoUpload','registrationFields','loginFields','siteName','defaultScope','language','timezone','currency','maintenance','announcement','hiddenMode','chatLoginRequired','emailVerifiedForChat','listingApproval','sellerVerificationThreshold','couponsEnabled','minPayout','payoutSchedule','referralInviterPoints','referralInviteePoints','trustText','seoTitle','seoDescription'];allowed.forEach(k=>{if(body.settings[k]!==undefined)db.settings[k]=body.settings[k]});
+          if(body.settings.commissionPercent!==undefined){const r=db.commissionRules.find(x=>x.kind==='marketplace'&&!x.category&&!x.providerId);if(r)r.percent=Number(body.settings.commissionPercent)||0}
+          if(body.settings.sessionCommissionPercent!==undefined){const r=db.commissionRules.find(x=>x.kind==='session'&&!x.category&&!x.providerId);if(r)r.percent=Number(body.settings.sessionCommissionPercent)||0}}
+        auditLog(me,'action:'+body.action,body.userId||body.id||body.categoryId||'',JSON.stringify(body).slice(0,250));
         save(); return send(res, 200, { ok: true });
       }
     }

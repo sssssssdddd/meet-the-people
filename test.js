@@ -270,6 +270,79 @@ async function api(path, body, token) {
     r = await api('/api/collaborations'); ok('approved partner public no email',r.j.partners.some(x=>x.company==='Acme BD'&&x.logoUrl.includes('logo.png'))&&!JSON.stringify(r.j).includes('nabil@acme.test'));
     r = await fetch(BASE+'/'); const collabHtml=await r.text();
     ok('collaborate page + demo logo carousel above footer',collabHtml.includes('Company Collaboration')&&collabHtml.includes('DEMO LOGO')&&collabHtml.indexOf('partnerbox')<collabHtml.indexOf('<footer'));
+
+    // Roles / Phoenix / country / members / paid sessions / payments / marketplace
+    r=await api('/api/visit',{path:'#/',scope:'BD',sourceInfo:{timezone:'Asia/Dhaka'}}); ok('visit country recorded',r.j.ok);
+    r=await api('/api/admin/traffic',null,at); ok('country-wise views',r.j.countryViews.some(x=>x.country==='Bangladesh'&&x.views>=1));
+    r=await api('/api/admin/roles',{action:'admin-create',username:'chatmgr',name:'Chat Manager',email:'chat@test.bd',password:'chatpass1',roleId:'chat-manager'},at); ok('super creates chat admin',r.j.ok);
+    r=await api('/api/admin/login',{user:'chatmgr',password:'chatpass1'}); const chatTok=r.j.token; ok('sub-admin login role',!!chatTok&&r.j.admin.roleName==='Chat Manager');
+    r=await api('/api/admin/chats',null,chatTok); ok('chat manager can chats',r.status===200);
+    r=await api('/api/admin/users',null,chatTok); ok('chat manager blocked users 403',r.status===403&&r.j.permission==='users');
+    r=await api('/api/admin/roles',null,chatTok); ok('sub-admin blocked roles',r.status===403);
+    r=await api('/api/admin/roles',{action:'role-create',name:'Store Only',permissions:['store','payments']},at); ok('custom role create',r.j.ok&&r.j.role.permissions.includes('store'));
+    for(const m of ['store','projects','crm','travel','stock','social','kanban','gallery','files','calendar']){
+      r=await api('/api/admin/module?module='+m,null,at); ok('phoenix module '+m,r.j.items.length>=2);}
+    r=await api('/api/admin/module?module=kanban',{module:'kanban',title:'Test task',detail:'x',status:'Doing'},at); ok('kanban add',r.j.items.some(x=>x.title==='Test task'));
+    r=await api('/api/membership-plans'); ok('membership plans',r.j.plans.length===3);
+    r=await api('/api/membership-buy',{planId:'premium-monthly',method:'bKash',transactionId:'TXN1'},a.j.token); const memPay=r.j.payment.id; ok('membership payment pending',r.j.payment.status==='pending');
+    r=await api('/api/admin/payments',{paymentId:memPay,action:'approve'},at); ok('payment approve membership',r.j.payment.status==='approved');
+    r=await api('/api/my-payments',null,a.j.token); ok('member premium active',r.j.membership.premium===true);
+    r=await api('/api/session-join',{id:'demo_s2'},a.j.token); ok('paid session join blocked 402',r.status===402);
+    r=await api('/api/session-book',{sessionId:'demo_s2',method:'Nagad',transactionId:'TXN2'},a.j.token); const sessPay=r.j.payment.id; ok('paid session booking pending',r.j.booking.status==='pending-payment');
+    await api('/api/admin/payments',{paymentId:sessPay,action:'approve'},at);
+    r=await api('/api/sessions'); ok('paid session confirmed joined',r.j.sessions.find(x=>x.id==='demo_s2').joined.includes(a.j.me.id));
+    r=await api('/api/products'); ok('marketplace demo products',r.j.products.length>=3&&r.j.commissionPercent===10);
+    r=await api('/api/order',{productId:'demo_prod1',qty:2,method:'bKash',transactionId:'TXN3'},a.j.token);
+    ok('order commission 10%',r.j.order.total===2000&&r.j.order.commission===200&&r.j.order.sellerEarning===1800);
+    const ordPay=r.j.payment.id; await api('/api/admin/payments',{paymentId:ordPay,action:'approve'},at);
+    r=await api('/api/admin/marketplace',null,at); ok('marketplace commission summary',r.j.summary.commission>=200&&r.j.orders.some(o=>o.status==='confirmed'));
+    r=await api('/api/product-create',{title:'My Mentoring',detail:'One hour',price:700,stock:3},a.j.token); const newProd=r.j.product.id; ok('seller product pending',r.j.product.status==='pending');
+    await api('/api/admin/marketplace',{action:'product-status',id:newProd,status:'approved'},at);
+    r=await api('/api/products'); ok('approved product public',r.j.products.some(x=>x.id===newProd));
+    r=await fetch(BASE+'/'); const adminHtml=await r.text();
+    ok('admin UI roles phoenix members payments',adminHtml.includes('User Roles')&&adminHtml.includes('Project Management')&&adminHtml.includes('Member Accounts')&&adminHtml.includes('Country-wise views')&&adminHtml.includes('Ecommerce / Marketplace'));
+
+    // Dashboard plan: verification/matching/finance/support/content/system/member account
+    r=await api('/api/admin/dashboard-data',null,at); ok('dashboard data sections',!!r.j.verifications&&!!r.j.finance&&!!r.j.tickets&&!!r.j.system&&!!r.j.actionCenter&&!!r.j.health);
+    r=await api('/api/admin/overview',null,at); ok('overview action center funnel finance',Array.isArray(r.j.actionCenter)&&!!r.j.funnel&&r.j.gmv>=2000&&r.j.commission>=200);
+    r=await api('/api/verification-apply',{type:'credential',detail:'MBA certificate',docName:'mba.pdf'},a.j.token); const verId=r.j.verification.id; ok('verification apply',r.j.verification.status==='pending');
+    r=await api('/api/admin/section-action',{section:'verification',action:'approve',id:verId},at); ok('verification approve',r.j.data.verifications.find(x=>x.id===verId).status==='approved');
+    r=await api('/api/support-ticket',{subject:'Help with session',message:'How to join?'},a.j.token); const tkId=r.j.ticket.id; ok('support ticket create',r.j.ticket.status==='open');
+    r=await api('/api/admin/section-action',{section:'support',action:'reply',id:tkId,text:'Join from Sessions page'},at); ok('support reply',r.j.data.tickets.find(x=>x.id===tkId).status==='waiting');
+    r=await api('/api/my-account',null,a.j.token); ok('member account wallet invoices orders',!!r.j.wallet&&r.j.invoices.length>=1&&r.j.orders.length>=1&&!JSON.stringify(r.j.orders).includes('Demo Seller'));
+    r=await api('/api/admin/section-action',{section:'finance',action:'commission-rule',kind:'marketplace',category:'education',percent:15},at); ok('commission rule by category',r.j.data.finance.commissionRules.some(x=>x.category==='education'&&x.percent===15));
+    r=await api('/api/admin/section-action',{section:'finance',action:'adjustment',userId:a.j.me.id,amount:2000,detail:'Test payable'},at); ok('ledger adjustment',r.j.data.finance.ledger.some(x=>x.type==='adjustment'&&x.amount===2000));
+    r=await api('/api/payout-request',{amount:600,method:'bKash',details:'01700000000'},a.j.token); const poId=r.j.payout.id; ok('payout request within wallet',r.j.payout.status==='requested');
+    r=await api('/api/admin/section-action',{section:'finance',action:'payout-status',id:poId,status:'paid'},at); ok('payout paid ledger',r.j.data.finance.payouts.find(x=>x.id===poId).status==='paid');
+    r=await api('/api/payout-request',{amount:999999,method:'bKash',details:'x'},a.j.token); ok('payout over balance rejected',r.status===400);
+    r=await api('/api/review',{targetType:'product',targetId:'demo_prod1',title:'Mentoring',rating:5,text:'Great'},a.j.token); ok('review create',r.j.review.rating===5);
+    r=await api('/api/dispute',{targetType:'order',targetId:'demo',reason:'Not delivered',detail:'Waited'},a.j.token); ok('dispute create',r.j.dispute.status==='open');
+    r=await api('/api/articles'); ok('articles public demo labelled',r.j.articles.length>=3&&r.j.articles[0].demo===true);
+    r=await api('/api/admin/section-action',{section:'content',action:'article-save',title:'Test Article',category:'business',body:'Hello',status:'published'},at); ok('admin article publish',r.j.data.contentExtra.articles.some(x=>x.title==='Test Article'));
+    r=await api('/api/courses'); ok('courses demo',r.j.courses.length>=1);
+    r=await api('/api/admin/users?type=seeker',null,at); ok('users seeker filter',r.status===200&&Array.isArray(r.j.users));
+    r=await api('/api/admin/action',{action:'user-type',userId:a.j.me.id,accountType:'provider',intent:'both'},at); ok('admin user type change',r.j.ok);
+    r=await api('/api/admin/action',{action:'category-focus',categoryId:'business'},at); ok('category focus toggle',r.j.ok);
+    await api('/api/admin/action',{action:'category-focus',categoryId:'business'},at);
+    r=await fetch(BASE+'/api/admin/export?kind=users',{headers:{Authorization:'Bearer '+at}}); const csv=await r.text(); ok('export users csv',r.status===200&&csv.includes('name'));
+    r=await fetch(BASE+'/api/admin/export?kind=ledger',{headers:{Authorization:'Bearer '+chatTok}}); ok('export ledger blocked for chat manager',r.status===403);
+    r=await api('/api/admin/dashboard-data',null,chatTok); ok('chat manager dashboard permission filtered',!r.j.finance&&!r.j.verifications);
+    // Wholesale + retail, seller privacy
+    r=await api('/api/products'); const wp=r.j.products.find(x=>x.id==='demo_wholesale1');
+    ok('wholesale demo tiers moq sample lead',!!wp&&wp.saleMode==='both'&&wp.moq===20&&wp.tiers.length===3&&wp.sampleAvailable&&wp.leadTimeDays===5&&wp.tradeAssurance===true);
+    ok('public listing no seller identity leak',wp&&!('sellerName' in wp)&&!('sellerId' in wp)&&!('sellerContact' in wp)&&!JSON.stringify(r.j.products).includes('Demo Seller (admin only)')&&!JSON.stringify(r.j.products).includes('demo-seller@example.com'));
+    r=await api('/api/order',{productId:'demo_wholesale1',qty:2,method:'bKash',transactionId:'TXNR'},a.j.token); ok('retail single price order',r.j.order.orderMode==='retail'&&r.j.order.unitPrice===850&&r.j.order.total===1700&&r.j.order.sellerName==='Seller via Meet the People');
+    r=await api('/api/order',{productId:'demo_wholesale1',qty:50,method:'bKash',transactionId:'TXNW'},a.j.token); ok('wholesale tier pricing 50pcs',r.j.order.orderMode==='wholesale'&&r.j.order.unitPrice===650&&r.j.order.total===32500);
+    r=await api('/api/order',{productId:'demo_wholesale1',qty:1,sample:true,method:'bKash',transactionId:'TXNS'},a.j.token); ok('sample order price',r.j.order.orderMode==='sample'&&r.j.order.total===200);
+    r=await api('/api/bulk-inquiry',{productId:'demo_wholesale1',qty:100,targetPrice:550,message:'Need monthly supply'},a.j.token); ok('bulk inquiry platform mediated',r.j.ok&&!JSON.stringify(r.j).includes('demo-seller'));
+    r=await api('/api/admin/marketplace',null,at); ok('admin sees seller details',r.j.products.some(x=>x.id==='demo_wholesale1'&&x.sellerName.includes('Demo Seller')));
+    r=await api('/api/admin/dashboard-data',null,at); ok('admin sees bulk inquiry',r.j.marketExtra.inquiries.some(x=>x.qty===100));
+    r=await api('/api/product-create',{title:'Wholesale Dates',detail:'Bulk dates',price:600,stock:1000,saleMode:'both',moq:10,tiers:[{minQty:10,unitPrice:500},{minQty:100,unitPrice:420}],sampleAvailable:true,samplePrice:100,leadTimeDays:7},a.j.token);
+    const wp2=r.j.product.id; ok('seller creates wholesale listing',r.j.product.saleMode==='both'&&r.j.product.tiers.length===2);
+    await api('/api/admin/marketplace',{action:'product-status',id:wp2,status:'approved'},at);
+    r=await api('/api/products'); const wp2pub=r.j.products.find(x=>x.id===wp2); ok('approved wholesale public no seller leak',!!wp2pub&&!('sellerName' in wp2pub)&&wp2pub.moq===10);
+    r=await fetch(BASE+'/'); const dashHtml=await r.text();
+    ok('admin UI dashboard sections wholesale',dashHtml.includes('Verification & Trust')&&dashHtml.includes('Commission & Finance')&&dashHtml.includes('Wholesale')&&dashHtml.includes('Bulk inquiry')&&dashHtml.includes('My Account')&&dashHtml.includes('Export Center'));
     r = await api('/api/next',{chatId,category:'business',scope:'BD'},a.j.token); ok('next ends and searches',r.j.waiting===true||!!r.j.chat);
   } finally { srv.kill(); smtpServer.close(); }
   // No-SMTP instance: register still works, admin sees link/code, note shown
