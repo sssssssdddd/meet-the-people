@@ -3,13 +3,18 @@
 <title>Meet the People — Business, Startup & Product Idea People</title>
 <meta name="description" content="Meet people by purpose. Main target: business, startup and product ideas. Co-founder finding, idea validation, education help, adda and more. Bangladesh & Global.">
 <meta property="og:title" content="Meet the People"><meta property="og:description" content="Meet the right people for your purpose — business, startup, product idea, education, adda.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://meet-the-people.onrender.com/"><meta property="og:image" content="https://meet-the-people.onrender.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Meet the People"><meta name="twitter:description" content="Meet the right people for your purpose — business, startup, product idea, education, adda."><meta name="twitter:image" content="https://meet-the-people.onrender.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;600;700&family=Red+Hat+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--plum:#2D0E5D;--coral:#E85D4A;--red:#AC3224;--bg:#FBF9F6;--card:#fff;--ink:#241433;--mut:#7a6f86;--line:#eadff2;--ok:#1d9e75}
 *{box-sizing:border-box}body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--plum);text-decoration:none}button{font-family:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:50;background:var(--plum);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
-.logo{font-family:Alata;font-size:22px;color:#fff}.logo b{color:var(--coral)}
+.logo{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:4px 10px;line-height:0}.logo img{height:42px;width:auto;display:block}
+.flogo{display:inline-flex;background:#fff;border-radius:14px;padding:6px 14px;line-height:0;margin-bottom:12px}.flogo img{height:58px;width:auto;display:block}
+.splash .logoimg{height:110px;width:auto;max-width:86vw}
 nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#e9def7;font-size:14px}nav a:hover{color:#fff}
 .sp{flex:1}.scope{display:flex;background:#ffffff22;border-radius:99px;overflow:hidden}
 .scope button{background:none;border:0;color:#fff;padding:6px 14px;font-weight:600}.scope button.on{background:var(--coral)}
@@ -52,7 +57,7 @@ h2{font-family:Alata;color:var(--plum)} .mono{font-family:'Red Hat Mono',monospa
 @media(max-width:640px){nav{display:none}nav.open{display:flex;width:100%}.hero{padding-top:24px}.burger{display:inline-block}}
 </style></head><body>
 <header>
-  <a class="logo" href="#/">Meet <b>the People</b></a>
+  <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
   <button class="btn sm ghost burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
   <nav>
     <a href="#/categories">Categories</a><a href="#/business">💼 Business</a><a href="#/people">People</a>
@@ -62,8 +67,9 @@ h2{font-family:Alata;color:var(--plum)} .mono{font-family:'Red Hat Mono',monospa
   <div class="scope"><button id="scBD" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button id="scGL" onclick="setScope('GLOBAL')">🌍 Global</button></div>
   <span id="authbtns"></span>
 </header>
-<div id="verifybar"></div><main id="app"><div class="splash"><div class="logo2">Meet <b>the People</b></div><div class="spin"></div><p class="mut">Loading…</p></div></main><div id="modalroot"></div>
+<div id="verifybar"></div><main id="app"><div class="splash"><img class="logoimg" src="/logo.png" alt="Meet the People"><div class="spin"></div><p class="mut">Loading…</p></div></main><div id="modalroot"></div>
 <footer>
+  <a class="flogo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
   <div class="soc"><a href="#" title="Facebook">f</a><a href="#" title="YouTube">▶</a><a href="#" title="TikTok">♪</a><a href="#" title="X">𝕏</a></div>
   <p><a href="#/about">About</a><a href="#/faq">FAQ</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><a href="#/safety">Safety</a><a href="#/guidelines">Guidelines</a><a href="#/premium">Premium</a><a href="#/contact">Contact</a></p>
   <p class="mut" style="color:#b7a6d4">Meet the People · 18+ · Public identity by default, hidden mode when you need it · Free</p>
@@ -163,7 +169,7 @@ premium:['Premium','<p>Meet the People is <b>free</b> now. Premium (priority mat
 async function route(){
   stopPoll(); paintScope();
   const h=location.hash.replace(/^#\//,'').split('?')[0]||''; const parts=h.split('/');
-  if(h!=='talk')app.innerHTML='<div class="splash"><div class="logo2">Meet <b>the People</b></div><div class="spin"></div><p class="mut">Loading…</p></div><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+  if(h!=='talk')app.innerHTML='<div class="splash"><img class="logoimg" src="/logo.png" alt="Meet the People"><div class="spin"></div><p class="mut">Loading…</p></div><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   try{
   if(h===''||h==='home'){
     const focus=cats.filter(c=>c.focus), rest=cats.filter(c=>!c.focus).slice(0,9);
