@@ -76,7 +76,7 @@ const DEFAULT_EMAIL_TEMPLATES = {
     body: 'Hello {{name}},\n\nYour Meet the People password has been reset. If this was you, login here: {{link}}\nIf this was not you, contact admin from the Contact page right away.\n\n— Meet the People',
   },
 };
-let db = { users: [], chats: [], pitches: [], reports: [], categories: [], sessions: [], announcements: [], contact: [], waitlist: [], visits: [], emailTemplates: null, seq: 1 };
+let db = { users: [], chats: [], pitches: [], reports: [], categories: [], sessions: [], announcements: [], contact: [], waitlist: [], visits: [], calls: [], emailTemplates: null, seq: 1 };
 function emailTemplates() {
   if (!db.emailTemplates) db.emailTemplates = JSON.parse(JSON.stringify(DEFAULT_EMAIL_TEMPLATES));
   for (const k of Object.keys(DEFAULT_EMAIL_TEMPLATES)) {
@@ -188,6 +188,7 @@ function load() {
   try { if (fs.existsSync(DATA_FILE)) db = Object.assign(db, JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'))); } catch (e) { console.error('data load', e.message); }
   if (!Array.isArray(db.waitlist)) db.waitlist = [];
   if (!Array.isArray(db.visits)) db.visits = [];
+  if (!Array.isArray(db.calls)) db.calls = [];
   emailTemplates();
   // Legacy registered users (created before email verification existed) stay verified.
   db.users.forEach(u => { if (!u.guest && u.emailVerified === undefined) u.emailVerified = true; });
@@ -210,8 +211,9 @@ function makeUser(fields) {
     bio: '', role: '', skills: [], categories: [], scope: 'BD', acceptHidden: true,
     helper: false, badge: '', ratingSum: 0, ratingCount: 0, banned: false,
     favorites: [], blocked: [], notifications: [], lastSeen: now(), createdAt: now(),
-    callOn: false, emailVerified: false, verifyCode: '', verifyToken: '', verifyExpires: 0, verifySentAt: 0,
+    callOn: false, gender: '', emailVerified: false, verifyCode: '', verifyToken: '', verifyExpires: 0, verifySentAt: 0,
     alias: 'Person#' + Math.floor(1000 + Math.random() * 9000),
+    source: 'Direct', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '',
   }, fields);
 }
 const byId = uid => db.users.find(u => u.id === uid);
@@ -227,12 +229,110 @@ function publicUser(u, viewer) {
 function notify(u, text, kind) { if (u) { u.notifications.unshift({ id: id('n'), text, kind: kind || 'info', at: now(), read: false }); u.notifications = u.notifications.slice(0, 50); } }
 // ---- Admin analytics helpers (English dashboard data) ----
 const scopeLabel = s => s === 'GLOBAL' ? 'Global' : 'Bangladesh';
+// Traffic source: where a visitor/user came from (Facebook, YouTube, Google, Direct...)
+function classifySource(referrer, utmSource) {
+  const utm = String(utmSource || '').trim().toLowerCase();
+  const utmMap = { facebook: 'Facebook', fb: 'Facebook', meta: 'Facebook', youtube: 'YouTube', yt: 'YouTube',
+    google: 'Google', tiktok: 'TikTok', instagram: 'Instagram', ig: 'Instagram', twitter: 'X (Twitter)', x: 'X (Twitter)',
+    whatsapp: 'WhatsApp', telegram: 'Telegram', linkedin: 'LinkedIn', bing: 'Bing' };
+  if (utm) return utmMap[utm] || (utm.charAt(0).toUpperCase() + utm.slice(1, 30));
+  const ref = String(referrer || '').trim().toLowerCase();
+  if (!ref) return 'Direct';
+  let host = ref; try { host = new URL(ref).hostname; } catch { /* keep raw */ }
+  if (host.includes('meet-the-people') || host.includes('localhost')) return 'Direct';
+  if (/(^|\.)facebook\.com$|(^|\.)fb\.com$|l\.facebook|m\.facebook/.test(host)) return 'Facebook';
+  if (host.includes('youtube') || host.includes('youtu.be')) return 'YouTube';
+  if (host.includes('google.')) return 'Google';
+  if (host.includes('tiktok')) return 'TikTok';
+  if (host.includes('instagram')) return 'Instagram';
+  if (host.includes('twitter') || host === 'x.com' || host.endsWith('.x.com')) return 'X (Twitter)';
+  if (host.includes('whatsapp')) return 'WhatsApp';
+  if (host.includes('telegram') || host === 't.me') return 'Telegram';
+  if (host.includes('linkedin')) return 'LinkedIn';
+  if (host.includes('bing.')) return 'Bing';
+  if (host.includes('duckduckgo')) return 'DuckDuckGo';
+  return 'Other (' + host.replace(/^www\./, '').slice(0, 40) + ')';
+}
+function sourceFields(body) {
+  const b = (body && body.sourceInfo && typeof body.sourceInfo === 'object') ? body.sourceInfo : (body || {});
+  const referrer = clean(b.referrer, 200), utmSource = clean(b.utmSource || b.utm_source, 60);
+  return { source: classifySource(referrer, utmSource), referrer, utmSource,
+    utmMedium: clean(b.utmMedium || b.utm_medium, 60), utmCampaign: clean(b.utmCampaign || b.utm_campaign, 80) };
+}
+function trafficSources() {
+  const by = {};
+  const row = name => by[name] || (by[name] = { source: name, visits: 0, users: 0, registered: 0, guests: 0, online: 0, chats: 0 });
+  (db.visits || []).forEach(v => { row(v.source || classifySource(v.referrer, v.utmSource)).visits++; });
+  db.users.forEach(u => { const r = row(u.source || 'Direct'); r.users++; if (u.guest) r.guests++; else r.registered++; if (online(u)) r.online++;
+    r.chats += db.chats.filter(c => c.a === u.id || c.b === u.id).length; });
+  const totalVisits = (db.visits || []).length, totalUsers = db.users.length;
+  return Object.values(by).map(r => ({ ...r,
+    visitPct: totalVisits ? round1(r.visits / totalVisits * 100) : 0,
+    userPct: totalUsers ? round1(r.users / totalUsers * 100) : 0 }))
+    .sort((a, b) => (b.visits + b.users) - (a.visits + a.users));
+}
 const categoryById = cid => db.categories.find(c => c.id === cid) || null;
 const categoryName = cid => { const c = categoryById(cid); return c ? c.name : (cid || 'General'); };
 const round1 = n => Math.round(n * 10) / 10;
 function chatDurationSeconds(c, at) {
   const end = c.endedAt || at || now();
   return Math.max(0, Math.round((end - (c.createdAt || end)) / 1000));
+}
+const cleanGender = g => ['male','female','other'].includes(String(g||'').toLowerCase()) ? String(g).toLowerCase() : '';
+const genderLabel = g => g==='male'?'Male':g==='female'?'Female':g==='other'?'Other':'Not set';
+function categoryAnalytics(cid) {
+  const all = !cid || cid === 'all';
+  const chats = db.chats.filter(c => all || c.category === cid);
+  const calls = (db.calls||[]).filter(c => all || c.category === cid);
+  const interested = db.users.filter(u => all || (u.categories||[]).includes(cid));
+  const participants = new Map();
+  chats.forEach(c => [c.a,c.b].forEach(uid => { const u=byId(uid); if(u) participants.set(uid,u); }));
+  const people = all ? db.users : [...participants.values()];
+  const g = { male:0, female:0, other:0, notSet:0 };
+  people.forEach(u => { const k = cleanGender(u.gender); g[k||'notSet']++; });
+  const totalSec = chats.reduce((n,c)=>n+chatDurationSeconds(c),0);
+  const callStat = type => { const list=calls.filter(c=>c.type===type);
+    return { count:list.length, accepted:list.filter(c=>c.acceptedAt).length,
+      minutes: round1(list.reduce((n,c)=>n+(c.durationSeconds||0),0)/60) }; };
+  // top contributors in this category: messages + chats + pitch cards
+  const contrib = new Map();
+  const crow = uid => { if(!contrib.has(uid)){ const u=byId(uid); contrib.set(uid,{ userId:uid,
+    name:u?(u.guest?(u.name||'Guest'):u.name):'Deleted user', type:u?(u.guest?'Guest':'Registered'):'Unknown',
+    gender:genderLabel(u&&u.gender), role:(u&&u.role)||'', source:(u&&u.source)||'Direct',
+    messages:0, chats:0, pitches:0, chatMinutes:0, score:0 }); } return contrib.get(uid); };
+  chats.forEach(c => { [c.a,c.b].forEach(uid=>{ const r=crow(uid); r.chats++; r.chatMinutes=round1(r.chatMinutes+chatDurationSeconds(c)/60); });
+    c.messages.forEach(m=>{ crow(m.from).messages++; }); });
+  db.pitches.filter(x=>all||x.category===cid).forEach(x=>{ crow(x.uid).pitches++; });
+  const topContributors=[...contrib.values()].map(r=>({...r,score:r.messages+r.chats*5+r.pitches*10}))
+    .sort((a,b)=>b.score-a.score).slice(0,10);
+  // role/type breakdown of talks (what type of business talk etc.)
+  const roleCounts={};
+  chats.forEach(c=>[c.a,c.b].forEach(uid=>{ const u=byId(uid); const r=(u&&u.role)||'No role'; roleCounts[r]=(roleCounts[r]||0)+1; }));
+  const series14 = activitySeries(14).map(row=>({ date:row.date, label:row.label,
+    chats: chats.filter(c=>dayKey(c.createdAt)===row.date).length,
+    messages: chats.reduce((n,c)=>n+c.messages.filter(m=>dayKey(m.at||c.createdAt)===row.date).length,0),
+    calls: calls.filter(c=>dayKey(c.startedAt)===row.date).length }));
+  return {
+    categoryId: all?'all':cid, category: all?'All categories':categoryName(cid),
+    icon: all?'🌐':((categoryById(cid)||{}).icon||''),
+    interestedUsers: interested.length, participants: people.length,
+    registered: people.filter(u=>!u.guest).length, guests: people.filter(u=>u.guest).length,
+    online: people.filter(online).length, gender: g,
+    chats: chats.length, liveChats: chats.filter(c=>c.active).length, endedChats: chats.filter(c=>!c.active).length,
+    publicChats: chats.filter(c=>!c.hidden).length, hiddenChats: chats.filter(c=>c.hidden).length,
+    messages: chats.reduce((n,c)=>n+c.messages.length,0),
+    totalChatMinutes: round1(totalSec/60), averageChatMinutes: chats.length?round1(totalSec/60/chats.length):0,
+    audioCalls: callStat('audio'), videoCalls: callStat('video'),
+    pitches: db.pitches.filter(x=>all||x.category===cid).length,
+    waitlist: (db.waitlist||[]).filter(w=>all||w.category===cid).length,
+    roles: Object.entries(roleCounts).map(([role,count])=>({role,count})).sort((a,b)=>b.count-a.count).slice(0,10),
+    topContributors, series14,
+    recentTalks: chats.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,20).map(c=>{ const v=adminChatView(c);
+      return { id:c.id, a:v.a, b:v.b, aType:v.aUser.type, bType:v.bUser.type, aRole:v.aUser.role, bRole:v.bUser.role,
+        category:v.category, mode:v.mode, scopeLabel:v.scopeLabel, status:v.status,
+        startedAt:v.startedAt, endedAt:v.endedAt, durationMinutes:v.durationMinutes, messageCount:v.messageCount,
+        lastMessages: c.messages.slice(-3).map(m=>({ sender:(byId(m.from)||{}).name||'User', text:String(m.text||'').slice(0,160), at:m.at })) }; }),
+  };
 }
 function adminUserSummary(u) {
   if (!u) return { id: '', name: 'Deleted user', type: 'Unknown', guest: false, online: false };
@@ -245,6 +345,7 @@ function adminUserSummary(u) {
     online: online(u), banned: !!u.banned,
     emailVerified: u.guest ? true : !!u.emailVerified,
     verifiedStatus: u.guest ? 'Guest (no email)' : (u.emailVerified ? 'Verified' : 'Unverified'),
+    gender: cleanGender(u.gender), genderLabel: genderLabel(u.gender), source: u.source || 'Direct', referrer: u.referrer || '', utmSource: u.utmSource || '', utmMedium: u.utmMedium || '', utmCampaign: u.utmCampaign || '',
   };
 }
 function adminUserView(u) {
@@ -445,10 +546,12 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/visit' && req.method === 'POST') {
       const visitPath = clean(body.path, 120) || '/';
       if (!visitPath.includes('admin')) {
+        const sf = sourceFields(body);
         db.visits.push({ id: id('v'), at: now(), path: visitPath,
           scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
-          referrer: clean(body.referrer, 200), uid: me && !me.admin ? me.id : '',
+          ...sf, uid: me && !me.admin ? me.id : '',
           guest: !!(me && me.guest) });
+        if (me && !me.admin && (!me.source || me.source === 'Direct') && sf.source !== 'Direct') Object.assign(me, sf);
         if (db.visits.length > 10000) db.visits = db.visits.slice(-10000);
         save();
       }
@@ -467,7 +570,7 @@ const server = http.createServer(async (req, res) => {
       const u = makeUser({ name, phone, email, scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
         categories: Array.isArray(body.categories) ? body.categories.slice(0, 10) : [],
         role: clean(body.role, 60), skills: Array.isArray(body.skills) ? body.skills.slice(0, 10).map(s => clean(s, 30)) : [],
-        bio: clean(body.bio, 300), helper: !!body.helper, acceptHidden: body.acceptHidden !== false });
+        bio: clean(body.bio, 300), helper: !!body.helper, acceptHidden: body.acceptHidden !== false, gender: cleanGender(body.gender), ...sourceFields(body) });
       u.passHash = hash(pw, u.salt);
       issueVerification(u);
       db.users.push(u); save();
@@ -513,7 +616,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/guest' && req.method === 'POST') {
       const u = makeUser({ guest: true, emailVerified: true, name: 'Guest', scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
-        categories: Array.isArray(body.categories) ? body.categories.slice(0, 5) : [] });
+        categories: Array.isArray(body.categories) ? body.categories.slice(0, 5) : [], gender: cleanGender(body.gender), ...sourceFields(body) });
       db.users.push(u); save();
       const t = id('t'); tokens.set(t, u.id);
       return send(res, 200, { token: t, me: publicUser(u, u) });
@@ -526,7 +629,7 @@ const server = http.createServer(async (req, res) => {
       sendTemplatedEmail('passwordReset', u, { link: appBase(req) + '/#/login' }).catch(() => {});
       return send(res, 200, { ok: true });
     }
-    if (p === '/api/me') { if (need()) return; return send(res, 200, { me: { ...publicUser(me, me), email: me.guest ? '' : me.email, emailVerified: me.guest ? true : !!me.emailVerified, favorites: me.favorites, acceptHidden: me.acceptHidden, callOn: me.callOn, notifications: me.notifications, blocked: me.blocked } }); }
+    if (p === '/api/me') { if (need()) return; return send(res, 200, { me: { ...publicUser(me, me), email: me.guest ? '' : me.email, emailVerified: me.guest ? true : !!me.emailVerified, favorites: me.favorites, acceptHidden: me.acceptHidden, callOn: me.callOn, gender: me.gender || '', notifications: me.notifications, blocked: me.blocked } }); }
     if (p === '/api/profile' && req.method === 'POST') {
       if (need()) return;
       if (body.name !== undefined && !me.guest) me.name = clean(body.name, 60) || me.name;
@@ -535,6 +638,7 @@ const server = http.createServer(async (req, res) => {
       me.categories = Array.isArray(body.categories) ? body.categories.slice(0, 10) : me.categories;
       me.helper = !!body.helper; me.acceptHidden = body.acceptHidden !== false;
       me.scope = body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD'; me.callOn = !!body.callOn;
+      if (body.gender !== undefined) me.gender = cleanGender(body.gender);
       save(); return send(res, 200, { me: publicUser(me, me) });
     }
     if (p === '/api/preferences' && req.method === 'POST') {
@@ -722,10 +826,24 @@ const server = http.createServer(async (req, res) => {
       if (need()) return;
       const c = db.chats.find(x => x.id === body.chatId && (x.a === me.id || x.b === me.id));
       if (!c) return send(res, 404, { error: 'chat not found' });
-      if (body.action === 'start') c.call = { from: me.id, type: body.type === 'video' ? 'video' : 'voice', status: 'ringing', offer: body.offer || null, answer: null, ice: [], at: now() };
-      else if (body.action === 'accept' && c.call) { c.call.status = 'active'; c.call.answer = body.answer || null; }
+      if (!Array.isArray(db.calls)) db.calls = [];
+      if (body.action === 'start') {
+        const type = body.type === 'video' ? 'video' : 'audio';
+        const ev = { id: id('call'), chatId: c.id, category: c.category, scope: c.scope, type,
+          from: me.id, to: c.a === me.id ? c.b : c.a, status: 'ringing',
+          startedAt: now(), acceptedAt: null, endedAt: null, durationSeconds: 0 };
+        db.calls.push(ev);
+        c.call = { from: me.id, type: type === 'video' ? 'video' : 'voice', status: 'ringing', offer: body.offer || null, answer: null, ice: [], at: now(), callId: ev.id };
+      }
+      else if (body.action === 'accept' && c.call) { c.call.status = 'active'; c.call.answer = body.answer || null;
+        const ev = db.calls.find(x => x.id === c.call.callId); if (ev) { ev.status = 'active'; ev.acceptedAt = now(); } }
       else if (body.action === 'ice' && c.call) c.call.ice.push({ from: me.id, candidate: body.candidate });
-      else if (body.action === 'end' || body.action === 'decline') c.call = null;
+      else if (body.action === 'end' || body.action === 'decline') {
+        if (c.call) { const ev = db.calls.find(x => x.id === c.call.callId);
+          if (ev && !ev.endedAt) { ev.endedAt = now(); ev.status = body.action === 'decline' && !ev.acceptedAt ? 'declined' : 'ended';
+            ev.durationSeconds = ev.acceptedAt ? Math.max(0, Math.round((ev.endedAt - ev.acceptedAt) / 1000)) : 0; } }
+        c.call = null;
+      }
       save(); return send(res, 200, { call: c.call });
     }
     // ---- Admin ----
@@ -775,10 +893,24 @@ const server = http.createServer(async (req, res) => {
           newUsersToday: todayRow.users || 0,
           chatsToday: todayRow.chats || 0,
           messagesToday: todayRow.messages || 0,
-          series14, activitySeries: series14,
+          series14, activitySeries: series14, trafficSources: trafficSources(),
+          maleUsers: db.users.filter(u=>cleanGender(u.gender)==='male').length,
+          femaleUsers: db.users.filter(u=>cleanGender(u.gender)==='female').length,
+          otherGenderUsers: db.users.filter(u=>cleanGender(u.gender)==='other').length,
+          genderNotSet: db.users.filter(u=>!cleanGender(u.gender)).length,
+          audioCalls: (db.calls||[]).filter(c=>c.type==='audio').length,
+          videoCalls: (db.calls||[]).filter(c=>c.type==='video').length,
+          callMinutes: round1((db.calls||[]).reduce((n,c)=>n+(c.durationSeconds||0),0)/60),
           topTopics: topics, topCategories: topics,
         });
       }
+      if (p === '/api/admin/analytics') {
+        const cid = url.searchParams.get('category') || 'all';
+        return send(res, 200, { selected: categoryAnalytics(cid),
+          categories: db.categories.map(c => categoryAnalytics(c.id)),
+          all: categoryAnalytics('all') });
+      }
+      if (p === '/api/admin/traffic') return send(res, 200, { trafficSources: trafficSources(), visits: (db.visits || []).length, series14: activitySeries(14) });
       if (p === '/api/admin/top-topics') return send(res, 200, { topTopics: topTopics(20), topics: topTopics() });
       if (p === '/api/admin/users') {
         const q = (url.searchParams.get('q') || '').toLowerCase();

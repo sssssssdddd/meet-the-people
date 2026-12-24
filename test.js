@@ -182,7 +182,7 @@ async function api(path, body, token) {
     const homeHtml = await r.text();
     ok('phoenix dark admin dashboard UI present',
       homeHtml.includes('adminshell') && homeHtml.includes('Top topics')
-      && homeHtml.includes('Activity — last 14 days') && homeHtml.includes('#0f172a')
+      && homeHtml.includes('Total activity') && homeHtml.includes('Traffic sources') && homeHtml.includes('Meet the People Dashboard') && homeHtml.includes('#0f172a')
       && homeHtml.includes('adminOpenUser') && homeHtml.includes('adminOpenChat'));
     // email templates editable + test send
     r = await api('/api/admin/email-templates', { templates: { verification:
@@ -205,6 +205,37 @@ async function api(path, body, token) {
     ok('admin manual verify', r.j.ok === true);
     r = await api('/api/talk-now', { category: 'business', scope: 'BD' }, d.j.token);
     ok('manually verified can Talk Now', r.j.waiting === true || !!r.j.chat);
+    // gender + call tracking + category analytics
+    await api('/api/profile', { name: 'Rahim', gender: 'male', role: 'Idea Giver', categories: ['business'], scope: 'BD' }, a.j.token);
+    const bLogin = await api('/api/login', { who: 'karim@test.bd', password: 'newpass123' });
+    await api('/api/profile', { gender: 'female', categories: ['business'], scope: 'BD' }, bLogin.j.token);
+    r = await api('/api/call', { chatId, action: 'start', type: 'voice', offer: null }, a.j.token);
+    ok('audio call start tracked', r.j.call && r.j.call.type === 'voice');
+    await api('/api/call', { chatId, action: 'accept', answer: null }, bLogin.j.token);
+    await api('/api/call', { chatId, action: 'end' }, a.j.token);
+    await api('/api/call', { chatId, action: 'start', type: 'video', offer: null }, a.j.token);
+    await api('/api/call', { chatId, action: 'decline' }, bLogin.j.token);
+    r = await api('/api/admin/analytics?category=business', null, at);
+    ok('business analytics talks/gender/calls/contributors',
+      r.j.selected.chats >= 1 && r.j.selected.gender.male >= 1 && r.j.selected.gender.female >= 1
+      && r.j.selected.audioCalls.count === 1 && r.j.selected.audioCalls.accepted === 1
+      && r.j.selected.videoCalls.count === 1 && r.j.selected.topContributors.length >= 2
+      && r.j.selected.recentTalks.length >= 1 && r.j.categories.length >= 10
+      && r.j.selected.series14.length === 14);
+    r = await api('/api/admin/overview', null, at);
+    ok('overview gender + call counts', r.j.maleUsers >= 1 && r.j.femaleUsers >= 1 && r.j.audioCalls === 1 && r.j.videoCalls === 1);
+    // traffic sources: referrer + UTM classification, user source detail
+    await api('/api/visit', { path: '#/', scope: 'BD', sourceInfo: { referrer: 'https://l.facebook.com/l.php?u=x' } });
+    await api('/api/visit', { path: '#/', scope: 'BD', sourceInfo: { referrer: '', utmSource: 'youtube', utmCampaign: 'launch' } });
+    const gsrc = await api('/api/guest', { scope: 'BD', sourceInfo: { referrer: 'https://www.google.com/search?q=x' } });
+    r = await api('/api/admin/traffic', null, at);
+    ok('admin traffic sources facebook/youtube/google/direct',
+      ['Facebook','YouTube','Google','Direct'].every(n => r.j.trafficSources.some(t => t.source === n))
+      && r.j.trafficSources.find(t => t.source === 'Facebook').visits >= 1);
+    r = await api('/api/admin/user?id=' + gsrc.j.me.id, null, at);
+    ok('admin user detail shows source', r.j.user.source === 'Google' && /google/.test(r.j.user.referrer));
+    r = await api('/api/admin/overview', null, at);
+    ok('overview includes trafficSources', Array.isArray(r.j.trafficSources) && r.j.trafficSources.length >= 4);
     r = await api('/api/admin/overview', null, at);
     ok('admin overview smtp+pending counts', r.j.smtpConfigured === true && r.j.pendingVerification === 0);
   } finally { srv.kill(); smtpServer.close(); }
