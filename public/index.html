@@ -54,6 +54,87 @@ h2{font-family:Alata;color:var(--plum)} .mono{font-family:'Red Hat Mono',monospa
 .skel{background:linear-gradient(90deg,#f3eafd,#fff,#f3eafd);border-radius:14px;min-height:110px}
 .chatrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .verifybar{background:#fff4e5;border-bottom:1px solid #ffd9a0;padding:9px 16px;text-align:center;font-size:14px}
+.topicbar{height:10px;background:#f3eafd;border-radius:99px;overflow:hidden;min-width:90px}.topicbar i{display:block;height:100%;background:linear-gradient(90deg,var(--plum),var(--coral));border-radius:99px}
+.adminchat summary{cursor:pointer;font-weight:700;color:var(--plum);margin-top:10px}.adminmsg{border-top:1px solid var(--line);padding:8px 0}.adminmsg p{margin:3px 0;white-space:pre-wrap;word-break:break-word}
+
+/* Advanced SaaS admin dashboard */
+body.adminmode header,body.adminmode footer,body.adminmode #verifybar{display:none}
+body.adminmode main{max-width:none;margin:0;padding:0;min-height:100dvh}
+.adminshell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh;background:#f6f2fa}
+.adminside{background:linear-gradient(180deg,#2D0E5D,#1d083f);color:#fff;padding:20px 14px;position:sticky;top:0;height:100dvh;overflow:auto}
+.adminbrand{background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:8px}.adminbrand img{height:46px;max-width:100%;display:block}
+.adminside .sub{color:#cdbce8;font-size:12px;margin:0 4px 18px}
+.adminnav{display:flex;flex-direction:column;gap:5px}.adminnav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:#e9def7;border:0;border-radius:11px;padding:11px 12px;font-weight:650;font-size:14px}
+.adminnav button:hover{background:#ffffff18;color:#fff}.adminnav button.on{background:var(--coral);color:#fff;box-shadow:0 8px 20px #0003}
+.adminnav .count{margin-left:auto;background:#ffffff26;border-radius:99px;padding:1px 8px;font-size:11px}
+.adminmain{padding:20px 24px 50px;min-width:0}
+.admintop{position:sticky;top:14px;z-index:20;background:#fffffff2;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:13px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px #2d0e5d12;margin-bottom:18px}
+.admintop h2{margin:0;font-size:24px}.adminsearch{flex:1;min-width:200px;max-width:480px;position:relative}.adminsearch input{margin:0;padding-left:38px;border-radius:12px;background:#faf7fd}
+.adminsearch span{position:absolute;left:13px;top:10px;color:var(--mut)}
+.kpigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 22px #2d0e5d0a}.kpi .ic{width:38px;height:38px;border-radius:11px;background:#f3eafd;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.kpi b{font-size:27px;color:var(--plum);display:block;line-height:1}.kpi p{margin:6px 0 2px;font-weight:700}.kpi small{color:var(--mut)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 6px 22px #2d0e5d08;overflow:hidden}
+.panel h3{margin:0 0 4px;color:var(--plum);font-size:18px}.panelhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.panelhead .sp{flex:1}
+.chartgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px}.chartgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:190px;border-bottom:1px solid var(--line);padding-top:12px;overflow-x:auto}
+.bargroup{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.barset{display:flex;align-items:flex-end;gap:2px;height:150px}.barset i{display:block;width:8px;border-radius:5px 5px 0 0;min-height:2px}.barlab{font-size:10px;color:var(--mut);white-space:nowrap}
+.donutwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.donut{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none}.donut>div{width:82px;height:82px;background:#fff;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;color:var(--plum);font-size:13px;padding:8px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.filters select,.filters input{width:auto;margin:0;padding:9px 11px;border-radius:10px;background:#faf7fd}
+.admintable{overflow-x:auto;border:1px solid var(--line);border-radius:13px}.admintable table{min-width:900px}.admintable th{background:#faf7fd;color:var(--plum);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.admintable tr:hover td{background:#fcf9ff}.badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:750;background:#f3eafd;color:var(--plum)}
+.badge.green{background:#dcf5ea;color:#08734f}.badge.coral{background:#ffe7e1;color:#b23a28}.badge.grey{background:#eeeaf3;color:#665b74}.badge.amber{background:#fff0d6;color:#8a5a00}
+.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding-top:13px;flex-wrap:wrap}
+.drawerwrap{position:fixed;inset:0;background:#24143366;z-index:130}.drawer{position:absolute;right:0;top:0;height:100dvh;width:min(560px,94vw);background:#fff;overflow:auto;padding:22px;box-shadow:-18px 0 45px #0003}
+.drawer h3{color:var(--plum);font-family:Alata;margin:4px 40px 4px 0}.drawer .close{position:absolute;right:16px;top:14px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:16px 0;font-size:14px}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:650;word-break:break-word}
+.adminlogin{min-height:100dvh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,#ffe7e1,transparent 35%),linear-gradient(135deg,#2D0E5D,#4a1a86);padding:20px}
+.adminlogin .box{background:#fff;border-radius:22px;padding:30px;width:min(430px,94vw);box-shadow:0 25px 70px #0005}.adminlogin img{height:64px;max-width:100%}
+@media(max-width:900px){.adminshell{grid-template-columns:1fr}.adminside{position:static;height:auto;padding:14px}.adminnav{flex-direction:row;overflow-x:auto}.adminnav button{white-space:nowrap;width:auto}.adminmain{padding:14px}.chartgrid{grid-template-columns:1fr}.admintop{top:8px}}
+
+/* Phoenix-style dark navy/slate theme — whole website + admin (style inspiration only) */
+:root{--plum:#3874ff;--coral:#E85D4A;--red:#fa5c7c;--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--mut:#94a3b8;--line:#2a3348;--ok:#25a36f}
+body{background:#0f172a;color:var(--ink)}
+header{background:#141824;border-bottom:1px solid #2a3348;box-shadow:0 8px 28px #0006}
+nav a{color:#cbd5e1}nav a:hover{color:#fff}
+.scope{background:#1e293b;border:1px solid #2a3348}.scope button{color:#cbd5e1}.scope button.on{background:#3874ff;color:#fff}
+.btn{background:#3874ff}.btn:hover{filter:brightness(1.08)}.btn.alt{background:#E85D4A}.btn.ghost{background:#1e293b;color:#e2e8f0;border-color:#334155}
+.hero h1,h2{color:#f1f5f9}.hero h1 span{color:#E85D4A}
+.card{background:#1e293b;border-color:#2a3348;box-shadow:0 8px 24px #0003}.card.big{border-color:#E85D4A;background:linear-gradient(135deg,#1e293b,#2a2438)}
+.card h3,.panel h3,.drawer h3,.modal h3{color:#f1f5f9}
+.tag{background:#273449;color:#bfdbfe}.dot{background:#475569}.dot.on{background:#25a36f}
+input,select,textarea{background:#141824;color:#e2e8f0;border-color:#334155}input::placeholder,textarea::placeholder{color:#64748b}
+.chatbox{background:#141824;border-color:#2a3348}.m{background:#273449;color:#e2e8f0}.m.me{background:#3874ff;color:#fff}
+.composer{border-top-color:#2a3348;background:#1e293b}
+footer{background:#141824;color:#94a3b8;border-top:1px solid #2a3348}footer a{color:#e2e8f0}
+.warn{background:#3a2b18;border-color:#8a5a00;color:#fde68a}.verifybar{background:#3a2b18;border-bottom-color:#8a5a00;color:#fde68a}
+.toast{background:#3874ff;color:#fff;box-shadow:0 14px 36px #0007}
+table{background:#1e293b;color:#e2e8f0}td,th{border-bottom-color:#2a3348}
+.modalwrap{background:#020617b3;z-index:200}.modal{background:#1e293b;color:#e2e8f0;box-shadow:0 25px 70px #000a}
+.splash .logo2{color:#f1f5f9}.splash .logoimg{background:#fff;border-radius:18px;padding:12px 20px}
+.spin{border-color:#2a3348;border-top-color:#E85D4A}
+.skel{background:linear-gradient(90deg,#1e293b,#273449,#1e293b)}
+a{color:#7aa7ff}
+/* Admin in same Phoenix dark scheme */
+.adminshell{background:#0f172a}.adminside{background:#141824;border-right:1px solid #2a3348}
+.adminside .sub{color:#94a3b8}.adminnav button{color:#cbd5e1}.adminnav button:hover{background:#1e293b}.adminnav button.on{background:#3874ff;box-shadow:0 8px 20px #3874ff44}
+.adminnav .count{background:#273449;color:#bfdbfe}
+.admintop{background:#1e293bf2;border-color:#2a3348;box-shadow:0 10px 30px #0005}.admintop h2{color:#f1f5f9}
+.adminsearch input{background:#141824;border-color:#334155;color:#e2e8f0}
+.kpi,.panel{background:#1e293b;border-color:#2a3348;box-shadow:0 8px 24px #0003}
+.kpi .ic{background:#273449}.kpi b{color:#f1f5f9}.kpi small{color:#94a3b8}
+.bars{border-bottom-color:#2a3348}.donut>div{background:#1e293b;color:#f1f5f9}
+.topicbar{background:#273449}.topicbar i{background:linear-gradient(90deg,#3874ff,#E85D4A)}
+.filters select,.filters input{background:#141824;color:#e2e8f0;border-color:#334155}
+.admintable{border-color:#2a3348}.admintable th{background:#141824;color:#94a3b8}.admintable tr:hover td{background:#243044}
+.badge{background:#273449;color:#bfdbfe}.badge.green{background:#12352a;color:#5eead4}.badge.coral{background:#3d1d24;color:#fda4af}
+.badge.grey{background:#273449;color:#cbd5e1}.badge.amber{background:#3a2b18;color:#fcd34d}
+.drawerwrap{background:#020617b3}.drawer{background:#1e293b;color:#e2e8f0}.kv dt{color:#94a3b8}
+.adminchat summary{color:#7aa7ff}.adminmsg{border-top-color:#2a3348}
+.adminlogin{background:radial-gradient(circle at 20% 10%,#3874ff33,transparent 35%),linear-gradient(135deg,#0f172a,#141824)}
+.adminlogin .box{background:#1e293b;color:#e2e8f0;border:1px solid #2a3348}.adminlogin .box img{background:#fff;border-radius:14px;padding:8px 14px}
 @media(max-width:640px){nav{display:none}nav.open{display:flex;width:100%}.hero{padding-top:24px}.burger{display:inline-block}}
 </style></head><body>
 <header>
@@ -169,6 +250,7 @@ premium:['Premium','<p>Meet the People is <b>free</b> now. Premium (priority mat
 async function route(){
   stopPoll(); paintScope();
   const h=location.hash.replace(/^#\//,'').split('?')[0]||''; const parts=h.split('/');
+  document.body.classList.toggle('adminmode',h==='admin');
   if(h!=='talk')app.innerHTML='<div class="splash"><img class="logoimg" src="/logo.png" alt="Meet the People"><div class="spin"></div><p class="mut">Loading…</p></div><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   try{
   if(h===''||h==='home'){
@@ -479,49 +561,331 @@ async function acceptCall(){
 }
 function showRemote(stream){const a=$('#callarea');if(a)a.innerHTML='<video autoplay playsinline style="width:100%;max-height:320px;border-radius:12px;background:#000"></video>';const v=a&&a.querySelector('video');if(v)v.srcObject=stream}
 let adminToken=sessionStorage.getItem('mtp_admin')||'';
+let adminData=null;
+let adminState={section:'overview',q:'',userType:'all',userScope:'all',userVerified:'all',userPage:1,
+  chatStatus:'all',chatMode:'all',chatScope:'all',chatPage:1,topicPage:1,perPage:10};
+const aFmtDate=v=>v?new Date(v).toLocaleString():'—';
+const aFmtMins=v=>{const n=Number(v||0);return n<1&&n>0?'<1 min':n.toFixed(n%1?1:0)+' min'};
+const aBadge=(t,cls)=>`<span class="badge ${cls||''}">${esc(t)}</span>`;
+function aPager(kind,page,pages,total){
+  return `<div class="pager"><span class="mut">Page ${page} of ${pages} · ${total} items</span>
+  <button class="btn sm ghost" ${page<=1?'disabled':''} onclick="adminGoPage('${kind}',${page-1})">← Prev</button>
+  <button class="btn sm ghost" ${page>=pages?'disabled':''} onclick="adminGoPage('${kind}',${page+1})">Next →</button></div>`;
+}
+function aSlice(list,page){const per=adminState.perPage,pages=Math.max(1,Math.ceil(list.length/per));
+  const p=Math.min(Math.max(1,page),pages);return{rows:list.slice((p-1)*per,p*per),page:p,pages,total:list.length}}
+function adminGoPage(kind,page){adminState[kind+'Page']=page;renderAdminContent()}
+function adminSection(name){adminState.section=name;renderAdminShell()}
+function adminSearch(v){adminState.q=v.trim().toLowerCase();adminState.userPage=1;adminState.chatPage=1;adminState.topicPage=1;renderAdminContent()}
+function adminFilter(key,v){adminState[key]=v;adminState.userPage=1;adminState.chatPage=1;renderAdminContent()}
 async function adminPage(){
-  if(!adminToken){app.innerHTML=`<div class="form"><h2>Admin Login</h2><label>Username</label><input id="a_user"><label>Password</label><input id="a_pw" type="password">
-  <p><button class="btn" onclick="adminLogin()">Login</button></p></div>`;return}
+  if(!adminToken){app.innerHTML=`<div class="adminlogin"><div class="box"><img src="/logo.png" alt="Meet the People">
+  <h2>Admin Login</h2><p class="mut">Sign in to the Meet the People dashboard.</p>
+  <label>Username</label><input id="a_user" autocomplete="username"><label>Password</label><input id="a_pw" type="password" autocomplete="current-password">
+  <p><button class="btn" style="width:100%" onclick="adminLogin()">Login</button></p>
+  <p style="text-align:center"><a href="#/">← Back to website</a></p></div></div>`;return}
   const H={Authorization:'Bearer '+adminToken};
-  const get=async p=>{const r=await fetch(p,{headers:H});return r.json()};
-  const [ov,us,ch,rp,ct,em]=await Promise.all([get('/api/admin/overview'),get('/api/admin/users'),get('/api/admin/chats'),get('/api/admin/reports'),get('/api/admin/contact'),get('/api/admin/email-settings')]); window._em=em;
-  app.innerHTML=`<h2>Admin Overview</h2><div class="grid">
-  ${[['Users',ov.users],['Registered',ov.registered],['Online',ov.online],['Chats',ov.chats],['Live chats',ov.liveChats],['Pitch cards',ov.pitches],['Open reports',ov.reportsOpen],['Categories',ov.categories],['AI Consultant',ov.aiConfigured?'ON (key set)':'OFF (no key)'],['SMTP email',ov.smtpConfigured?'ON':'OFF — set Render env'],['Pending email verification',ov.pendingVerification||0]].map(([k,v])=>`<div class="card"><h3>${v}</h3><p class="mut">${k}</p></div>`).join('')}</div>
-  <h3>Add category (unlimited)</h3><div class="row"><input id="ac_name" placeholder="Name" style="max-width:220px"><input id="ac_icon" placeholder="Icon" style="max-width:80px"><input id="ac_group" placeholder="Group" style="max-width:160px"><button class="btn sm" onclick="adminAct({action:'category-add',name:$('#ac_name').value,icon:$('#ac_icon').value,group:$('#ac_group').value})">Add</button></div>
-  <h3>Users</h3><div style="overflow-x:auto"><table><tr><th>Name</th><th>Phone (admin only)</th><th>Email (admin only)</th><th>Scope</th><th>Badge</th><th></th></tr>
-  ${us.users.map(u=>`<tr><td>${esc(u.name)}${u.guest?' (guest)':''}${u.banned?' ⛔':''}</td><td>${esc(u.phone)}</td><td>${esc(u.email)}</td><td>${u.scope}</td><td>${esc(u.badge||'')}</td>
-  <td>${u.guest?'':(u.emailVerified?'✅ verified':'❌ unverified ')}<button class="btn sm ghost" onclick="adminBadge('${u.id}')">Badge</button> <button class="btn sm ghost" onclick="adminAct({action:'${u.banned?'unban':'ban'}',userId:'${u.id}'})">${u.banned?'Unban':'Ban'}</button></td></tr>`).join('')}</table></div>
-  <h3>Chats</h3>${ch.chats.map(c=>`<div class="card" style="margin:8px 0"><span class="dot ${c.active?'on':''}"></span> <b>${esc(c.a)} ↔ ${esc(c.b)}</b> <span class="tag">${esc(c.category)}</span>${c.hidden?'<span class="tag">hidden</span>':''} <span class="mut">${c.messages.length} messages · ${new Date(c.createdAt).toLocaleString()}</span><details><summary>Full history</summary>${c.messages.map(m=>`<p class="mut">${esc(m.text)}</p>`).join('')}</details></div>`).join('')||'<p class="mut">No chats</p>'}
-  <h3>Reports</h3>${rp.reports.map(r=>`<div class="card" style="margin:8px 0"><b>${esc(r.reason)}</b> <span class="tag">${r.status}</span><p class="mut">${esc(r.detail||'')} · ${new Date(r.at).toLocaleString()}</p><button class="btn sm ghost" onclick="adminAct({action:'report-close',reportId:'${r.id}'})">Close</button></div>`).join('')||'<p class="mut">No reports</p>'}
-  <h3>Contact messages</h3>${ct.contact.map(c=>`<div class="card" style="margin:8px 0"><b>${esc(c.name)}</b> ${esc(c.email)}<p>${esc(c.message)}</p></div>`).join('')||'<p class="mut">None</p>'}
-  <h3>✉️ Email settings</h3>
-  <div class="card"><p><b>SMTP:</b> ${em.smtp.configured?'✅ configured':'❌ NOT configured — real emails cannot be sent yet'}</p>
-  <p class="mut">${esc(em.note)}</p>
-  <table><tr><th>Setting</th><th>Value (Render env)</th></tr>
-  <tr><td>SMTP_HOST</td><td>${esc(em.smtp.host||'— not set')}</td></tr>
-  <tr><td>SMTP_PORT</td><td>${em.smtp.port}</td></tr>
-  <tr><td>SMTP_USER</td><td>${esc(em.smtp.user||'— not set')}</td></tr>
-  <tr><td>SMTP_PASS</td><td>${em.smtp.passSet?em.smtp.passMasked+' (set, never shown)':'— not set'}</td></tr>
-  <tr><td>SMTP_FROM</td><td>${esc(em.smtp.from||'— not set')}</td></tr></table>
-  <p class="mut">Owner sets these in Render → Environment. Never put the SMTP password in chat.</p></div>
-  <h4>Email templates</h4><p class="mut">Placeholders: <span class="mono">{{name}}</span> <span class="mono">{{link}}</span> <span class="mono">{{code}}</span></p>
-  ${[['verification','Verification email'],['welcome','Welcome email'],['passwordReset','Password reset email']].map(([k,label])=>`
-  <div class="card" style="margin:8px 0"><b>${label}</b>
-  <label>Subject</label><input id="tpl_${k}_subject" value="${esc(em.templates[k].subject)}">
-  <label>Body</label><textarea id="tpl_${k}_body" rows="7">${esc(em.templates[k].body)}</textarea></div>`).join('')}
-  <p><button class="btn" onclick="adminSaveTemplates()">Save email templates</button></p>
-  <div class="card"><b>Test send</b><div class="row" style="margin-top:8px">
-  <input id="em_test_to" placeholder="test@example.com" style="max-width:240px;margin:0">
-  <select id="em_test_tpl" style="max-width:200px;margin:0"><option value="verification">Verification</option><option value="welcome">Welcome</option><option value="passwordReset">Password reset</option></select>
-  <button class="btn sm" onclick="adminTestEmail()">Send test email</button></div>
-  <div id="em_test_out"></div></div>
-  <h4>Pending email verification (${em.pending.length})</h4>
-  ${em.pending.map(u=>`<div class="card" style="margin:8px 0"><b>${esc(u.name)}</b> · ${esc(u.email)} · ${esc(u.phone)}
-  <p class="mut">Code: <span class="mono"><b>${esc(u.code)}</b></span> · expires ${u.expires?new Date(u.expires).toLocaleString():''}<br>
-  Link: <span class="mono" style="word-break:break-all">${esc(u.link)}</span></p>
-  <button class="btn sm" onclick="adminAct({action:'verify-user',userId:'${u.id}'})">✅ Verify manually</button>
-  <button class="btn sm ghost" onclick="adminResend('${u.id}')">Resend verification</button></div>`).join('')||'<p class="mut">No pending users 🎉</p>'}
-  <p><button class="btn ghost" onclick="adminToken='';sessionStorage.removeItem('mtp_admin');route()">Admin logout</button></p>`;
+  const get=async p=>{const r=await fetch(p,{headers:H});const j=await r.json();if(!r.ok)throw new Error(j.error||'Admin load failed');return j};
+  const [ov,us,ch,rp,ct,em,catsAdmin,topics]=await Promise.all([
+    get('/api/admin/overview'),get('/api/admin/users'),get('/api/admin/chats?limit=500'),
+    get('/api/admin/reports'),get('/api/admin/contact'),get('/api/admin/email-settings'),
+    get('/api/admin/categories'),get('/api/admin/top-topics')]);
+  adminData={ov,users:us.users,chats:ch.chats,chatTotal:ch.total,reports:rp.reports,contact:ct.contact,em,
+    categories:catsAdmin.categories,topics:topics.topics||topics.topTopics};
+  window._em=em;
+  renderAdminShell();
+}
+function renderAdminShell(){
+  if(!adminData)return;
+  const d=adminData,ov=d.ov;
+  const nav=[['overview','▦','Overview',''],['users','👥','Users',ov.users],['chats','💬','Conversations',ov.liveChats+' live'],
+    ['topics','🔥','Top Topics',''],['reports','🚩','Reports',ov.reportsOpen],['categories','🗂️','Categories',ov.categories],
+    ['email','✉️','Email Settings',ov.pendingVerification||''],['contact','📩','Contact',d.contact.length]];
+  const titles={overview:'Dashboard Overview',users:'Users',chats:'Conversations',topics:'Top Topics',reports:'Reports',
+    categories:'Categories',email:'Email Settings',contact:'Contact Messages'};
+  app.innerHTML=`<div class="adminshell">
+    <aside class="adminside"><div class="adminbrand"><img src="/logo.png" alt="Meet the People"></div>
+      <p class="sub">Admin Dashboard</p>
+      <nav class="adminnav">${nav.map(([k,ic,label,count])=>`<button class="${adminState.section===k?'on':''}" onclick="adminSection('${k}')"><span>${ic}</span>${label}${count!==''?`<span class="count">${count}</span>`:''}</button>`).join('')}</nav>
+      <div style="margin-top:22px" class="adminnav">
+        <button onclick="location.hash='#/'"><span>🌐</span>View website</button>
+        <button onclick="adminLogout()"><span>⏻</span>Logout</button>
+      </div>
+      <p class="sub" style="margin-top:22px">AI Consultant: ${ov.aiConfigured?'ON':'OFF'}<br>SMTP email: ${ov.smtpConfigured?'ON':'OFF'}</p>
+    </aside>
+    <section class="adminmain">
+      <div class="admintop"><div><h2>${titles[adminState.section]}</h2><span class="mut">${ov.online} online now · ${ov.liveChats} live chats</span></div>
+        <div class="sp"></div>
+        <div class="adminsearch"><span>⌕</span><input placeholder="Search users, conversations, topics…" value="${esc(adminState.q)}" oninput="adminSearch(this.value)"></div>
+        <button class="btn sm ghost" onclick="route()">↻ Refresh</button>
+      </div>
+      <div id="admincontent"></div>
+    </section></div><div id="admindrawer"></div>`;
+  renderAdminContent();
+}
+function adminLogout(){adminToken='';adminData=null;sessionStorage.removeItem('mtp_admin');route()}
+function renderAdminContent(){
+  const el=$('#admincontent');if(!el||!adminData)return;
+  const fn={overview:adminOverview,users:adminUsers,chats:adminChats,topics:adminTopics,reports:adminReports,
+    categories:adminCategories,email:adminEmail,contact:adminContact}[adminState.section]||adminOverview;
+  el.innerHTML=fn();
+}
+function aKpi(icon,value,label,sub){return `<div class="kpi"><div class="ic">${icon}</div><b>${value}</b><p>${label}</p><small>${sub||''}</small></div>`}
+function aActivityChart(){
+  const rows=adminData.ov.series14||[];
+  const max=Math.max(1,...rows.flatMap(r=>[r.visits,r.users,r.chats]));
+  const h=v=>Math.max(2,Math.round(v/max*150));
+  return `<div class="panel"><div class="panelhead"><div><h3>Activity — last 14 days</h3><span class="mut">Visits, new users and chats per day (Asia/Dhaka)</span></div><div class="sp"></div>
+    <div class="legend"><span><i style="background:#3874ff"></i>Visits</span><span><i style="background:#E85D4A"></i>New users</span><span><i style="background:#25a36f"></i>Chats</span></div></div>
+    <div class="bars">${rows.map(r=>`<div class="bargroup"><div class="barset">
+      <i title="${r.date} visits: ${r.visits}" style="height:${h(r.visits)}px;background:#3874ff"></i>
+      <i title="${r.date} new users: ${r.users}" style="height:${h(r.users)}px;background:#E85D4A"></i>
+      <i title="${r.date} chats: ${r.chats}" style="height:${h(r.chats)}px;background:#25a36f"></i></div>
+      <span class="barlab">${esc(r.label)}</span></div>`).join('')}</div></div>`;
+}
+function aDonut(title,aLabel,aVal,bLabel,bVal){
+  const total=aVal+bVal,pct=total?Math.round(aVal/total*100):0;
+  return `<div class="panel"><h3>${title}</h3><div class="donutwrap">
+    <div class="donut" style="background:conic-gradient(#3874ff 0 ${pct}%,#E85D4A ${pct}% 100%)"><div>${total}<br><span class="mut">total</span></div></div>
+    <div><p><span class="badge">${esc(aLabel)}</span> <b>${aVal}</b> (${pct}%)</p>
+    <p><span class="badge coral">${esc(bLabel)}</span> <b>${bVal}</b> (${total?100-pct:0}%)</p></div></div></div>`;
+}
+function aTopicBars(limit){
+  const topics=(adminData.ov.topTopics||[]).slice(0,limit||8);
+  const max=Math.max(1,...topics.map(t=>t.score||0));
+  return topics.map((t,i)=>`<div style="display:grid;grid-template-columns:28px minmax(130px,1fr) minmax(90px,2fr) 110px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)">
+    <b>${i+1}</b><div><b>${esc(t.icon||'')} ${esc(t.category)}</b><br><span class="mut">${t.users} users · ${t.onlineUsers} online</span></div>
+    <div class="topicbar"><i style="width:${Math.max(3,Math.round((t.score||0)/max*100))}%"></i></div>
+    <span class="mut">${t.chats} chats · ${t.messages} msgs</span></div>`).join('')||'<p class="mut">No topic data yet</p>';
+}
+function adminOverview(){
+  const ov=adminData.ov;
+  return `<div class="kpigrid">
+    ${aKpi('👀',ov.visits||0,'Total visits',(ov.visitsToday||0)+' today')}
+    ${aKpi('👥',ov.users,'Total users',(ov.newUsersToday||0)+' new today')}
+    ${aKpi('🟢',ov.online,'Online now',ov.onlineRegistered+' registered · '+ov.onlineGuests+' guests')}
+    ${aKpi('💬',ov.liveChats,'Live chats',ov.chats+' total · '+(ov.chatsToday||0)+' today')}
+    ${aKpi('✉️',ov.totalMessages||0,'Messages',(ov.messagesToday||0)+' today')}
+    ${aKpi('⏱️',aFmtMins(ov.totalChatMinutes),'Total chat time','Average '+aFmtMins(ov.averageChatMinutes))}
+    ${aKpi('✅',ov.verified||0,'Verified users',(ov.pendingVerification||0)+' pending verification')}
+    ${aKpi('💡',ov.pitches,'Pitch cards',ov.waitlist+' on waitlist')}
+    ${aKpi('🚩',ov.reportsOpen,'Open reports',ov.reports+' total reports')}
+    ${aKpi('🗂️',ov.categories,'Categories','Unlimited — add from Categories')}
+  </div>
+  <div class="chartgrid"><div>${aActivityChart()}</div>
+    <div class="panel"><div class="panelhead"><div><h3>Top topics</h3><span class="mut">What people come for most</span></div><div class="sp"></div>
+    <button class="btn sm ghost" onclick="adminSection('topics')">View all</button></div>${aTopicBars(6)}</div></div>
+  <div class="chartgrid2">
+    ${aDonut('Users by scope','Bangladesh',ov.bangladeshUsers||0,'Global',ov.globalUsers||0)}
+    ${aDonut('Registered vs guests','Registered',ov.registered,'Guests',ov.guests||0)}
+    ${aDonut('Chat mode','Public',ov.publicChats||0,'Hidden',ov.hiddenChats||0)}
+  </div>
+  <div class="chartgrid2">
+    <div class="panel"><div class="panelhead"><h3>Recent conversations</h3><div class="sp"></div><button class="btn sm ghost" onclick="adminSection('chats')">View all</button></div>
+      ${adminData.chats.slice(0,5).map(c=>`<p><span class="dot ${c.active?'on':''}"></span> <b>${esc(c.a)} ↔ ${esc(c.b)}</b><br>
+      <span class="mut">${esc(c.category)} · ${esc(c.mode)} · ${aFmtMins(c.durationMinutes)} · ${c.messageCount} messages</span>
+      <button class="btn sm ghost" onclick="adminOpenChat('${c.id}')">View</button></p>`).join('')||'<p class="mut">No conversations yet</p>'}</div>
+    <div class="panel"><div class="panelhead"><h3>Recent users</h3><div class="sp"></div><button class="btn sm ghost" onclick="adminSection('users')">View all</button></div>
+      ${adminData.users.slice(0,5).map(u=>`<p><span class="dot ${u.online?'on':''}"></span> <b>${esc(u.name)}</b> ${aBadge(u.type,u.guest?'grey':'green')}<br>
+      <span class="mut">${esc((u.categoryNames||[]).join(', ')||'No category')} · joined ${aFmtDate(u.joinedAt)}</span>
+      <button class="btn sm ghost" onclick="adminOpenUser('${u.id}')">View</button></p>`).join('')||'<p class="mut">No users yet</p>'}</div>
+  </div>`;
+}
+function aFilteredUsers(){
+  const q=adminState.q;
+  return adminData.users.filter(u=>{
+    if(adminState.userType==='registered'&&u.guest)return false;
+    if(adminState.userType==='guest'&&!u.guest)return false;
+    if(adminState.userType==='online'&&!u.online)return false;
+    if(adminState.userScope!=='all'&&u.scope!==adminState.userScope)return false;
+    if(adminState.userVerified==='verified'&&(u.guest||!u.emailVerified))return false;
+    if(adminState.userVerified==='unverified'&&(u.guest||u.emailVerified))return false;
+    if(q&&![u.name,u.email,u.phone,u.role,u.type,u.scopeLabel,...(u.categoryNames||[])].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+function adminUsers(){
+  const list=aFilteredUsers(),pg=aSlice(list,adminState.userPage);
+  return `<div class="panel"><div class="panelhead"><div><h3>Users</h3><span class="mut">${list.length} shown · online first</span></div><div class="sp"></div>
+    <div class="filters">
+      <select onchange="adminFilter('userType',this.value)">
+        ${[['all','All types'],['registered','Registered'],['guest','Guests'],['online','Online now']].map(([v,l])=>`<option value="${v}" ${adminState.userType===v?'selected':''}>${l}</option>`).join('')}</select>
+      <select onchange="adminFilter('userScope',this.value)">
+        ${[['all','All scopes'],['BD','Bangladesh'],['GLOBAL','Global']].map(([v,l])=>`<option value="${v}" ${adminState.userScope===v?'selected':''}>${l}</option>`).join('')}</select>
+      <select onchange="adminFilter('userVerified',this.value)">
+        ${[['all','All verification'],['verified','Verified'],['unverified','Unverified']].map(([v,l])=>`<option value="${v}" ${adminState.userVerified===v?'selected':''}>${l}</option>`).join('')}</select>
+      <select onchange="adminFilter('perPage',Number(this.value))">
+        ${[10,20,50].map(n=>`<option value="${n}" ${adminState.perPage===n?'selected':''}>${n} / page</option>`).join('')}</select>
+    </div></div>
+    <div class="admintable"><table><tr><th>User</th><th>Type</th><th>Contact (admin only)</th><th>Category / role</th><th>Verified</th><th>Scope</th><th>Joined</th><th>Chats / time</th><th>Actions</th></tr>
+    ${pg.rows.map(u=>`<tr><td><span class="dot ${u.online?'on':''}"></span> <b>${esc(u.name)}</b>${u.banned?' '+aBadge('Banned','coral'):''}<br><span class="mut">${u.online?'Online now':'Offline'} · last seen ${aFmtDate(u.lastSeen)}</span></td>
+      <td>${aBadge(u.type,u.guest?'grey':'green')}${u.helper?'<br>'+aBadge('Helper'):''}</td>
+      <td>${esc(u.phone||'—')}<br>${esc(u.email||'—')}</td>
+      <td>${(u.categoryNames||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')||'<span class="mut">No category</span>'}${u.role?`<br><span class="mut">${esc(u.role)}</span>`:''}</td>
+      <td>${aBadge(u.verifiedStatus,u.guest?'grey':(u.emailVerified?'green':'amber'))}</td><td>${esc(u.scopeLabel)}</td>
+      <td>${aFmtDate(u.joinedAt)}</td><td><b>${u.chatCount}</b> chats<br>${aFmtMins(u.totalChatMinutes)}<br><span class="mut">${u.liveChatCount} live · ${u.messagesSent} sent</span></td>
+      <td><button class="btn sm" onclick="adminOpenUser('${u.id}')">View</button>
+      ${u.guest?'':`<button class="btn sm ghost" onclick="adminResetPassword('${u.id}')">Reset password</button>`}
+      <button class="btn sm ghost" onclick="adminBadge('${u.id}')">Badge</button>
+      <button class="btn sm ghost" onclick="adminAct({action:'${u.banned?'unban':'ban'}',userId:'${u.id}'})">${u.banned?'Unban':'Ban'}</button></td></tr>`).join('')
+      ||'<tr><td colspan="9">No users match these filters.</td></tr>'}</table></div>
+    ${aPager('user',pg.page,pg.pages,pg.total)}</div>`;
+}
+function aFilteredChats(){
+  const q=adminState.q;
+  return adminData.chats.filter(c=>{
+    if(adminState.chatStatus==='live'&&!c.active)return false;
+    if(adminState.chatStatus==='ended'&&c.active)return false;
+    if(adminState.chatMode!=='all'&&c.mode!==adminState.chatMode)return false;
+    if(adminState.chatScope!=='all'&&c.scope!==adminState.chatScope)return false;
+    if(q&&![c.a,c.b,c.category,c.mode,c.scopeLabel,c.aUser?.type,c.bUser?.type].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+function adminChats(){
+  const list=aFilteredChats(),pg=aSlice(list,adminState.chatPage);
+  return `<div class="panel"><div class="panelhead"><div><h3>Conversations</h3><span class="mut">${list.length} shown · live first · click View for full history</span></div><div class="sp"></div>
+    <div class="filters">
+      <select onchange="adminFilter('chatStatus',this.value)">${[['all','All status'],['live','Live'],['ended','Ended']].map(([v,l])=>`<option value="${v}" ${adminState.chatStatus===v?'selected':''}>${l}</option>`).join('')}</select>
+      <select onchange="adminFilter('chatMode',this.value)">${[['all','Public + Hidden'],['Public','Public'],['Hidden','Hidden']].map(([v,l])=>`<option value="${v}" ${adminState.chatMode===v?'selected':''}>${l}</option>`).join('')}</select>
+      <select onchange="adminFilter('chatScope',this.value)">${[['all','All scopes'],['BD','Bangladesh'],['GLOBAL','Global']].map(([v,l])=>`<option value="${v}" ${adminState.chatScope===v?'selected':''}>${l}</option>`).join('')}</select>
+      <select onchange="adminFilter('perPage',Number(this.value))">${[10,20,50].map(n=>`<option value="${n}" ${adminState.perPage===n?'selected':''}>${n} / page</option>`).join('')}</select>
+    </div></div>
+    <div class="admintable"><table><tr><th>Conversation</th><th>Topic</th><th>Mode</th><th>Scope</th><th>Status</th><th>Started</th><th>Ended</th><th>Duration</th><th>Messages</th><th></th></tr>
+    ${pg.rows.map(c=>`<tr><td><span class="dot ${c.active?'on':''}"></span> <b>${esc(c.a)} ↔ ${esc(c.b)}</b><br><span class="mut">${esc(c.aUser?.type||'')} ↔ ${esc(c.bUser?.type||'')}</span></td>
+      <td>${esc(c.categoryIcon||'')} ${esc(c.category)}</td><td>${aBadge(c.mode,c.hidden?'amber':'green')}</td><td>${esc(c.scopeLabel)}</td>
+      <td>${aBadge(c.status,c.active?'coral':'grey')}</td><td>${aFmtDate(c.startedAt)}</td><td>${c.endedAt?aFmtDate(c.endedAt):'Ongoing'}</td>
+      <td><b>${aFmtMins(c.durationMinutes)}</b></td><td>${c.messageCount}</td>
+      <td><button class="btn sm" onclick="adminOpenChat('${c.id}')">Full history</button></td></tr>`).join('')
+      ||'<tr><td colspan="10">No conversations match these filters.</td></tr>'}</table></div>
+    ${aPager('chat',pg.page,pg.pages,pg.total)}</div>`;
+}
+function adminTopics(){
+  const q=adminState.q;
+  const list=adminData.topics.filter(t=>!q||[t.category,t.group].join(' ').toLowerCase().includes(q));
+  const pg=aSlice(list,adminState.topicPage),max=Math.max(1,...list.map(t=>t.score||0));
+  return `<div class="panel"><div class="panelhead"><div><h3>Top topics / categories</h3><span class="mut">Ranked by chats, messages, interested users, online users and waitlist demand</span></div></div>
+    <div class="admintable"><table><tr><th>#</th><th>Topic / category</th><th>Demand</th><th>Users</th><th>Online</th><th>Registered</th><th>Guests</th><th>Chats</th><th>Live</th><th>Messages</th><th>Chat time</th><th>Waitlist</th></tr>
+    ${pg.rows.map((t,i)=>`<tr><td>${(pg.page-1)*adminState.perPage+i+1}</td><td><b>${esc(t.icon||'')} ${esc(t.category)}</b><br><span class="mut">${esc(t.group||'')}</span></td>
+      <td><div class="topicbar"><i style="width:${Math.max(3,Math.round((t.score||0)/max*100))}%"></i></div><span class="mut">score ${t.score||0}</span></td>
+      <td>${t.users}</td><td>${t.onlineUsers}</td><td>${t.registeredUsers}</td><td>${t.guestUsers}</td><td>${t.chats}</td><td>${t.liveChats}</td>
+      <td>${t.messages}</td><td>${aFmtMins(t.totalChatMinutes)}</td><td>${t.waitlist}</td></tr>`).join('')
+      ||'<tr><td colspan="12">No topics match search.</td></tr>'}</table></div>
+    ${aPager('topic',pg.page,pg.pages,pg.total)}</div>`;
+}
+function adminReports(){
+  const list=adminData.reports;
+  return `<div class="panel"><h3>Reports</h3><p class="mut">${list.filter(r=>r.status==='open').length} open · ${list.length} total</p>
+  ${list.map(r=>`<div class="card" style="margin:8px 0"><b>${esc(r.reason)}</b> ${aBadge(r.status,r.status==='open'?'coral':'grey')}
+    <p class="mut">${esc(r.detail||'')} · ${aFmtDate(r.at)}</p>
+    ${r.chatId?`<button class="btn sm ghost" onclick="adminOpenChat('${r.chatId}')">View conversation</button> `:''}
+    ${r.status==='open'?`<button class="btn sm ghost" onclick="adminAct({action:'report-close',reportId:'${r.id}'})">Close report</button>`:''}</div>`).join('')
+    ||'<p class="mut">No reports</p>'}</div>`;
+}
+function adminCategories(){
+  return `<div class="panel"><h3>Categories</h3><p class="mut">Unlimited categories. Add new topics anytime.</p>
+    <div class="filters" style="margin-bottom:14px"><input id="ac_name" placeholder="Name"><input id="ac_icon" placeholder="Icon" style="max-width:90px">
+    <input id="ac_group" placeholder="Group"><button class="btn sm" onclick="adminAct({action:'category-add',name:$('#ac_name').value,icon:$('#ac_icon').value,group:$('#ac_group').value})">Add category</button></div>
+    <div class="admintable"><table><tr><th>Category</th><th>Group</th><th>Focus</th><th>Disclaimer</th><th>Visible</th><th></th></tr>
+    ${adminData.categories.map(c=>`<tr><td><b>${esc(c.icon)} ${esc(c.name)}</b><br><span class="mut mono">${esc(c.id)}</span></td><td>${esc(c.group)}</td>
+      <td>${c.focus?aBadge('Focus','coral'):'—'}</td><td>${c.disclaimer?aBadge('Yes','amber'):'—'}</td>
+      <td>${c.hidden?aBadge('Hidden','grey'):aBadge('Visible','green')}</td>
+      <td><button class="btn sm ghost" onclick="adminAct({action:'category-hide',categoryId:'${c.id}'})">${c.hidden?'Show':'Hide'}</button></td></tr>`).join('')}
+    </table></div></div>`;
+}
+function adminContact(){
+  return `<div class="panel"><h3>Contact messages</h3><p class="mut">${adminData.contact.length} messages</p>
+  ${adminData.contact.map(c=>`<div class="card" style="margin:8px 0"><b>${esc(c.name)}</b> · ${esc(c.email)}
+    <p>${esc(c.message)}</p><p class="mut">${aFmtDate(c.at)}</p></div>`).join('')||'<p class="mut">No contact messages</p>'}</div>`;
+}
+function adminEmail(){
+  const em=adminData.em;
+  return `<div class="panel"><h3>✉️ Email settings</h3>
+    <p><b>SMTP:</b> ${em.smtp.configured?aBadge('Configured','green'):aBadge('Not configured','coral')}</p>
+    <p class="mut">${esc(em.note)}</p>
+    <div class="admintable"><table><tr><th>Setting</th><th>Value (Render env)</th></tr>
+    <tr><td>SMTP_HOST</td><td>${esc(em.smtp.host||'— not set')}</td></tr>
+    <tr><td>SMTP_PORT</td><td>${em.smtp.port}</td></tr>
+    <tr><td>SMTP_USER</td><td>${esc(em.smtp.user||'— not set')}</td></tr>
+    <tr><td>SMTP_PASS</td><td>${em.smtp.passSet?em.smtp.passMasked+' (set, never shown)':'— not set'}</td></tr>
+    <tr><td>SMTP_FROM</td><td>${esc(em.smtp.from||'— not set')}</td></tr></table></div>
+    <p class="mut">Owner sets these in Render → Environment. Never put the SMTP password in chat.</p></div>
+  <div class="panel"><h3>Email templates</h3><p class="mut">Placeholders: <span class="mono">{{name}}</span> <span class="mono">{{link}}</span> <span class="mono">{{code}}</span></p>
+    ${[['verification','Verification email'],['welcome','Welcome email'],['passwordReset','Password reset email']].map(([k,label])=>`
+    <div class="card" style="margin:8px 0"><b>${label}</b>
+    <label>Subject</label><input id="tpl_${k}_subject" value="${esc(em.templates[k].subject)}">
+    <label>Body</label><textarea id="tpl_${k}_body" rows="7">${esc(em.templates[k].body)}</textarea></div>`).join('')}
+    <p><button class="btn" onclick="adminSaveTemplates()">Save email templates</button></p>
+    <div class="card"><b>Test send</b><div class="row" style="margin-top:8px">
+    <input id="em_test_to" placeholder="test@example.com" style="max-width:240px;margin:0">
+    <select id="em_test_tpl" style="max-width:200px;margin:0"><option value="verification">Verification</option><option value="welcome">Welcome</option><option value="passwordReset">Password reset</option></select>
+    <button class="btn sm" onclick="adminTestEmail()">Send test email</button></div><div id="em_test_out"></div></div></div>
+  <div class="panel"><h3>Pending email verification (${em.pending.length})</h3>
+    ${em.pending.map(u=>`<div class="card" style="margin:8px 0"><b>${esc(u.name)}</b> · ${esc(u.email)} · ${esc(u.phone)}
+    <p class="mut">Code: <span class="mono"><b>${esc(u.code)}</b></span> · expires ${u.expires?aFmtDate(u.expires):''}<br>
+    Link: <span class="mono" style="word-break:break-all">${esc(u.link)}</span></p>
+    <button class="btn sm" onclick="adminAct({action:'verify-user',userId:'${u.id}'})">✅ Verify manually</button>
+    <button class="btn sm ghost" onclick="adminResend('${u.id}')">Resend verification</button></div>`).join('')
+    ||'<p class="mut">No pending users 🎉</p>'}</div>`;
+}
+function adminDrawer(html){
+  $('#admindrawer').innerHTML=`<div class="drawerwrap" onclick="if(event.target===this)adminCloseDrawer()">
+    <div class="drawer"><button class="btn sm ghost close" onclick="adminCloseDrawer()">✕ Close</button>${html}</div></div>`;
+}
+function adminCloseDrawer(){const e=$('#admindrawer');if(e)e.innerHTML=''}
+async function adminOpenUser(uid){
+  adminDrawer('<div class="spin"></div><p class="mut">Loading user…</p>');
+  try{
+    const r=await fetch('/api/admin/user?id='+encodeURIComponent(uid),{headers:{Authorization:'Bearer '+adminToken}});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||'Load failed');
+    const u=j.user;
+    adminDrawer(`<span class="dot ${u.online?'on':''}"></span> ${aBadge(u.type,u.guest?'grey':'green')} ${u.banned?aBadge('Banned','coral'):''}
+      <h3>${esc(u.name)}</h3><p class="mut">${esc(u.role||'No role')} · ${esc(u.scopeLabel)}</p>
+      <dl class="kv">
+        <dt>Email (admin only)</dt><dd>${esc(u.email||'—')}</dd>
+        <dt>Phone (admin only)</dt><dd>${esc(u.phone||'—')}</dd>
+        <dt>Verified</dt><dd>${esc(u.verifiedStatus)}</dd>
+        <dt>Categories</dt><dd>${(u.categoryNames||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')||'—'}</dd>
+        <dt>Helper / badge</dt><dd>${u.helper?'Helper':'Not helper'}${u.badge?' · '+esc(u.badge):''}</dd>
+        <dt>Joined</dt><dd>${aFmtDate(u.joinedAt)}</dd>
+        <dt>Last seen</dt><dd>${aFmtDate(u.lastSeen)} (${u.online?'online now':'offline'})</dd>
+        <dt>Chats</dt><dd>${u.chatCount} total · ${u.liveChatCount} live · ${aFmtMins(u.totalChatMinutes)} total time</dd>
+        <dt>Messages sent</dt><dd>${u.messagesSent}</dd>
+        <dt>Pitch cards</dt><dd>${u.pitchCount}</dd>
+        <dt>Rating</dt><dd>${u.rating?'★ '+u.rating+' ('+u.ratingCount+')':'No ratings yet'}</dd>
+      </dl>
+      <div class="row">${u.guest?'':`<button class="btn sm" onclick="adminResetPassword('${u.id}')">Reset password</button>`}
+      <button class="btn sm ghost" onclick="adminBadge('${u.id}')">Badge</button>
+      <button class="btn sm ghost" onclick="adminAct({action:'${u.banned?'unban':'ban'}',userId:'${u.id}'})">${u.banned?'Unban':'Ban'}</button></div>
+      <h3 style="margin-top:24px">Conversations (${j.chats.length})</h3>
+      ${j.chats.map(c=>`<p><span class="dot ${c.active?'on':''}"></span> <b>${esc(c.a)} ↔ ${esc(c.b)}</b><br>
+        <span class="mut">${esc(c.category)} · ${esc(c.mode)} · ${aFmtMins(c.durationMinutes)} · ${c.messageCount} messages · ${aFmtDate(c.startedAt)}</span>
+        <button class="btn sm ghost" onclick="adminOpenChat('${c.id}')">Full history</button></p>`).join('')||'<p class="mut">No conversations yet</p>'}
+      <h3 style="margin-top:24px">Pitch cards (${j.pitches.length})</h3>
+      ${j.pitches.map(p=>`<div class="card" style="margin:8px 0"><b>${esc(p.title)}</b><p class="mut">${esc(p.problem)}</p></div>`).join('')||'<p class="mut">No pitch cards</p>'}`);
+  }catch(e){adminDrawer('<h3>User</h3><p>'+esc(e.message)+'</p>')}
+}
+async function adminOpenChat(cid){
+  adminDrawer('<div class="spin"></div><p class="mut">Loading conversation…</p>');
+  try{
+    const r=await fetch('/api/admin/chat?id='+encodeURIComponent(cid),{headers:{Authorization:'Bearer '+adminToken}});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||'Load failed');
+    const c=j.chat;
+    adminDrawer(`${aBadge(c.status,c.active?'coral':'grey')} ${aBadge(c.mode,c.hidden?'amber':'green')} ${aBadge(c.scopeLabel)}
+      <h3>${esc(c.a)} ↔ ${esc(c.b)}</h3><p class="mut">${esc(c.categoryIcon||'')} ${esc(c.category)}</p>
+      <dl class="kv">
+        <dt>${esc(c.a)}</dt><dd>${esc(c.aUser?.type||'')}${c.aUser?.role?' · '+esc(c.aUser.role):''} · ${(c.aUser?.categoryNames||[]).join(', ')||'No category'}</dd>
+        <dt>${esc(c.b)}</dt><dd>${esc(c.bUser?.type||'')}${c.bUser?.role?' · '+esc(c.bUser.role):''} · ${(c.bUser?.categoryNames||[]).join(', ')||'No category'}</dd>
+        <dt>Started</dt><dd>${aFmtDate(c.startedAt)}</dd>
+        <dt>Ended</dt><dd>${c.endedAt?aFmtDate(c.endedAt):'Ongoing'}</dd>
+        <dt>Duration</dt><dd>${aFmtMins(c.durationMinutes)}</dd>
+        <dt>Messages</dt><dd>${c.messageCount}</dd>
+      </dl>
+      <h3>Full history</h3>
+      ${c.messages.length?c.messages.map(m=>`<div class="adminmsg"><b>${esc(m.senderName||'User')}</b>
+        <span class="mut">${esc(m.senderType||'')} · ${aFmtDate(m.at)}</span><p>${esc(m.text)}</p></div>`).join('')
+        :'<p class="mut">No messages in this conversation yet.</p>'}`);
+  }catch(e){adminDrawer('<h3>Conversation</h3><p>'+esc(e.message)+'</p>')}
 }
 async function adminLogin(){try{const j=await api('/api/admin/login',{user:$('#a_user').value,password:$('#a_pw').value});
   adminToken=j.token;sessionStorage.setItem('mtp_admin',adminToken);route()}catch(e){toast(e.message)}}
@@ -530,6 +894,23 @@ async function adminAct(body){const r=await fetch('/api/admin/action',{method:'P
 function adminBadge(uid){showModal(`<h3>Helper badge</h3><label>Badge text (e.g. Verified Mentor) — empty to remove</label>
   <input id="badge_in"><p><button class="btn" onclick="adminAct({action:'badge',userId:'${uid}',badge:document.querySelector('#badge_in').value});closeModal()">Save badge</button>
   <button class="btn ghost" onclick="closeModal()">Cancel</button></p>`)}
+function adminResetPassword(uid){
+  window._resetUid=uid;
+  showModal(`<h3>Reset user password</h3><p class="mut">Leave blank to generate a temporary password. The user's old login sessions will be signed out.</p>
+  <label>New password (optional, 6+ characters)</label><input id="reset_pw" type="text" autocomplete="off" placeholder="Leave blank to auto-generate">
+  <p><button class="btn" onclick="adminSubmitResetPassword()">Reset password</button>
+  <button class="btn ghost" onclick="closeModal()">Cancel</button></p><div id="reset_out"></div>`);
+}
+async function adminSubmitResetPassword(){
+  const r=await fetch('/api/admin/reset-password',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+adminToken},
+    body:JSON.stringify({userId:window._resetUid,newPassword:$('#reset_pw').value})});
+  const j=await r.json();if(!r.ok)return toast(j.error||'Password reset failed');
+  $('#reset_out').innerHTML=`<div class="warn"><b>Password reset for ${esc(j.name)}.</b><br>
+  Temporary password: <span class="mono"><b>${esc(j.temporaryPassword)}</b></span><br>
+  <span class="mut">Share it securely with the user. ${j.emailSent?'A password-reset email was also sent.':'Email was not sent (SMTP off or send failed), so give this password to the user directly.'}</span></div>
+  <p><button class="btn ghost" onclick="closeModal();route()">Done</button></p>`;
+  toast('Password reset done');
+}
 async function adminSaveTemplates(){
   const templates={};['verification','welcome','passwordReset'].forEach(k=>{
     templates[k]={subject:$('#tpl_'+k+'_subject').value,body:$('#tpl_'+k+'_body').value}});
@@ -540,7 +921,7 @@ async function adminTestEmail(){
     body:JSON.stringify({to:$('#em_test_to').value,template:$('#em_test_tpl').value})});
   const j=await r.json();if(!r.ok)return toast(j.error);
   $('#em_test_out').innerHTML=`<div class="warn">${esc(j.message)}${j.reason?' ('+esc(j.reason)+')':''}</div>
-  ${j.preview?`<p><b>Subject:</b> ${esc(j.preview.subject)}</p><pre style="white-space:pre-wrap;background:#f8f3fd;padding:12px;border-radius:10px">${esc(j.preview.body)}</pre>`:''}`;
+  ${j.preview?`<p><b>Subject:</b> ${esc(j.preview.subject)}</p><pre style="white-space:pre-wrap;background:#141824;padding:12px;border-radius:10px">${esc(j.preview.body)}</pre>`:''}`;
   toast(j.sent?'Test email sent':'Preview shown — SMTP not sending yet')}
 async function adminResend(uid){
   const r=await fetch('/api/admin/action',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+adminToken},
@@ -548,6 +929,6 @@ async function adminResend(uid){
   const j=await r.json();if(!r.ok)return toast(j.error);
   toast(j.sent?'Verification email resent':'New code/link ready below (SMTP off)');route()}
 window.addEventListener('hashchange',route);
-(async()=>{paintScope();cats=(await api('/api/categories')).categories;await loadMe();route()})();
+(async()=>{paintScope();cats=(await api('/api/categories')).categories;await loadMe();route();try{if(!sessionStorage.getItem('mtp_visit')){sessionStorage.setItem('mtp_visit','1');api('/api/visit',{path:location.hash||'#/',scope,referrer:document.referrer||''}).catch(()=>{})}}catch{}})();
 </script>
 </body></html>
