@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet the People — Business, Startup & Product Idea People</title>
+<meta name="description" content="Meet people by purpose. Main target: business, startup and product ideas. Co-founder finding, idea validation, education help, adda and more. Bangladesh & Global.">
+<meta property="og:title" content="Meet the People"><meta property="og:description" content="Meet the right people for your purpose — business, startup, product idea, education, adda.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;600;700&family=Red+Hat+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#2D0E5D;--coral:#E85D4A;--red:#AC3224;--bg:#FBF9F6;--card:#fff;--ink:#241433;--mut:#7a6f86;--line:#eadff2;--ok:#1d9e75}
+*{box-sizing:border-box}body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--plum);text-decoration:none}button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:50;background:var(--plum);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{font-family:Alata;font-size:22px;color:#fff}.logo b{color:var(--coral)}
+nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#e9def7;font-size:14px}nav a:hover{color:#fff}
+.sp{flex:1}.scope{display:flex;background:#ffffff22;border-radius:99px;overflow:hidden}
+.scope button{background:none;border:0;color:#fff;padding:6px 14px;font-weight:600}.scope button.on{background:var(--coral)}
+.btn{background:var(--coral);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:700;font-size:15px}
+.btn.alt{background:var(--plum)}.btn.ghost{background:#fff;color:var(--plum);border:1.5px solid var(--line)}
+.btn.sm{padding:7px 14px;font-size:13px;border-radius:9px}.btn:disabled{opacity:.5}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 60px;min-height:72vh}
+.hero{text-align:center;padding:44px 10px 26px}.hero h1{font-family:Alata;font-size:clamp(30px,5.5vw,54px);margin:0 0 10px;color:var(--plum)}
+.hero h1 span{color:var(--coral)}.hero p{color:var(--mut);font-size:17px;max-width:680px;margin:0 auto 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.big{border:2px solid var(--coral);background:linear-gradient(135deg,#fff,#fff3ef)}
+.card h3{margin:6px 0}.mut{color:var(--mut);font-size:13px}.ico{font-size:30px}
+.tag{display:inline-block;background:#f3eafd;color:var(--plum);border-radius:99px;padding:2px 10px;font-size:12px;margin:2px}
+.dot{width:9px;height:9px;border-radius:50%;background:#ccc;display:inline-block}.dot.on{background:var(--ok)}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;margin:5px 0 12px;background:#fff}
+label{font-size:13px;font-weight:600}.form{max-width:480px;margin:0 auto}
+.chatbox{display:flex;flex-direction:column;height:calc(100dvh - 190px);background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:75%;padding:9px 13px;border-radius:15px;background:#f3eafd;align-self:flex-start;white-space:pre-wrap;word-break:break-word}
+.m.me{background:var(--plum);color:#fff;align-self:flex-end}.m small{display:block;opacity:.65;font-size:10px}
+.composer{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}.composer input{margin:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+footer{background:var(--plum);color:#d9cbee;padding:28px 18px;text-align:center}
+footer a{color:#fff;margin:0 8px}.soc a{font-size:20px}
+.warn{background:#fff4e5;border:1px solid #ffd9a0;border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;padding:12px 22px;border-radius:12px;z-index:99;display:none;max-width:92vw}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:13px}
+h2{font-family:Alata;color:var(--plum)} .mono{font-family:'Red Hat Mono',monospace}
+@media(max-width:640px){nav{display:none}nav.open{display:flex;width:100%}.hero{padding-top:24px}}
+</style></head><body>
+<header>
+  <a class="logo" href="#/">Meet <b>the People</b></a>
+  <button class="btn sm ghost" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <nav>
+    <a href="#/categories">Categories</a><a href="#/business">💼 Business</a><a href="#/people">People</a>
+    <a href="#/pitches">Pitch Cards</a><a href="#/sessions">Sessions</a><a href="#/ai">🤖 AI Consultant</a>
+    <a href="#/chats">Chats</a><a href="#/favorites">Favorites</a><a href="#/notifications">🔔 <span id="ncount"></span></a>
+  </nav><div class="sp"></div>
+  <div class="scope"><button id="scBD" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button id="scGL" onclick="setScope('GLOBAL')">🌍 Global</button></div>
+  <span id="authbtns"></span>
+</header>
+<main id="app">Loading…</main>
+<footer>
+  <div class="soc"><a href="#" title="Facebook">f</a><a href="#" title="YouTube">▶</a><a href="#" title="TikTok">♪</a><a href="#" title="X">𝕏</a></div>
+  <p><a href="#/about">About</a><a href="#/faq">FAQ</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a><a href="#/safety">Safety</a><a href="#/guidelines">Guidelines</a><a href="#/premium">Premium</a><a href="#/contact">Contact</a></p>
+  <p class="mut" style="color:#b7a6d4">Meet the People · 18+ · Public identity by default, hidden mode when you need it · Free</p>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+let token=localStorage.getItem('mtp_token')||'', me=null, cats=[];
+let scope=localStorage.getItem('mtp_scope')||((Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka')?'BD':'GLOBAL');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3400)}
+async function api(path,body,method){
+  const r=await fetch(path,{method:method||(body?'POST':'GET'),headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error||'Something went wrong');
+  return j;
+}
+function setScope(s){scope=s;localStorage.setItem('mtp_scope',s);paintScope();route()}
+function paintScope(){$('#scBD').className=scope==='BD'?'on':'';$('#scGL').className=scope==='GLOBAL'?'on':''}
+function paintAuth(){
+  $('#authbtns').innerHTML=me?`<a href="#/profile" style="color:#fff;font-weight:700">${esc(me.name)}</a> <button class="btn sm ghost" onclick="logout()">Logout</button>`
+    :`<a href="#/login" style="color:#fff;font-weight:700">Login</a> <a href="#/register"><button class="btn sm">Create account</button></a>`;
+  const unread=me&&me.notifications?me.notifications.filter(n=>!n.read).length:0;
+  $('#ncount').textContent=unread?('('+unread+')'):'';
+}
+function logout(){token='';me=null;localStorage.removeItem('mtp_token');paintAuth();location.hash='#/'}
+async function loadMe(){ if(!token){me=null;paintAuth();return} try{me=(await api('/api/me')).me}catch{token='';me=null;localStorage.removeItem('mtp_token')} paintAuth(); }
+async function ensureGuest(){ if(me) return me; const j=await api('/api/guest',{scope}); token=j.token;localStorage.setItem('mtp_token',token); await loadMe(); return me; }
+const catName=id=>{const c=cats.find(x=>x.id===id);return c?c.icon+' '+c.name:id};
+function personCard(u){
+  return `<div class="card"><div class="row"><span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${u.badge?`<span class="tag">✔ ${esc(u.badge)}</span>`:''}${u.helper?'<span class="tag">Helper</span>':''}</div>
+  <p class="mut">${esc(u.role||'')}${u.rating?' · ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
+  <p>${esc(u.bio||'')}</p><div>${(u.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+  <div class="row" style="margin-top:10px"><button class="btn sm" onclick="requestTalk('${u.id}')">Request to Talk</button>
+  <button class="btn sm ghost" onclick="requestTalk('${u.id}',true)">🕶 Hidden talk</button>
+  <a href="#/user/${u.id}"><button class="btn sm ghost">Profile</button></a>
+  <button class="btn sm ghost" onclick="fav('${u.id}')">${u.favorite?'❤️':'🤍'}</button></div></div>`;
+}
+async function fav(uid){await ensureGuest();await api('/api/favorite',{userId:uid});toast('Favorites updated');route()}
+async function requestTalk(uid,hidden){
+  await ensureGuest();
+  try{const j=await api('/api/request-talk',{to:uid,hidden:!!hidden,category:sessionStorage.getItem('mtp_cat')||'business'});location.hash='#/chat/'+j.chat.id}
+  catch(e){toast(e.message)}
+}
+async function talkNow(category,hidden){
+  await ensureGuest(); sessionStorage.setItem('mtp_cat',category);
+  const c=cats.find(x=>x.id===category);
+  if(c&&c.disclaimer && !confirm(c.name+': people here are peers, not verified professionals. This is not medical/legal/financial advice. Continue?'))return;
+  app.innerHTML=`<div class="hero"><h1>Finding your person…</h1><p>${catName(category)} · ${scope==='BD'?'Bangladesh':'Global'}${hidden?' · 🕶 hidden mode':''}</p><button class="btn ghost" onclick="cancelTalk()">Cancel</button></div>`;
+  for(let i=0;i<40;i++){
+    try{const j=await api('/api/talk-now',{category,scope,hidden:!!hidden});
+      if(j.chat){location.hash='#/chat/'+j.chat.id;return}
+    }catch(e){toast(e.message);route();return}
+    await new Promise(r=>setTimeout(r,2000));
+    if(!location.hash.startsWith('#/talk'))return;
+  }
+  app.innerHTML=`<div class="hero"><h1>No one online right now</h1><p>Join a scheduled session, browse people, or try the AI Consultant. We never use fake profiles.</p>
+  <a href="#/sessions"><button class="btn">See sessions</button></a> <a href="#/people"><button class="btn alt">Browse people</button></a> <a href="#/ai"><button class="btn ghost">🤖 AI Consultant</button></a></div>`;
+}
+async function cancelTalk(){try{await api('/api/talk-cancel',{})}catch{} location.hash='#/categories'}
+
+let chatPoll=null, curChat=null, pc=null, localStream=null;
+function stopPoll(){if(chatPoll){clearInterval(chatPoll);chatPoll=null}}
+const INFO={
+about:['About Meet the People','<p>Meet the People is a purpose-based platform to meet the right people. Our main target is <b>Business, Startup and Product Ideas</b> — validate an idea, find a co-founder, get product feedback. Education help, adda, friends, health and mental support, consultancy and many more categories are also here.</p><p>Identity is public by default so trust can grow. For sensitive topics you can choose hidden mode, if the other person agrees. Bangladesh visitors start in Bangladesh scope, others in Global — switch anytime.</p>'],
+faq:['FAQ','<p><b>Is it free?</b> Yes, free to start. Premium may come later.</p><p><b>Do I need an account?</b> Guests can look around and chat. Register (name, phone, email) to create pitch cards, be a helper and keep favorites. Phone/email are admin-only, never shown to others.</p><p><b>Hidden mode?</b> Talk with an alias on a topic, only if the other person accepts hidden requests.</p><p><b>Is the AI Consultant a person?</b> No — it is clearly labelled AI.</p>'],
+terms:['Terms of Service','<p>18+ only. Be respectful. No scams, MLM/pyramid or crypto schemes, no advance-fee offers, no fake investor/expert claims. Never send money to strangers. Idea sharing is not an NDA — do not share your full secret formula. Health/mental/legal/financial chats are peer sharing, not professional advice. We may ban accounts that break these rules.</p>'],
+privacy:['Privacy Policy','<p>Your name and profile are public by default. Phone and email are admin-only and never shown to other users. Hidden mode shows an alias to your partner; admin can see real identity only for abuse investigation. We do not sell chat, health or mental-health data.</p>'],
+safety:['Safety','<div class="warn">If you feel you may harm yourself, please contact emergency services (999 in Bangladesh) or a trusted person right away. Kaan Pete Roi helpline and local crisis support can help — you are not alone.</div><p>Text first. Do not share phone, address, money or codes. Use Report / Block in any chat — the other person is not told. Women can use hidden mode and choose who to talk to. Fake investor asking for a fee first = scam, report it.</p>'],
+guidelines:['Community Guidelines','<p>Be kind. No harassment, hate, sexual pressure, spam, MLM, fake experts or money requests. Give honest feedback on ideas. Respect hidden mode — never pressure anyone to reveal identity.</p>'],
+premium:['Premium','<p>Meet the People is <b>free</b> now. Premium (priority matching, more pitch cards, co-founder filters, paid mentor sessions) may come later. No payment is taken today.</p>'],
+};
+async function route(){
+  stopPoll(); paintScope();
+  const h=location.hash.replace(/^#\//,'')||''; const parts=h.split('/');
+  try{
+  if(h===''||h==='home'){
+    const focus=cats.filter(c=>c.focus), rest=cats.filter(c=>!c.focus).slice(0,9);
+    app.innerHTML=`<div class="hero"><h1>Meet the right people<br>for your <span>purpose</span></h1>
+    <p>Main target: <b>Business, Startup & Product Ideas</b>. Validate your idea, find a co-founder, get honest feedback — plus education help, adda and more. Public identity by default, hidden mode when you need it.</p>
+    <a href="#/business"><button class="btn">💼 Start with Business</button></a> <a href="#/categories"><button class="btn alt">All categories</button></a> <a href="#/ai"><button class="btn ghost">🤖 AI Consultant</button></a></div>
+    <h2>Focus categories</h2><div class="grid">${focus.map(c=>catCard(c,true)).join('')}</div>
+    <h2>How it works</h2><div class="grid">
+      <div class="card"><div class="ico">🎯</div><h3>1. Pick a purpose</h3><p class="mut">Business idea, education, adda — unlimited categories.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>2. Meet a person</h3><p class="mut">Talk Now random match, or browse people and request.</p></div>
+      <div class="card"><div class="ico">🕶</div><h3>3. Public or hidden</h3><p class="mut">Public by default. Hidden alias for sensitive topics, with consent.</p></div>
+      <div class="card"><div class="ico">💡</div><h3>4. Pitch your idea</h3><p class="mut">Problem → Solution → Market → Revenue → Need.</p></div></div>
+    <h2>More categories</h2><div class="grid">${rest.map(c=>catCard(c)).join('')}</div>
+    <p style="text-align:center"><a href="#/categories"><button class="btn ghost">See all ${cats.length} categories →</button></a></p>`;
+  }
+  else if(h==='categories'){
+    const groups={}; cats.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c)});
+    app.innerHTML=`<h2>Categories</h2><input id="catq" placeholder="Search categories…" oninput="filterCats(this.value)">
+    <div id="catlist">${Object.entries(groups).map(([g,list])=>`<h3>${esc(g)}</h3><div class="grid">${list.map(c=>catCard(c)).join('')}</div>`).join('')}</div>`;
+  }
+  else if(parts[0]==='category'||h==='business'){
+    const cid=h==='business'?'business':parts[1]; const c=cats.find(x=>x.id===cid)||cats[0];
+    sessionStorage.setItem('mtp_cat',c.id);
+    const subs=cats.filter(x=>x.group===c.group&&x.id!==c.id);
+    const people=(await api('/api/people?category='+c.id+'&scope='+scope)).people.filter(u=>!me||u.id!==me.id);
+    app.innerHTML=`<div class="hero" style="padding-top:16px"><div class="ico">${c.icon}</div><h1>${esc(c.name)}</h1>
+    <p>${c.id==='business'?'Validate your startup idea, find a co-founder, get product feedback from real people.':'Meet people for '+esc(c.name)+'.'} · ${scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}</p>
+    <button class="btn" onclick="location.hash='#/talk';talkNow('${c.id}')">⚡ Talk Now</button>
+    <button class="btn alt" onclick="location.hash='#/talk';talkNow('${c.id}',true)">🕶 Hidden Talk</button>
+    ${c.group==='Work & Business'?'<a href="#/pitch-new"><button class="btn ghost">💡 Create Pitch Card</button></a>':''}</div>
+    ${c.disclaimer?'<div class="warn">⚠️ People here are peers, not verified professionals. This is not medical, legal or financial advice. Never send money to strangers. Fake investor asking a fee first = scam.</div>':''}
+    ${c.id==='business'?'<div class="warn">💡 Idea safety: hidden mode is not an NDA. Share the main idea, keep your secret formula with yourself.</div>':''}
+    <h3>Subcategories</h3><div>${subs.map(s=>`<a href="#/category/${s.id}"><span class="tag">${s.icon} ${esc(s.name)}</span></a>`).join('')}</div>
+    <h3>People in this category (${scope})</h3>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No one listed here yet in this scope. Be the first — register, add this category to your profile, or Talk Now and wait in queue. <a href="#/register">Create account</a></div>'}`;
+  }
+  else if(h==='people'){
+    const people=(await api('/api/people?scope='+scope)).people.filter(u=>!me||u.id!==me.id);
+    app.innerHTML=`<h2>People · ${scope==='BD'?'Bangladesh':'Global'}</h2>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No people yet in this scope. Register and be the first.</div>'}`;
+  }
+  else if(parts[0]==='user'){
+    const j=await api('/api/user?id='+parts[1]);
+    app.innerHTML=`<h2>Profile</h2><div class="grid">${personCard(j.user)}</div>
+    <h3>Pitch Cards</h3>${j.pitches.length?j.pitches.map(pitchCard).join(''):'<p class="mut">No public pitch cards.</p>'}
+    <p><button class="btn ghost sm" onclick="reportUser('${j.user.id}')">🚩 Report</button> <button class="btn ghost sm" onclick="blockUser('${j.user.id}')">⛔ Block</button></p>`;
+  }
+  else if(h==='register'){
+    app.innerHTML=`<div class="form"><h2>Create account</h2><p class="mut">Name is public. Phone & email are admin-only, never shown to others.</p>
+    <label>Full name</label><input id="r_name"><label>Phone</label><input id="r_phone"><label>Email</label><input id="r_email" type="email">
+    <label>Password (6+)</label><input id="r_pw" type="password"><label>Role (e.g. Idea Giver, Mentor, Student)</label><input id="r_role">
+    <label>Skills (comma separated)</label><input id="r_skills"><label>Bio</label><textarea id="r_bio"></textarea>
+    <label>Main categories</label><select id="r_cats" multiple size="6">${cats.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
+    <label><input type="checkbox" id="r_helper" style="width:auto"> I want to help others (helper)</label><br>
+    <label><input type="checkbox" id="r_hidden" checked style="width:auto"> I accept hidden/anonymous requests</label><br>
+    <label><input type="checkbox" id="r_age" style="width:auto"> I am 18+ and agree to Terms</label>
+    <p><button class="btn" onclick="doRegister()">Create account</button> <button class="btn ghost" onclick="guestIn()">Continue as guest</button></p></div>`;
+  }
+  else if(h==='login'){
+    app.innerHTML=`<div class="form"><h2>Login</h2><label>Email / phone / name</label><input id="l_who"><label>Password</label><input id="l_pw" type="password">
+    <p><button class="btn" onclick="doLogin()">Login</button> <button class="btn ghost" onclick="guestIn()">Guest entry</button></p>
+    <h3>Forgot password</h3><label>Email</label><input id="f_email"><label>Registered phone</label><input id="f_phone"><label>New password</label><input id="f_pw" type="password">
+    <p><button class="btn alt" onclick="doForgot()">Reset password</button></p></div>`;
+  }
+  else if(h==='profile'){
+    if(!me){location.hash='#/login';return}
+    app.innerHTML=`<div class="form"><h2>My Profile</h2><p class="mut">${me.guest?'Guest account — register to keep favorites, pitch cards and helper badge.':''}</p>
+    <label>Name (public)</label><input id="p_name" value="${esc(me.name)}"><label>Role</label><input id="p_role" value="${esc(me.role||'')}">
+    <label>Skills (comma)</label><input id="p_skills" value="${esc((me.skills||[]).join(', '))}"><label>Bio</label><textarea id="p_bio">${esc(me.bio||'')}</textarea>
+    <label>Categories</label><select id="p_cats" multiple size="6">${cats.map(c=>`<option value="${c.id}" ${me.categories.includes(c.id)?'selected':''}>${c.icon} ${esc(c.name)}</option>`).join('')}</select>
+    <label><input type="checkbox" id="p_helper" ${me.helper?'checked':''} style="width:auto"> Helper</label><br>
+    <label><input type="checkbox" id="p_hidden" ${me.acceptHidden?'checked':''} style="width:auto"> Accept hidden requests</label><br>
+    <label><input type="checkbox" id="p_call" ${me.callOn?'checked':''} style="width:auto"> Calls ON (voice/video)</label>
+    <p><button class="btn" onclick="saveProfile()">Save</button> <a href="#/settings"><button class="btn ghost">Settings</button></a> <a href="#/my-pitches"><button class="btn ghost">My Pitch Cards</button></a></p></div>`;
+  }
+  else if(h==='settings'){
+    if(!me){location.hash='#/login';return}
+    app.innerHTML=`<div class="form"><h2>Settings</h2><p>Scope: <b>${scope}</b> — switch from the top bar.</p>
+    <p><a href="#/profile">Profile & privacy (hidden requests, calls)</a></p>
+    <p>Blocked users: ${(me.blocked||[]).length}</p>
+    <p><button class="btn ghost" onclick="toast('Use Forgot password on Login page to change password')">Change password</button></p>
+    <p><button class="btn ghost" onclick="if(confirm('Delete account? Contact admin from Contact page.'))location.hash='#/contact'">Delete account</button></p></div>`;
+  }
+  else if(h==='chats'){
+    await ensureGuest();
+    const j=await api('/api/my-chats');
+    app.innerHTML=`<h2>My Chats / Requests</h2>${j.chats.length?j.chats.map(c=>`<div class="card" style="margin:8px 0"><a href="#/chat/${c.id}"><b>${esc(c.partner.name)}</b></a> <span class="tag">${catName(c.category)}</span> ${c.hidden?'<span class="tag">🕶 hidden</span>':''} ${c.active?'<span class="tag">active</span>':'<span class="tag">ended</span>'}<p class="mut">${c.messages.length?esc(c.messages[0].text):'No messages yet'}</p></div>`).join(''):'<div class="card">No chats yet. <a href="#/categories">Pick a category</a></div>'}`;
+  }
+  else if(parts[0]==='chat'){ await ensureGuest(); await openChat(parts[1]); }
+  else if(h==='pitches'){
+    const j=await api('/api/pitches');
+    app.innerHTML=`<h2>💡 Idea Pitch Cards</h2><p><a href="#/pitch-new"><button class="btn">Create Pitch Card</button></a></p>
+    ${j.pitches.length?j.pitches.map(p=>pitchCard(p,true)).join(''):'<div class="card">No pitch cards yet. Be the first to pitch your business/product idea.</div>'}`;
+  }
+  else if(h==='pitch-new'){
+    app.innerHTML=`<div class="form"><h2>Create Pitch Card</h2><div class="warn">Not an NDA — share the main idea, keep secret formula with yourself.</div>
+    <label>Title</label><input id="pc_title"><label>Subcategory</label><select id="pc_sub">${cats.filter(c=>c.group==='Work & Business').map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select>
+    <label>Problem</label><textarea id="pc_problem"></textarea><label>Solution</label><textarea id="pc_solution"></textarea>
+    <label>Market — who will buy?</label><textarea id="pc_market"></textarea><label>Revenue — how money comes?</label><textarea id="pc_revenue"></textarea>
+    <label>Need — feedback / co-founder / mentor?</label><textarea id="pc_need"></textarea>
+    <p><button class="btn" onclick="createPitch()">Publish pitch</button></p></div>`;
+  }
+  else if(h==='my-pitches'){
+    await ensureGuest(); const j=await api('/api/my-pitches');
+    app.innerHTML=`<h2>My Pitch Cards</h2><p><a href="#/pitch-new"><button class="btn">New pitch</button></a></p>${j.pitches.map(p=>pitchCard(p)+`<p><button class="btn sm ghost" onclick="delPitch('${p.id}')">Delete</button></p>`).join('')||'<p class="mut">None yet.</p>'}`;
+  }
+  else if(h==='favorites'){
+    await ensureGuest(); const j=await api('/api/favorites');
+    app.innerHTML=`<h2>Favorites</h2>${j.people.length?`<div class="grid">${j.people.map(personCard).join('')}</div>`:'<div class="card">No favorites yet.</div>'}`;
+  }
+  else if(h==='notifications'){
+    await ensureGuest(); const j=await api('/api/notifications');
+    app.innerHTML=`<h2>Notifications</h2>${j.notifications.map(n=>`<div class="card" style="margin:8px 0">${n.read?'':'🔵 '}${esc(n.text)}<p class="mut">${new Date(n.at).toLocaleString()}</p></div>`).join('')||'<div class="card">Nothing yet.</div>'}`;
+    api('/api/notifications-read',{}).then(loadMe);
+  }
+  else if(h==='sessions'){
+    app.innerHTML=`<h2>Sessions & Events</h2><div class="grid">
+    <div class="card big"><div class="ico">🎤</div><h3>Idea Pitch Night</h3><p class="mut">Weekly, night (Bangladesh time). Pitch your idea, get honest feedback.</p><button class="btn sm" onclick="location.hash='#/talk';talkNow('startup-validation')">Join Talk Now</button></div>
+    <div class="card"><div class="ico">🚀</div><h3>Startup Discussion</h3><p class="mut">Weekly topic: F-commerce, first 100 customers, co-founder finding.</p><button class="btn sm alt" onclick="location.hash='#/talk';talkNow('business')">Join</button></div>
+    <div class="card"><div class="ico">🌙</div><h3>Evening Adda</h3><p class="mut">Every evening — someone to talk to.</p><button class="btn sm alt" onclick="location.hash='#/talk';talkNow('adda')">Join</button></div>
+    <div class="card"><div class="ico">📚</div><h3>Student Help Hour</h3><p class="mut">Education help, admission, coding doubts.</p><button class="btn sm alt" onclick="location.hash='#/talk';talkNow('education')">Join</button></div></div>`;
+  }
+  else if(h==='ai'){
+    app.innerHTML=`<h2>🤖 AI Consultant <span class="tag">AI — not a human, not a verified expert</span></h2>
+    <div class="warn">General guidance only. For health/mental issues this is not diagnosis, treatment or therapy.</div>
+    <div class="chatbox"><div class="msgs" id="aimsgs"><div class="m">Hello! I am the AI Consultant. Ask about business ideas, startup, product, education — or tell me what kind of person you want to meet. / বাংলায়ও লিখতে পারেন।</div></div>
+    <div class="composer"><input id="aiin" placeholder="Ask anything… / বাংলায় লিখুন" onkeydown="if(event.key==='Enter')askAI()"><button class="btn" onclick="askAI()">Send</button></div></div>
+    <p><a href="#/categories"><button class="btn alt">Meet a real person instead</button></a></p>`;
+  }
+  else if(h==='contact'){
+    app.innerHTML=`<div class="form"><h2>Contact</h2><label>Name</label><input id="ct_name"><label>Email</label><input id="ct_email"><label>Message</label><textarea id="ct_msg"></textarea>
+    <p><button class="btn" onclick="sendContact()">Send</button></p></div>`;
+  }
+  else if(h==='admin'){ adminPage(); }
+  else if(INFO[h]){ app.innerHTML=`<h2>${INFO[h][0]}</h2><div class="card">${INFO[h][1]}</div>`; }
+  else if(h==='talk'){ /* talkNow paints */ }
+  else { app.innerHTML=`<div class="hero"><h1>404</h1><p>Page not found.</p><a href="#/"><button class="btn">Home</button></a> <a href="#/categories"><button class="btn alt">Categories</button></a></div>`; }
+  }catch(e){ app.innerHTML=`<div class="card"><h3>Error</h3><p>${esc(e.message)}</p><button class="btn" onclick="route()">Retry</button></div>`; }
+  window.scrollTo(0,0);
+}
+function catCard(c,big){return `<div class="card ${big?'big':''}"><div class="ico">${c.icon}</div><h3>${esc(c.name)}</h3>
+<p class="mut"><span class="dot ${c.online?'on':''}"></span> ${c.online||0} online · ${esc(c.group)}</p>
+<div class="row"><a href="#/category/${c.id}"><button class="btn sm ${big?'':'alt'}">Open</button></a>
+<button class="btn sm ghost" onclick="location.hash='#/talk';talkNow('${c.id}')">⚡ Talk Now</button></div></div>`}
+function filterCats(q){q=q.toLowerCase();$('#catlist').innerHTML='<div class="grid">'+cats.filter(c=>c.name.toLowerCase().includes(q)).map(c=>catCard(c)).join('')+'</div>'}
+function pitchCard(p,withOwner){return `<div class="card" style="margin:10px 0"><h3>💡 ${esc(p.title)}</h3>
+${withOwner&&p.owner?`<p class="mut">by <a href="#/user/${p.owner.id}">${esc(p.owner.name)}</a> · ${esc(p.subcategory||'')}</p>`:''}
+<p><b>Problem:</b> ${esc(p.problem)}</p><p><b>Solution:</b> ${esc(p.solution)}</p>
+${p.market?`<p><b>Market:</b> ${esc(p.market)}</p>`:''}${p.revenue?`<p><b>Revenue:</b> ${esc(p.revenue)}</p>`:''}${p.need?`<p><b>Need:</b> ${esc(p.need)}</p>`:''}
+${withOwner&&p.owner?`<button class="btn sm" onclick="requestTalk('${p.owner.id}')">Request to Talk</button> <button class="btn sm ghost" onclick="requestTalk('${p.owner.id}',true)">🕶 Hidden feedback</button>`:''}</div>`}
+async function guestIn(){await ensureGuest();toast('Guest entry done');location.hash='#/categories'}
+async function doRegister(){
+  if(!$('#r_age').checked)return toast('Please confirm 18+ and Terms');
+  try{const j=await api('/api/register',{name:$('#r_name').value,phone:$('#r_phone').value,email:$('#r_email').value,password:$('#r_pw').value,
+    role:$('#r_role').value,skills:$('#r_skills').value.split(',').map(s=>s.trim()).filter(Boolean),bio:$('#r_bio').value,
+    categories:[...$('#r_cats').selectedOptions].map(o=>o.value),helper:$('#r_helper').checked,acceptHidden:$('#r_hidden').checked,scope});
+    token=j.token;localStorage.setItem('mtp_token',token);await loadMe();toast('Welcome to Meet the People!');location.hash='#/business';
+  }catch(e){toast(e.message)}
+}
+async function doLogin(){try{const j=await api('/api/login',{who:$('#l_who').value,password:$('#l_pw').value});
+  token=j.token;localStorage.setItem('mtp_token',token);await loadMe();toast('Logged in');location.hash='#/'}catch(e){toast(e.message)}}
+async function doForgot(){try{await api('/api/forgot',{email:$('#f_email').value,phone:$('#f_phone').value,password:$('#f_pw').value});toast('Password reset done. Login now.')}catch(e){toast(e.message)}}
+async function saveProfile(){try{await api('/api/profile',{name:$('#p_name').value,role:$('#p_role').value,bio:$('#p_bio').value,
+  skills:$('#p_skills').value.split(',').map(s=>s.trim()).filter(Boolean),categories:[...$('#p_cats').selectedOptions].map(o=>o.value),
+  helper:$('#p_helper').checked,acceptHidden:$('#p_hidden').checked,callOn:$('#p_call').checked,scope});await loadMe();toast('Profile saved')}catch(e){toast(e.message)}}
+async function createPitch(){await ensureGuest();try{await api('/api/pitch',{title:$('#pc_title').value,subcategory:$('#pc_sub').value,
+  problem:$('#pc_problem').value,solution:$('#pc_solution').value,market:$('#pc_market').value,revenue:$('#pc_revenue').value,need:$('#pc_need').value});
+  toast('Pitch published');location.hash='#/pitches'}catch(e){toast(e.message)}}
+async function delPitch(id){await api('/api/pitch-delete',{id});route()}
+async function sendContact(){await api('/api/contact',{name:$('#ct_name').value,email:$('#ct_email').value,message:$('#ct_msg').value});toast('Message sent')}
+async function reportUser(uid){const r=prompt('Report reason?');if(!r)return;await ensureGuest();await api('/api/report',{against:uid,reason:r});toast('Report sent to admin')}
+async function blockUser(uid){if(!confirm('Block this person?'))return;await ensureGuest();await api('/api/block',{userId:uid});toast('Blocked');location.hash='#/people'}
+async function askAI(){
+  const inp=$('#aiin'),msg=inp.value.trim();if(!msg)return;inp.value='';
+  $('#aimsgs').innerHTML+=`<div class="m me">${esc(msg)}</div><div class="m" id="aityping">🤖 thinking…</div>`;
+  try{const j=await api('/api/ai',{message:msg,category:sessionStorage.getItem('mtp_cat')||''});
+    $('#aityping').textContent=j.reply;
+  }catch(e){$('#aityping').textContent='AI Consultant unavailable right now. Meet a real person from Categories.'}
+  $('#aimsgs').scrollTop=1e9;
+}
+async function openChat(cid){
+  const j=await api('/api/chat?id='+cid); curChat=j.chat; paintChat();
+  chatPoll=setInterval(async()=>{try{const k=await api('/api/chat?id='+cid);
+    if(JSON.stringify(k.chat.messages)!==JSON.stringify(curChat.messages)||k.chat.reveal?.status!==curChat.reveal?.status||JSON.stringify(k.chat.call)!==JSON.stringify(curChat.call)){curChat=k.chat;paintChat()}
+  }catch{}},1800);
+}
+function paintChat(){
+  const c=curChat; if(!c)return;
+  const revealBtn=c.hidden?(c.reveal&&c.reveal.status==='pending'&&c.reveal.from!==me.id
+    ?`<button class="btn sm" onclick="revealAct('accept')">Accept reveal</button><button class="btn sm ghost" onclick="revealAct('decline')">Decline</button>`
+    :c.partnerHidden?`<button class="btn sm ghost" onclick="revealAct('request')">Reveal identity</button>`:''):'';
+  app.innerHTML=`<div class="row" style="margin-bottom:8px"><b>${c.partnerHidden?'🕶 ':''}${esc(c.partner.name)}</b>
+  <span class="tag">${catName(c.category)}</span>${c.hidden?'<span class="tag">hidden mode</span>':''}
+  <span class="dot ${c.partner.online?'on':''}"></span><span class="mut">${c.partner.online?'online':'offline'}</span><div class="sp"></div>
+  ${revealBtn}
+  <button class="btn sm ghost" onclick="startCall('voice')">🎙 Voice</button>
+  <button class="btn sm ghost" onclick="startCall('video')">📹 Video</button>
+  <button class="btn sm ghost" onclick="fav('${c.partner.id}')">🤍 Favorite</button>
+  <button class="btn sm ghost" onclick="reportChat()">🚩 Report</button>
+  <button class="btn sm ghost" onclick="blockUser('${c.partner.id}')">⛔ Block</button>
+  <button class="btn sm alt" onclick="endChat()">End / Next</button></div>
+  ${c.call?`<div class="warn">📞 ${c.call.type} call — ${c.call.status} ${c.call.from!==me.id&&c.call.status==='ringing'?`<button class="btn sm" onclick="acceptCall()">Accept</button><button class="btn sm ghost" onclick="callAct('decline')">Decline</button>`:''} <button class="btn sm ghost" onclick="callAct('end')">End call</button><div id="callarea"></div></div>`:''}
+  <div class="chatbox"><div class="msgs" id="msgs">${c.messages.map(m=>`<div class="m ${m.from===me.id?'me':''}">${esc(m.text)}<small>${new Date(m.at).toLocaleTimeString()}</small></div>`).join('')||'<p class="mut">Say hello 👋 — বাংলায়ও লিখতে পারেন।</p>'}</div>
+  <div class="composer"><input id="msgin" placeholder="Type message… / বাংলায় লিখুন" onkeydown="if(event.key==='Enter')sendMsg()" ${c.active?'':'disabled'}>
+  <button class="btn" onclick="sendMsg()" ${c.active?'':'disabled'}>Send</button></div></div>
+  ${!c.active?`<p>Chat ended. Rate your partner: ${[1,2,3,4,5].map(s=>`<button class="btn sm ghost" onclick="rateChat(${s})">${s}★</button>`).join(' ')}</p>`:''}`;
+  const m=$('#msgs'); if(m)m.scrollTop=1e9;
+}
+async function sendMsg(){const i=$('#msgin');if(!i.value.trim())return;
+  try{const j=await api('/api/message',{chatId:curChat.id,text:i.value});curChat=j.chat;paintChat()}catch(e){toast(e.message)}}
+async function endChat(){await api('/api/chat-end',{chatId:curChat.id});const cat=curChat.category;curChat.active=false;paintChat();
+  setTimeout(()=>{if(confirm('Find next person in '+catName(cat)+'?')){location.hash='#/talk';talkNow(cat)}},400)}
+async function revealAct(a){const j=await api('/api/reveal',{chatId:curChat.id,action:a});curChat=j.chat;paintChat();toast('Reveal: '+a)}
+async function reportChat(){const r=prompt('Report reason?');if(!r)return;await api('/api/report',{chatId:curChat.id,against:curChat.partner.id,reason:r});toast('Report sent')}
+async function rateChat(s){try{await api('/api/rate',{chatId:curChat.id,stars:s});toast('Thanks for rating')}catch(e){toast(e.message)}}
+async function callAct(a,extra){const j=await api('/api/call',Object.assign({chatId:curChat.id,action:a},extra||{}));curChat.call=j.call;paintChat();return j}
+async function startCall(type){
+  if(me.guest)return toast('Register and turn Calls ON in profile to call');
+  try{localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:type==='video'})}catch{return toast('Mic/camera permission needed')}
+  pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+  pc.onicecandidate=e=>{if(e.candidate)api('/api/call',{chatId:curChat.id,action:'ice',candidate:e.candidate})};
+  pc.ontrack=e=>showRemote(e.streams[0]);
+  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+  await callAct('start',{type,offer});toast('Calling… partner must accept');
+  const iv=setInterval(async()=>{const j=await api('/api/chat?id='+curChat.id);curChat=j.chat;
+    if(curChat.call&&curChat.call.answer&&pc.signalingState!=='stable'){await pc.setRemoteDescription(curChat.call.answer)}
+    if(curChat.call)for(const x of curChat.call.ice){if(x.from!==me.id){try{await pc.addIceCandidate(x.candidate)}catch{}}}
+    if(!curChat.call){clearInterval(iv);paintChat()}},2000);
+}
+async function acceptCall(){
+  const type=curChat.call.type;
+  try{localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:type==='video'})}catch{return toast('Mic/camera permission needed')}
+  pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+  localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));
+  pc.onicecandidate=e=>{if(e.candidate)api('/api/call',{chatId:curChat.id,action:'ice',candidate:e.candidate})};
+  pc.ontrack=e=>showRemote(e.streams[0]);
+  await pc.setRemoteDescription(curChat.call.offer);
+  const ans=await pc.createAnswer();await pc.setLocalDescription(ans);
+  await callAct('accept',{answer:ans});
+  const iv=setInterval(async()=>{const j=await api('/api/chat?id='+curChat.id);curChat=j.chat;
+    if(curChat.call)for(const x of curChat.call.ice){if(x.from!==me.id){try{await pc.addIceCandidate(x.candidate)}catch{}}}
+    if(!curChat.call){clearInterval(iv);paintChat()}},2000);
+}
+function showRemote(stream){const a=$('#callarea');if(a)a.innerHTML='<video autoplay playsinline style="width:100%;max-height:320px;border-radius:12px;background:#000"></video>';const v=a&&a.querySelector('video');if(v)v.srcObject=stream}
+let adminToken=sessionStorage.getItem('mtp_admin')||'';
+async function adminPage(){
+  if(!adminToken){app.innerHTML=`<div class="form"><h2>Admin Login</h2><label>Username</label><input id="a_user"><label>Password</label><input id="a_pw" type="password">
+  <p><button class="btn" onclick="adminLogin()">Login</button></p></div>`;return}
+  const H={Authorization:'Bearer '+adminToken};
+  const get=async p=>{const r=await fetch(p,{headers:H});return r.json()};
+  const [ov,us,ch,rp,ct]=await Promise.all([get('/api/admin/overview'),get('/api/admin/users'),get('/api/admin/chats'),get('/api/admin/reports'),get('/api/admin/contact')]);
+  app.innerHTML=`<h2>Admin Overview</h2><div class="grid">
+  ${[['Users',ov.users],['Registered',ov.registered],['Online',ov.online],['Chats',ov.chats],['Live chats',ov.liveChats],['Pitch cards',ov.pitches],['Open reports',ov.reportsOpen],['Categories',ov.categories],['AI Consultant',ov.aiConfigured?'ON (key set)':'OFF (no key)']].map(([k,v])=>`<div class="card"><h3>${v}</h3><p class="mut">${k}</p></div>`).join('')}</div>
+  <h3>Add category (unlimited)</h3><div class="row"><input id="ac_name" placeholder="Name" style="max-width:220px"><input id="ac_icon" placeholder="Icon" style="max-width:80px"><input id="ac_group" placeholder="Group" style="max-width:160px"><button class="btn sm" onclick="adminAct({action:'category-add',name:$('#ac_name').value,icon:$('#ac_icon').value,group:$('#ac_group').value})">Add</button></div>
+  <h3>Users</h3><div style="overflow-x:auto"><table><tr><th>Name</th><th>Phone (admin only)</th><th>Email (admin only)</th><th>Scope</th><th>Badge</th><th></th></tr>
+  ${us.users.map(u=>`<tr><td>${esc(u.name)}${u.guest?' (guest)':''}${u.banned?' ⛔':''}</td><td>${esc(u.phone)}</td><td>${esc(u.email)}</td><td>${u.scope}</td><td>${esc(u.badge||'')}</td>
+  <td><button class="btn sm ghost" onclick="adminBadge('${u.id}')">Badge</button> <button class="btn sm ghost" onclick="adminAct({action:'${u.banned?'unban':'ban'}',userId:'${u.id}'})">${u.banned?'Unban':'Ban'}</button></td></tr>`).join('')}</table></div>
+  <h3>Chats</h3>${ch.chats.map(c=>`<div class="card" style="margin:8px 0"><span class="dot ${c.active?'on':''}"></span> <b>${esc(c.a)} ↔ ${esc(c.b)}</b> <span class="tag">${esc(c.category)}</span>${c.hidden?'<span class="tag">hidden</span>':''} <span class="mut">${c.messages.length} messages · ${new Date(c.createdAt).toLocaleString()}</span><details><summary>Full history</summary>${c.messages.map(m=>`<p class="mut">${esc(m.text)}</p>`).join('')}</details></div>`).join('')||'<p class="mut">No chats</p>'}
+  <h3>Reports</h3>${rp.reports.map(r=>`<div class="card" style="margin:8px 0"><b>${esc(r.reason)}</b> <span class="tag">${r.status}</span><p class="mut">${esc(r.detail||'')} · ${new Date(r.at).toLocaleString()}</p><button class="btn sm ghost" onclick="adminAct({action:'report-close',reportId:'${r.id}'})">Close</button></div>`).join('')||'<p class="mut">No reports</p>'}
+  <h3>Contact messages</h3>${ct.contact.map(c=>`<div class="card" style="margin:8px 0"><b>${esc(c.name)}</b> ${esc(c.email)}<p>${esc(c.message)}</p></div>`).join('')||'<p class="mut">None</p>'}
+  <p><button class="btn ghost" onclick="adminToken='';sessionStorage.removeItem('mtp_admin');route()">Admin logout</button></p>`;
+}
+async function adminLogin(){try{const j=await api('/api/admin/login',{user:$('#a_user').value,password:$('#a_pw').value});
+  adminToken=j.token;sessionStorage.setItem('mtp_admin',adminToken);route()}catch(e){toast(e.message)}}
+async function adminAct(body){const r=await fetch('/api/admin/action',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+adminToken},body:JSON.stringify(body)});
+  const j=await r.json();if(!r.ok)return toast(j.error);toast('Done');const c=await api('/api/categories');cats=c.categories;route()}
+async function adminBadge(uid){const b=prompt('Badge text (e.g. Verified Mentor) — empty to remove');if(b===null)return;adminAct({action:'badge',userId:uid,badge:b})}
+window.addEventListener('hashchange',route);
+(async()=>{paintScope();cats=(await api('/api/categories')).categories;await loadMe();route()})();
+</script>
+</body></html>
