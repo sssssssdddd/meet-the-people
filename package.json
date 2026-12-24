@@ -1,0 +1,1 @@
+{"description":"Meet the People - purpose-based people meeting platform. Main target: Business, Startup, Product Idea.","engines":{"node":">=18"},"main":"server.js","name":"meet-the-people","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"version":"1.0.0"}

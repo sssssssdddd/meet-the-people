@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: meet-the-people
+    runtime: node
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: node server.js
+    envVars:
+      - key: ADMIN_USER
+        value: meetboss
+      - key: ADMIN_PASS
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_API_URL
+        value: https://api.deepseek.com/chat/completions
+      - key: AI_MODEL
+        value: deepseek-chat
