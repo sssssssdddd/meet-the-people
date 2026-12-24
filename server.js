@@ -76,7 +76,7 @@ const DEFAULT_EMAIL_TEMPLATES = {
     body: 'Hello {{name}},\n\nYour Meet the People password has been reset. If this was you, login here: {{link}}\nIf this was not you, contact admin from the Contact page right away.\n\n— Meet the People',
   },
 };
-let db = { users: [], chats: [], pitches: [], reports: [], categories: [], sessions: [], announcements: [], contact: [], waitlist: [], visits: [], calls: [], emailTemplates: null, seq: 1 };
+let db = { users: [], chats: [], pitches: [], reports: [], categories: [], sessions: [], announcements: [], contact: [], waitlist: [], visits: [], calls: [], emailTemplates: null, seq: 1, categoryRequests: [], stories: [], battles: [], collaborations: [], settings: null };
 function emailTemplates() {
   if (!db.emailTemplates) db.emailTemplates = JSON.parse(JSON.stringify(DEFAULT_EMAIL_TEMPLATES));
   for (const k of Object.keys(DEFAULT_EMAIL_TEMPLATES)) {
@@ -182,7 +182,7 @@ async function sendVerification(u, req) {
 const isUnverified = u => u && !u.guest && u.emailVerified === false;
 function seedCategories() {
   if (!db.categories.length) db.categories = CATEGORY_SEED.map(([id,name,icon,group,disclaimer,focus]) =>
-    ({ id, name, icon, group, disclaimer: !!disclaimer, focus: !!focus, hidden: false }));
+    ({ id, name, icon, group, disclaimer: !!disclaimer, focus: !!focus, hidden: false, parent: id==='business'?'':(group==='Work & Business'?'business':group==='Education'?'education':group==='Services'?'consultancy':group==='Health & Mind'?'health':group==='Life'?'friends':''), description: name+' — meet seekers and providers, talk live after login, join sessions and share experience.' }));
 }
 function load() {
   try { if (fs.existsSync(DATA_FILE)) db = Object.assign(db, JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'))); } catch (e) { console.error('data load', e.message); }
@@ -190,17 +190,17 @@ function load() {
   if (!Array.isArray(db.visits)) db.visits = [];
   if (!Array.isArray(db.calls)) db.calls = [];
   emailTemplates();
+  ['categoryRequests','stories','battles','collaborations'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+  if(!db.settings)db.settings={photoUpload:true,registrationFields:['name','phone','email','password','accountType','intent','categories','photo','district'],loginFields:['who','password']};
   // Legacy registered users (created before email verification existed) stay verified.
   db.users.forEach(u => { if (!u.guest && u.emailVerified === undefined) u.emailVerified = true; });
-  seedCategories();
+  seedCategories(); seedDemo();
 }
 let saveTimer = null;
 function save() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => { try { fs.writeFileSync(DATA_FILE, JSON.stringify(db)); } catch (e) { console.error('save', e.message); } }, 200);
 }
-load();
-
 const id = p => p + '_' + crypto.randomBytes(6).toString('hex');
 const now = () => Date.now();
 const hash = (pw, salt) => crypto.scryptSync(String(pw), salt, 32).toString('hex');
@@ -213,7 +213,7 @@ function makeUser(fields) {
     favorites: [], blocked: [], notifications: [], lastSeen: now(), createdAt: now(),
     callOn: false, gender: '', emailVerified: false, verifyCode: '', verifyToken: '', verifyExpires: 0, verifySentAt: 0,
     alias: 'Person#' + Math.floor(1000 + Math.random() * 9000),
-    source: 'Direct', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '',
+    source: 'Direct', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '', accountType:'seeker', intent:'learn', photo:'', district:'', points:0, streak:0, lastActiveDay:'', referralCode:'MTP'+Math.random().toString(36).slice(2,8).toUpperCase(), referredBy:'', quickQuestions:['What are you working on?','How can I help you?','What is your biggest challenge?'], demo:false,
   }, fields);
 }
 const byId = uid => db.users.find(u => u.id === uid);
@@ -223,10 +223,12 @@ function publicUser(u, viewer) {
   return { id: u.id, name: u.guest ? 'Guest' : u.name, guest: u.guest, bio: u.bio, role: u.role,
     skills: u.skills, categories: u.categories, scope: u.scope, helper: u.helper, badge: u.badge,
     acceptHidden: u.acceptHidden, online: online(u), emailVerified: u.guest ? true : !!u.emailVerified,
+    accountType:u.accountType||'seeker', intent:u.intent||'learn', photo:u.photo||'', district:u.district||'', points:u.points||0, streak:u.streak||0, demo:!!u.demo, callOn:!!u.callOn,
     rating: u.ratingCount ? Math.round(u.ratingSum / u.ratingCount * 10) / 10 : null, ratingCount: u.ratingCount,
     favorite: viewer ? viewer.favorites.includes(u.id) : false };
 }
 function notify(u, text, kind) { if (u) { u.notifications.unshift({ id: id('n'), text, kind: kind || 'info', at: now(), read: false }); u.notifications = u.notifications.slice(0, 50); } }
+load();
 // ---- Admin analytics helpers (English dashboard data) ----
 const scopeLabel = s => s === 'GLOBAL' ? 'Global' : 'Bangladesh';
 // Traffic source: where a visitor/user came from (Facebook, YouTube, Google, Direct...)
@@ -434,12 +436,12 @@ function chatView(c, me) {
     partnerHidden: otherHidden, iAmHidden: hiddenForMe,
     reveal: c.reveal, // {from, status}
     messages: c.messages.slice(-200),
-    call: c.call || null,
+    call: c.call || null, art:c.art||[], typing:c.typing||null,
   };
 }
 function newChat(a, b, category, scope, hidden) {
   const c = { id: id('c'), a, b, category, scope, hidden: !!hidden, revealed: [], reveal: null,
-    messages: [], active: true, createdAt: now(), endedAt: null, call: null, ratedBy: [] };
+    messages: [], active: true, createdAt: now(), endedAt: null, call: null, ratedBy: [], art: [], typing:null };
   db.chats.push(c); save(); return c;
 }
 const dayKey = ts => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ts));
@@ -458,20 +460,47 @@ function activitySeries(days) {
   return out;
 }
 
+
+function award(u,pts){if(!u||u.demo)return;u.points=(u.points||0)+pts;const d=dayKey(now());if(u.lastActiveDay!==d){const y=dayKey(now()-86400000);u.streak=u.lastActiveDay===y?(u.streak||0)+1:1;u.lastActiveDay=d}}
+function seedDemo(){
+ if(db.users.some(u=>u.id==='demo_1'))return;
+ const demoUsers=[
+  ['demo_1','Demo — Arif Rahman','provider','teach','Startup Mentor',['business','cofounder'],['Pitching','F-commerce'],'Dhaka',420,'Demo profile for owner testing. Helps validate startup ideas.'],
+  ['demo_2','Demo — Nusrat Jahan','provider','teach','Product Designer',['product-feedback','business'],['UI/UX','Branding'],'Chattogram',380,'Demo profile. Gives product feedback.'],
+  ['demo_3','Demo — Tanvir Hasan','seeker','learn','Idea Giver',['startup-validation','funding'],['Food business'],'Sylhet',210,'Demo profile. Looking for co-founder.'],
+  ['demo_4','Demo — Farhana Islam','provider','teach','Education Helper',['education','english'],['English','Admission'],'Khulna',340,'Demo profile. Teaches English speaking.'],
+  ['demo_5','Demo — Rakibul Islam','seeker','learn','Student',['coding','education'],['JavaScript'],'Rajshahi',160,'Demo profile. Learning coding.'],
+  ['demo_6','Demo — Sharmin Akter','provider','teach','Business Consultant',['consultancy','marketing'],['Marketing','Sales'],'Dhaka',455,'Demo profile. Marketing consultancy.']];
+ demoUsers.forEach(([id,name,accountType,intent,role,categories,skills,district,points,bio],i)=>{
+  db.users.push(makeUser({id,name,accountType,intent,role,categories,skills,district,points,bio,helper:accountType==='provider',badge:points>350?'Top Contributor':'',demo:true,emailVerified:true,scope:'BD',lastSeen:now()-i*600000,ratingSum:45,ratingCount:10,referralCode:'DEMO'+(i+1)}));});
+ const pitches=[
+  ['demo_p1','demo_1','Demo Pitch: Village Fresh Box','startup-validation','Dhaka families cannot get trusted village vegetables weekly.','Subscription box from verified village farmers.','Urban families','Monthly subscription','Co-founder + feedback',18],
+  ['demo_p2','demo_3','Demo Pitch: Tiffin for Office','business','Office workers waste time finding healthy lunch.','Pre-order home tiffin by area.','Office workers','Per-meal margin','Mentor',12],
+  ['demo_p3','demo_2','Demo Pitch: Skill Swap BD','product-feedback','People want to learn but cannot pay course fees.','Exchange one skill for another.','Students/freelancers','Premium later','Product feedback',9]];
+ pitches.forEach(([id,uid,title,subcategory,problem,solution,market,revenue,need,votes])=>db.pitches.push({id,uid,title,subcategory,problem,solution,market,revenue,need,public:true,at:now(),demo:true,votes,voters:[],anonymous:false,challenge:true}));
+ const base=now(); const day=86400000;
+ db.sessions.push(
+  {id:'demo_s1',title:'Demo: Daily Idea Pitch Night',topic:'1-minute pitch + feedback',mentor:'Demo — Arif Rahman',date:new Date(base+day).toISOString().slice(0,10),time:'21:00',mode:'virtual',venue:'',category:'business',demo:true,joined:[]},
+  {id:'demo_s2',title:'Demo: Mentor Office Hour',topic:'Startup validation questions',mentor:'Demo — Sharmin Akter',date:new Date(base+2*day).toISOString().slice(0,10),time:'20:00',mode:'virtual',venue:'',category:'consultancy',demo:true,joined:[]},
+  {id:'demo_s3',title:'Demo: Dhaka Founders Meet',topic:'Co-founder finding',mentor:'Demo — Nusrat Jahan',date:new Date(base+4*day).toISOString().slice(0,10),time:'17:00',mode:'physical',venue:'Demo venue: Dhanmondi, Dhaka',category:'cofounder',demo:true,joined:[]});
+ db.stories.push({id:'demo_st1',title:'Demo Success Story: First 100 customers',name:'Demo — Tanvir Hasan',text:'Demo story for testing: validated a tiffin idea, found a mentor, reached first customers.',demo:true,at:now()});
+ db.battles.push({id:'demo_b1',title:'Demo Idea Battle',a:'Village Fresh Box',b:'Office Tiffin',votesA:14,votesB:11,voters:{},demo:true,at:now()});
+}
 const queue = []; // {uid, category, scope, hidden, at}
-function tryMatch(me, category, scope, hidden) {
+function tryMatch(me, category, scope, hidden, avoid) {
   for (let i = 0; i < queue.length; i++) {
     const q = queue[i];
     if (q.uid === me.id) continue;
     const other = byId(q.uid);
-    if (!other || !online(other) || other.banned || isUnverified(other)) { queue.splice(i--, 1); continue; }
+    if (!other || other.guest || other.demo || !online(other) || other.banned || isUnverified(other)) { queue.splice(i--, 1); continue; }
     if (q.category !== category || q.scope !== scope) continue;
+    if (avoid && other.id===avoid) continue;
     if (me.blocked.includes(other.id) || other.blocked.includes(me.id)) continue;
     const wantHidden = hidden || q.hidden;
     if (wantHidden && !(me.acceptHidden && other.acceptHidden)) continue;
     queue.splice(i, 1);
     const c = newChat(me.id, other.id, category, scope, wantHidden);
-    notify(other, 'You matched with someone in ' + category, 'match');
+    notify(other, 'You matched with someone in ' + category, 'match'); notify(me,'You matched with someone in '+category,'match'); award(me,5); award(other,5);
     return c;
   }
   if (!queue.find(q => q.uid === me.id)) queue.push({ uid: me.id, category, scope, hidden: !!hidden, at: now() });
@@ -495,7 +524,7 @@ function send(res, code, obj) {
 }
 function readBody(req) {
   return new Promise(resolve => {
-    let s = ''; req.on('data', d => { s += d; if (s.length > 1e6) req.destroy(); });
+    let s = ''; req.on('data', d => { s += d; if (s.length > 3e6) req.destroy(); });
     req.on('end', () => { try { resolve(JSON.parse(s || '{}')); } catch { resolve({}); } });
   });
 }
@@ -539,7 +568,8 @@ const server = http.createServer(async (req, res) => {
     const body = req.method === 'POST' ? await readBody(req) : {};
     const me = auth(req);
     const need = () => { if (!me || me.admin) { send(res, 401, { error: 'login_required' }); return true; } if (me.banned) { send(res, 403, { error: 'banned' }); return true; } return false; };
-    const needVerified = () => { if (need()) return true;
+    const needRegistered = () => { if (need()) return true; if (me.guest) { send(res,403,{error:'login_required',message:'Please login or create an account to chat.'}); return true;} return false; };
+    const needVerified = () => { if (needRegistered()) return true;
       if (isUnverified(me)) { send(res, 403, { error: 'email_not_verified', message: 'Please verify your email first. Check your inbox or resend the verification email.' }); return true; } return false; };
 
     if (p === '/api/health') return send(res, 200, { ok: true, users: db.users.length, chats: db.chats.length, categories: db.categories.length, aiConfigured: !!process.env.AI_API_KEY, smtpConfigured: smtpConfig().configured });
@@ -558,9 +588,10 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: true });
     }
     if (p === '/api/categories') {
-      const counts = {};
+      const counts = {}, liveCounts={};
       db.users.forEach(u => { if (online(u)) u.categories.forEach(c => counts[c] = (counts[c] || 0) + 1); });
-      return send(res, 200, { categories: db.categories.filter(c => !c.hidden).map(c => ({ ...c, online: counts[c.id] || 0 })) });
+      db.chats.filter(c=>c.active).forEach(c=>liveCounts[c.category]=(liveCounts[c.category]||0)+1);
+      return send(res, 200, { categories: db.categories.filter(c => !c.hidden).map(c => ({ ...c, online: counts[c.id] || 0, liveChats:liveCounts[c.id]||0, members:db.users.filter(u=>u.categories.includes(c.id)).length })) });
     }
     if (p === '/api/register' && req.method === 'POST') {
       const name = clean(body.name, 60), phone = clean(body.phone, 20), email = clean(body.email, 80).toLowerCase(), pw = String(body.password || '');
@@ -568,10 +599,12 @@ const server = http.createServer(async (req, res) => {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(res, 400, { error: 'Invalid email.' });
       if (db.users.find(u => !u.guest && (u.email === email || u.phone === phone))) return send(res, 409, { error: 'Phone or email already registered.' });
       const u = makeUser({ name, phone, email, scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
-        categories: Array.isArray(body.categories) ? body.categories.slice(0, 10) : [],
+        categories: Array.isArray(body.categories) ? body.categories.slice(0, 50) : [], accountType:body.accountType==='provider'?'provider':'seeker', intent:['learn','teach','both'].includes(body.intent)?body.intent:'learn', district:clean(body.district,60), photo:(db.settings&&db.settings.photoUpload&&typeof body.photo==='string'&&body.photo.startsWith('data:image/')&&body.photo.length<1500000)?body.photo:'',
         role: clean(body.role, 60), skills: Array.isArray(body.skills) ? body.skills.slice(0, 10).map(s => clean(s, 30)) : [],
         bio: clean(body.bio, 300), helper: !!body.helper, acceptHidden: body.acceptHidden !== false, gender: cleanGender(body.gender), ...sourceFields(body) });
-      u.passHash = hash(pw, u.salt);
+      u.passHash = hash(pw, u.salt); award(u,20);
+      const ref=db.users.find(x=>x.referralCode&&x.referralCode===clean(body.referral,20).toUpperCase());
+      if(ref&&ref.id!==u.id){u.referredBy=ref.id;award(ref,50);award(u,30);notify(ref,'Referral reward: +50 points','reward')}
       issueVerification(u);
       db.users.push(u); save();
       const mail = await sendVerification(u, req).catch(e => ({ sent: false, smtpConfigured: smtpConfig().configured, reason: e.message }));
@@ -610,7 +643,7 @@ const server = http.createServer(async (req, res) => {
       const u = db.users.find(x => !x.guest && (x.email === who || x.phone === body.who || x.name.toLowerCase() === who));
       if (!u || hash(body.password || '', u.salt) !== u.passHash) return send(res, 401, { error: 'Wrong login or password.' });
       if (u.banned) return send(res, 403, { error: 'banned' });
-      u.lastSeen = now(); save();
+      u.lastSeen = now(); award(u,5); save();
       const t = id('t'); tokens.set(t, u.id);
       return send(res, 200, { token: t, me: publicUser(u, u), emailVerified: !!u.emailVerified });
     }
@@ -629,16 +662,21 @@ const server = http.createServer(async (req, res) => {
       sendTemplatedEmail('passwordReset', u, { link: appBase(req) + '/#/login' }).catch(() => {});
       return send(res, 200, { ok: true });
     }
-    if (p === '/api/me') { if (need()) return; return send(res, 200, { me: { ...publicUser(me, me), email: me.guest ? '' : me.email, emailVerified: me.guest ? true : !!me.emailVerified, favorites: me.favorites, acceptHidden: me.acceptHidden, callOn: me.callOn, gender: me.gender || '', notifications: me.notifications, blocked: me.blocked } }); }
+    if (p === '/api/me') { if (need()) return; return send(res, 200, { me: { ...publicUser(me, me), email: me.guest ? '' : me.email, emailVerified: me.guest ? true : !!me.emailVerified, favorites: me.favorites, acceptHidden: me.acceptHidden, callOn: me.callOn, gender: me.gender || '', notifications: me.notifications, blocked: me.blocked, accountType:me.accountType,intent:me.intent,photo:me.photo,district:me.district,points:me.points,streak:me.streak,referralCode:me.referralCode,quickQuestions:me.quickQuestions||[] } }); }
     if (p === '/api/profile' && req.method === 'POST') {
       if (need()) return;
       if (body.name !== undefined && !me.guest) me.name = clean(body.name, 60) || me.name;
       me.bio = clean(body.bio, 300); me.role = clean(body.role, 60);
       me.skills = Array.isArray(body.skills) ? body.skills.slice(0, 10).map(s => clean(s, 30)) : me.skills;
-      me.categories = Array.isArray(body.categories) ? body.categories.slice(0, 10) : me.categories;
+      me.categories = Array.isArray(body.categories) ? body.categories.slice(0, 50) : me.categories;
       me.helper = !!body.helper; me.acceptHidden = body.acceptHidden !== false;
       me.scope = body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD'; me.callOn = !!body.callOn;
       if (body.gender !== undefined) me.gender = cleanGender(body.gender);
+      if(body.accountType)me.accountType=body.accountType==='provider'?'provider':'seeker';
+      if(body.intent)me.intent=['learn','teach','both'].includes(body.intent)?body.intent:me.intent;
+      if(body.district!==undefined)me.district=clean(body.district,60);
+      if(body.photo!==undefined&&db.settings.photoUpload)me.photo=(typeof body.photo==='string'&&body.photo.startsWith('data:image/')&&body.photo.length<1500000)?body.photo:'';
+      if(Array.isArray(body.quickQuestions))me.quickQuestions=body.quickQuestions.slice(0,4).map(x=>clean(x,120)).filter(Boolean);
       save(); return send(res, 200, { me: publicUser(me, me) });
     }
     if (p === '/api/preferences' && req.method === 'POST') {
@@ -657,7 +695,8 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/people') {
       const cat = url.searchParams.get('category') || '', scope = url.searchParams.get('scope') || '';
-      let list = db.users.filter(u => !u.banned && (!cat || u.categories.includes(cat)) && (!scope || u.scope === scope));
+      const type=url.searchParams.get('type')||'', district=(url.searchParams.get('district')||'').toLowerCase(), skill=(url.searchParams.get('skill')||'').toLowerCase();
+      let list = db.users.filter(u => !u.banned && !u.guest && (!cat || u.categories.includes(cat)) && (!scope || u.scope === scope) && (!type||u.accountType===type) && (!district||(u.district||'').toLowerCase().includes(district)) && (!skill||(u.skills||[]).join(' ').toLowerCase().includes(skill)));
       list.sort((a, b) => (online(b) - online(a)) || (b.helper - a.helper));
       return send(res, 200, { people: list.slice(0, 100).map(u => publicUser(u, me && !me.admin ? me : null)) });
     }
@@ -680,7 +719,7 @@ const server = http.createServer(async (req, res) => {
         }
         return now() - w.at < 7 * 24 * 3600 * 1000;
       });
-      const c = tryMatch(me, category, scope, !!body.hidden);
+      const c = tryMatch(me, category, scope, !!body.hidden, clean(body.avoid,60));
       if (c) return send(res, 200, { chat: chatView(c, me) });
       return send(res, 200, { waiting: true, queue: queue.filter(q => q.category === category && q.scope === scope).length });
     }
@@ -693,6 +732,8 @@ const server = http.createServer(async (req, res) => {
       if (needVerified()) return;
       const other = byId(body.to);
       if (!other || other.id === me.id) return send(res, 404, { error: 'User not found.' });
+      if (other.demo) return send(res, 403, { error: 'Demo profile for testing — real people will appear here.' });
+      if (other.guest) return send(res, 403, { error: 'This person must login first.' });
       if (isUnverified(other)) return send(res, 403, { error: 'This person has not verified their email yet.' });
       if (me.blocked.includes(other.id) || other.blocked.includes(me.id)) return send(res, 403, { error: 'Blocked.' });
       const hidden = !!body.hidden;
@@ -703,12 +744,12 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { chat: chatView(c, me) });
     }
     if (p === '/api/my-chats') {
-      if (need()) return;
+      if (needRegistered()) return;
       const list = db.chats.filter(c => c.a === me.id || c.b === me.id).sort((a, b) => b.createdAt - a.createdAt);
       return send(res, 200, { chats: list.map(c => ({ ...chatView(c, me), messages: c.messages.slice(-1) })) });
     }
     if (p === '/api/chat') {
-      if (need()) return;
+      if (needRegistered()) return;
       const c = db.chats.find(x => x.id === url.searchParams.get('id') && (x.a === me.id || x.b === me.id));
       if (!c) return send(res, 404, { error: 'chat not found' });
       return send(res, 200, { chat: chatView(c, me) });
@@ -723,7 +764,7 @@ const server = http.createServer(async (req, res) => {
       c.messages.push({ id: id('m'), from: me.id, text, at: now(), flag });
       const other = byId(c.a === me.id ? c.b : c.a);
       if (flag) db.reports.push({ id: id('r'), chatId: c.id, from: 'auto', against: me.id, reason: 'Possible scam keyword', detail: text.slice(0, 200), at: now(), status: 'open' });
-      save();
+      award(me,1); if(other&&!online(other))notify(other,'New message in '+c.category,'message'); save();
       return send(res, 200, { chat: chatView(c, me) });
     }
     if (p === '/api/chat-end' && req.method === 'POST') {
@@ -757,37 +798,37 @@ const server = http.createServer(async (req, res) => {
       save(); return send(res, 200, { chat: chatView(c, me) });
     }
     if (p === '/api/favorite' && req.method === 'POST') {
-      if (need()) return;
+      if (needRegistered()) return;
       const i = me.favorites.indexOf(body.userId);
       if (i >= 0) me.favorites.splice(i, 1); else me.favorites.push(body.userId);
       save(); return send(res, 200, { favorites: me.favorites });
     }
     if (p === '/api/favorites') {
-      if (need()) return;
+      if (needRegistered()) return;
       return send(res, 200, { people: me.favorites.map(x => publicUser(byId(x), me)).filter(Boolean) });
     }
     if (p === '/api/block' && req.method === 'POST') {
-      if (need()) return;
+      if (needRegistered()) return;
       if (!me.blocked.includes(body.userId)) me.blocked.push(body.userId);
       db.chats.forEach(c => { if ((c.a === me.id && c.b === body.userId) || (c.b === me.id && c.a === body.userId)) { c.active = false; c.endedAt = now(); } });
       save(); return send(res, 200, { ok: true });
     }
     if (p === '/api/report' && req.method === 'POST') {
-      if (need()) return;
+      if (needRegistered()) return;
       db.reports.push({ id: id('r'), chatId: body.chatId || '', from: me.id, against: body.against || '', reason: clean(body.reason, 80), detail: clean(body.detail, 500), at: now(), status: 'open' });
       save(); return send(res, 200, { ok: true });
     }
     if (p === '/api/pitches') {
-      return send(res, 200, { pitches: db.pitches.filter(x => x.public).slice(-100).reverse().map(x => ({ ...x, owner: publicUser(byId(x.uid), me && !me.admin ? me : null) })) });
+      return send(res, 200, { pitches: db.pitches.filter(x => x.public).slice(-100).reverse().map(x => ({ ...x, owner: x.anonymous?{id:'anonymous',name:'Anonymous (idea test)'}:publicUser(byId(x.uid), me && !me.admin ? me : null) })) });
     }
     if (p === '/api/pitch' && req.method === 'POST') {
       if (need()) return;
       if (me.guest) return send(res, 403, { error: 'Register to create a pitch card.' });
       const pitch = { id: id('p'), uid: me.id, title: clean(body.title, 100), subcategory: clean(body.subcategory, 40),
         problem: clean(body.problem, 500), solution: clean(body.solution, 500), market: clean(body.market, 300),
-        revenue: clean(body.revenue, 300), need: clean(body.need, 300), public: body.public !== false, at: now() };
+        revenue: clean(body.revenue, 300), need: clean(body.need, 300), public: body.public !== false, at: now(), votes:0,voters:[],anonymous:!!body.anonymous,challenge:!!body.challenge,demo:false };
       if (!pitch.title || !pitch.problem || !pitch.solution) return send(res, 400, { error: 'Title, problem and solution are required.' });
-      db.pitches.push(pitch); save();
+      db.pitches.push(pitch); award(me,15); save();
       return send(res, 200, { pitch });
     }
     if (p === '/api/my-pitches') { if (need()) return; return send(res, 200, { pitches: db.pitches.filter(x => x.uid === me.id).reverse() }); }
@@ -807,6 +848,22 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/notifications') { if (need()) return; return send(res, 200, { notifications: me.notifications }); }
     if (p === '/api/notifications-read' && req.method === 'POST') { if (need()) return; me.notifications.forEach(n => n.read = true); save(); return send(res, 200, { ok: true }); }
+    if (p === '/api/collaborations') {
+      return send(res, 200, { partners: (db.collaborations||[]).filter(x=>x.status==='approved')
+        .map(x=>({company:x.company,type:x.type,website:x.website,logoUrl:x.logoUrl,detail:x.detail,approvedAt:x.approvedAt})) });
+    }
+    if (p === '/api/collaboration' && req.method === 'POST') {
+      const types=['people-hunt','skill-hunt','skill-sharing','other'];
+      const item={id:id('co'),company:clean(body.company,80),contactName:clean(body.contactName,60),
+        email:clean(body.email,80).toLowerCase(),phone:clean(body.phone,30),
+        type:types.includes(body.type)?body.type:'other',website:clean(body.website,200),
+        logoUrl:clean(body.logoUrl,300),detail:clean(body.detail,1500),status:'pending',at:now()};
+      if(!item.company||!item.contactName||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(item.email)||item.detail.length<40)
+        return send(res,400,{error:'Company, contact name, valid email and detail (40+ characters) are required.'});
+      db.collaborations.push(item); save();
+      return send(res,200,{ok:true,request:{id:item.id,status:item.status},
+        message:'Collaboration request sent for admin approval. Your logo appears above the footer after approval.'});
+    }
     if (p === '/api/contact' && req.method === 'POST') {
       db.contact.push({ id: id('ct'), name: clean(body.name, 60), email: clean(body.email, 80), message: clean(body.message, 1000), at: now() });
       save(); return send(res, 200, { ok: true });
@@ -823,11 +880,13 @@ const server = http.createServer(async (req, res) => {
     }
     // WebRTC signaling (poll-based, STUN only — same known limit as BD Stranger)
     if (p === '/api/call' && req.method === 'POST') {
-      if (need()) return;
+      if (needVerified()) return;
       const c = db.chats.find(x => x.id === body.chatId && (x.a === me.id || x.b === me.id));
       if (!c) return send(res, 404, { error: 'chat not found' });
       if (!Array.isArray(db.calls)) db.calls = [];
       if (body.action === 'start') {
+        const other=byId(c.a===me.id?c.b:c.a);
+        if(!me.callOn||!other||!other.callOn) return send(res,403,{error:'Both people must turn Calls ON in profile.'});
         const type = body.type === 'video' ? 'video' : 'audio';
         const ev = { id: id('call'), chatId: c.id, category: c.category, scope: c.scope, type,
           from: me.id, to: c.a === me.id ? c.b : c.a, status: 'ringing',
@@ -846,6 +905,40 @@ const server = http.createServer(async (req, res) => {
       }
       save(); return send(res, 200, { call: c.call });
     }
+
+    if (p === '/api/settings') return send(res,200,{settings:db.settings});
+    if (p === '/api/discover') {
+      const realActivity=db.chats.slice(-10).reverse().map(c=>({text:'A live talk in '+categoryName(c.category),at:c.createdAt,demo:false}));
+      const demoActivity=[{text:'Demo: A founder pitched in Business',at:now()-3600000,demo:true},{text:'Demo: A mentor joined Mentor Office Hour',at:now()-7200000,demo:true}];
+      const leaderboard=db.users.filter(u=>!u.guest).sort((a,b)=>(b.points||0)-(a.points||0)).slice(0,10).map(u=>publicUser(u,me&&!me.admin?me:null));
+      const best=db.pitches.filter(x=>x.public).sort((a,b)=>(b.votes||0)-(a.votes||0))[0]||null;
+      return send(res,200,{activity:[...realActivity,...demoActivity].slice(0,12),trending:topTopics(8),bestPitch:best?{...best,owner:best.anonymous?{name:'Anonymous'}:publicUser(byId(best.uid),null)}:null,
+        leaderboard,stories:db.stories.slice().reverse(),battles:db.battles.slice().reverse(),sessions:db.sessions.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))),
+        live:{online:db.users.filter(u=>online(u)&&!u.demo).length,liveChats:db.chats.filter(c=>c.active).length}});
+    }
+    if (p === '/api/sessions') return send(res,200,{sessions:db.sessions.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))});
+    if (p === '/api/session-join' && req.method==='POST'){if(needRegistered())return;const s=db.sessions.find(x=>x.id===body.id);if(!s)return send(res,404,{error:'session not found'});s.joined=s.joined||[];if(!s.joined.includes(me.id)){s.joined.push(me.id);award(me,10);notify(me,'Joined session: '+s.title,'session')}save();return send(res,200,{ok:true,session:s})}
+    if (p === '/api/pitch-vote' && req.method==='POST'){if(needRegistered())return;const x=db.pitches.find(y=>y.id===body.id);if(!x)return send(res,404,{error:'pitch not found'});x.voters=x.voters||[];if(!x.voters.includes(me.id)){x.voters.push(me.id);x.votes=(x.votes||0)+1;award(me,2)}save();return send(res,200,{ok:true,votes:x.votes})}
+    if (p === '/api/battle-vote' && req.method==='POST'){if(needRegistered())return;const x=db.battles.find(y=>y.id===body.id);if(!x)return send(res,404,{error:'battle not found'});x.voters=x.voters||{};if(!x.voters[me.id]){x.voters[me.id]=body.side;if(body.side==='a')x.votesA++;else x.votesB++;award(me,2)}save();return send(res,200,{ok:true,battle:x})}
+    if (p === '/api/category-request' && req.method==='POST'){if(needRegistered())return;
+      const name=clean(body.name,60),detail=clean(body.detail,2000);
+      if(!name||detail.length<80)return send(res,400,{error:'Write the category in detail (at least 80 characters) before creating it.'});
+      const r={id:id('cr'),uid:me.id,name,detail,skill:clean(body.skill,80),group:clean(body.group,40)||'More',status:'pending',at:now()};
+      db.categoryRequests.push(r); if(r.skill&&!me.skills.includes(r.skill))me.skills.push(r.skill); save();return send(res,200,{ok:true,request:r,message:'Sent for admin approval.'})}
+    if (p === '/api/my-category-requests'){if(needRegistered())return;return send(res,200,{requests:db.categoryRequests.filter(x=>x.uid===me.id).reverse()})}
+    if (p === '/api/next' && req.method==='POST'){if(needVerified())return;const c=db.chats.find(x=>x.id===body.chatId&&(x.a===me.id||x.b===me.id));let avoid='';
+      if(c){avoid=c.a===me.id?c.b:c.a;c.active=false;c.endedAt=now();notify(byId(avoid),'Your partner moved to Next. You are searching again.','match')}
+      const category=clean(body.category,40)||(c?c.category:'business'),scope=body.scope==='GLOBAL'?'GLOBAL':'BD';
+      const n=tryMatch(me,category,scope,!!body.hidden,avoid);save();
+      return send(res,200,n?{chat:chatView(n,me)}:{waiting:true,avoid})}
+    if (p === '/api/typing' && req.method==='POST'){if(needRegistered())return;const c=db.chats.find(x=>x.id===body.chatId&&(x.a===me.id||x.b===me.id));if(c)c.typing={uid:me.id,at:now()};return send(res,200,{ok:true})}
+    if (p === '/api/art' && req.method==='POST'){if(needRegistered())return;const c=db.chats.find(x=>x.id===body.chatId&&(x.a===me.id||x.b===me.id));if(!c||!c.active)return send(res,404,{error:'chat ended'});
+      c.art=c.art||[];if(body.clear)c.art=[];else if(Array.isArray(body.stroke))c.art.push({from:me.id,color:clean(body.color,20)||'#ffffff',size:Math.min(12,Math.max(1,Number(body.size)||3)),points:body.stroke.slice(0,200)});c.art=c.art.slice(-300);save();return send(res,200,{chat:chatView(c,me)})}
+    if (p === '/api/suggestions'){const type=url.searchParams.get('type')||'cofounder';
+      let list=db.users.filter(u=>!u.guest&&!u.banned&&(!me||me.admin||u.id!==me.id));
+      if(type==='cofounder')list=list.filter(u=>u.categories.includes('cofounder')||u.categories.includes('business'));
+      if(type==='skill')list=list.filter(u=>u.accountType==='provider');
+      return send(res,200,{people:list.slice(0,50).map(u=>publicUser(u,me&&!me.admin?me:null))})}
     // ---- Admin ----
     if (p === '/api/admin/login' && req.method === 'POST') {
       if (body.user === ADMIN_USER && body.password === ADMIN_PASS) {
@@ -944,9 +1037,11 @@ const server = http.createServer(async (req, res) => {
         return send(res, 200, { user: adminUserView(u), chats,
           pitches: db.pitches.filter(x => x.uid === u.id).reverse() });
       }
+      if (p === '/api/admin/settings') return send(res,200,{settings:db.settings,categoryRequests:db.categoryRequests.slice().reverse()});
       if (p === '/api/admin/reports') return send(res, 200, { reports: db.reports.slice().reverse() });
       if (p === '/api/admin/categories') return send(res, 200, { categories: db.categories });
       if (p === '/api/admin/contact') return send(res, 200, { contact: db.contact.slice().reverse() });
+      if (p === '/api/admin/collaborations') return send(res, 200, { collaborations: (db.collaborations||[]).slice().reverse() });
       if (p === '/api/admin/email-settings') {
         const cfg = smtpConfig();
         return send(res, 200, {
@@ -1028,6 +1123,15 @@ const server = http.createServer(async (req, res) => {
             const mail = await sendVerification(u, req).catch(e => ({ sent: false, reason: e.message }));
             return send(res, 200, { ok: true, sent: !!mail.sent, smtpConfigured: smtpConfig().configured,
               code: u.verifyCode, link: verifyLink(u, req) }); } }
+        if (body.action === 'settings') { db.settings.photoUpload=!!body.photoUpload;
+          if(Array.isArray(body.registrationFields))db.settings.registrationFields=body.registrationFields.slice(0,20).map(x=>clean(x,40));
+          if(Array.isArray(body.loginFields))db.settings.loginFields=body.loginFields.slice(0,10).map(x=>clean(x,40)); }
+        if (body.action === 'category-request-approve') { const r=db.categoryRequests.find(x=>x.id===body.requestId);
+          if(r&&r.status==='pending'){r.status='approved';db.categories.push({id:r.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+Math.random().toString(36).slice(2,5),name:r.name,icon:'✨',group:r.group||'More',disclaimer:false,focus:false,hidden:false,parent:'',description:r.detail});notify(byId(r.uid),'Your category was approved: '+r.name,'info')} }
+        if (body.action === 'category-request-reject') { const r=db.categoryRequests.find(x=>x.id===body.requestId); if(r)r.status='rejected'; }
+        if (body.action === 'collaboration-approve') { const r=(db.collaborations||[]).find(x=>x.id===body.requestId);
+          if(r){r.status='approved';r.approvedAt=now();} }
+        if (body.action === 'collaboration-reject') { const r=(db.collaborations||[]).find(x=>x.id===body.requestId); if(r)r.status='rejected'; }
         if (body.action === 'category-hide') { const c = db.categories.find(x => x.id === body.categoryId); if (c) c.hidden = !c.hidden; }
         save(); return send(res, 200, { ok: true });
       }

@@ -90,9 +90,13 @@ async function api(path, body, token) {
     // pitch card
     r = await api('/api/pitch', { title: 'Dry food online', subcategory: 'ecommerce', problem: 'Pure dry food hard to find', solution: 'Online shop', market: 'Dhaka families', revenue: 'Product margin', need: 'Feedback' }, a.j.token);
     ok('pitch card created', !!r.j.pitch);
-    r = await api('/api/pitches'); ok('pitch listed public', r.j.pitches.length === 1);
+    r = await api('/api/pitches'); ok('pitch listed public + demo pitches', r.j.pitches.length >= 4 && r.j.pitches.some(x=>x.demo));
     // hidden talk: guest C requests hidden from B
-    const c = await api('/api/guest', { scope: 'BD' }); ok('guest entry', !!c.j.token);
+    const g = await api('/api/guest', { scope: 'BD' }); ok('guest entry browse only', !!g.j.token);
+    r = await api('/api/request-talk', { to: b.j.me.id, hidden: true, category: 'business' }, g.j.token);
+    ok('guest cannot chat login required', r.status === 403);
+    const c = await api('/api/register', { name:'Chotu', phone:'01922222222', email:'chotu@test.bd', password:'secret9', categories:['business'], accountType:'seeker', intent:'learn', district:'Dhaka' });
+    await api('/api/admin/action', { action:'verify-user', userId:c.j.me.id }, (await api('/api/admin/login',{user:'meetboss',password:'meetboss123'})).j.token);
     r = await api('/api/request-talk', { to: b.j.me.id, hidden: true, category: 'business' }, c.j.token);
     ok('hidden chat created', !!r.j.chat && r.j.chat.hidden === true);
     const hid = r.j.chat.id;
@@ -166,7 +170,7 @@ async function api(path, body, token) {
     ok('admin reset password via action', r.j.ok === true && r.j.temporaryPassword === 'newpass123');
     r = await api('/api/login', { who: 'karim@test.bd', password: 'newpass123' });
     ok('admin-set password logs in', !!r.j.token);
-    r = await api('/api/admin/reset-password', { userId: c.j.me.id }, at);
+    r = await api('/api/admin/reset-password', { userId: g.j.me.id }, at);
     ok('guest password reset rejected', r.status === 400);
     r = await api('/api/visit', { path: '#/', scope: 'BD', referrer: '' }, a.j.token);
     ok('visit tracking', r.j.ok === true);
@@ -209,6 +213,7 @@ async function api(path, body, token) {
     await api('/api/profile', { name: 'Rahim', gender: 'male', role: 'Idea Giver', categories: ['business'], scope: 'BD' }, a.j.token);
     const bLogin = await api('/api/login', { who: 'karim@test.bd', password: 'newpass123' });
     await api('/api/profile', { gender: 'female', categories: ['business'], scope: 'BD' }, bLogin.j.token);
+    await api('/api/preferences',{callOn:true},a.j.token); await api('/api/preferences',{callOn:true},bLogin.j.token);
     r = await api('/api/call', { chatId, action: 'start', type: 'voice', offer: null }, a.j.token);
     ok('audio call start tracked', r.j.call && r.j.call.type === 'voice');
     await api('/api/call', { chatId, action: 'accept', answer: null }, bLogin.j.token);
@@ -238,6 +243,34 @@ async function api(path, body, token) {
     ok('overview includes trafficSources', Array.isArray(r.j.trafficSources) && r.j.trafficSources.length >= 4);
     r = await api('/api/admin/overview', null, at);
     ok('admin overview smtp+pending counts', r.j.smtpConfigured === true && r.j.pendingVerification === 0);
+
+    // FEATURE-IDEAS: discover/demo/seeker-provider/category request/art/next/settings
+    r = await api('/api/discover'); ok('discover demo feed leaderboard sessions', r.j.activity.some(x=>x.demo) && r.j.leaderboard.length>=3 && r.j.sessions.length>=3 && !!r.j.bestPitch);
+    r = await api('/api/people?scope=BD&type=provider'); ok('provider filter demo labelled', r.j.people.length>=1 && r.j.people.every(x=>x.accountType==='provider'));
+    r = await api('/api/category-request',{name:'Short',detail:'too short'},a.j.token); ok('category detail required',r.status===400);
+    r = await api('/api/category-request',{name:'Home Chefs',skill:'Cooking',group:'Life',detail:'Home chefs and food lovers meet to exchange recipes, tiffin ideas, hygiene tips and small food business feedback in every district.'},a.j.token);
+    ok('category request pending',r.j.ok&&r.j.request.status==='pending');
+    const reqId=r.j.request.id;
+    r = await api('/api/admin/action',{action:'category-request-approve',requestId:reqId},at); ok('admin approves category',r.j.ok);
+    r = await api('/api/categories'); ok('approved category listed whole-page data',r.j.categories.some(x=>x.name==='Home Chefs')&&r.j.categories[0].description);
+    r = await api('/api/art',{chatId:hid,stroke:[[1,1],[20,20]],color:'#111111',size:3},c.j.token); ok('art shared in chat',r.j.chat.art.length>=1);
+    r = await api('/api/typing',{chatId:hid},c.j.token); ok('typing ping',r.j.ok);
+    r = await api('/api/pitch-vote',{id:'demo_p1'},a.j.token); ok('pitch vote',r.j.votes>=19);
+    r = await api('/api/battle-vote',{id:'demo_b1',side:'a'},a.j.token); ok('idea battle vote',r.j.ok);
+    r = await api('/api/session-join',{id:'demo_s1'},a.j.token); ok('session join points',r.j.ok);
+    r = await api('/api/admin/settings',null,at); ok('admin site settings',r.j.settings.photoUpload===true&&r.j.categoryRequests.length>=1);
+    r = await api('/api/collaboration',{company:'Bad',contactName:'X',email:'bad',type:'skill-hunt',detail:'short'});
+    ok('collaboration validation',r.status===400);
+    r = await api('/api/collaboration',{company:'Acme BD',contactName:'Nabil',email:'nabil@acme.test',type:'skill-hunt',website:'https://acme.test',logoUrl:'https://acme.test/logo.png',detail:'We want to hunt skilled video editors and share production skills through monthly sessions.'});
+    ok('collaboration request pending',r.j.ok&&r.j.request.status==='pending');
+    const coId=r.j.request.id;
+    r = await api('/api/collaborations'); ok('pending partner not public',!r.j.partners.some(x=>x.company==='Acme BD'));
+    r = await api('/api/admin/collaborations',null,at); ok('admin sees collaboration',r.j.collaborations.some(x=>x.id===coId&&x.email==='nabil@acme.test'));
+    r = await api('/api/admin/action',{action:'collaboration-approve',requestId:coId},at); ok('admin approves collaboration',r.j.ok);
+    r = await api('/api/collaborations'); ok('approved partner public no email',r.j.partners.some(x=>x.company==='Acme BD'&&x.logoUrl.includes('logo.png'))&&!JSON.stringify(r.j).includes('nabil@acme.test'));
+    r = await fetch(BASE+'/'); const collabHtml=await r.text();
+    ok('collaborate page + demo logo carousel above footer',collabHtml.includes('Company Collaboration')&&collabHtml.includes('DEMO LOGO')&&collabHtml.indexOf('partnerbox')<collabHtml.indexOf('<footer'));
+    r = await api('/api/next',{chatId,category:'business',scope:'BD'},a.j.token); ok('next ends and searches',r.j.waiting===true||!!r.j.chat);
   } finally { srv.kill(); smtpServer.close(); }
   // No-SMTP instance: register still works, admin sees link/code, note shown
   try { fs.unlinkSync(__dirname + '/test-data2.json'); } catch {}
