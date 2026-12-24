@@ -315,8 +315,9 @@ const server = http.createServer(async (req, res) => {
       const file = p === '/' ? 'index.html' : p.slice(1);
       const fp = path.join(__dirname, 'public', file);
       if (file && !file.includes('..') && fs.existsSync(fp) && fs.statSync(fp).isFile()) {
-        const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.xml': 'application/xml' };
-        res.writeHead(200, { 'Content-Type': (types[path.extname(fp)] || 'application/octet-stream') + '; charset=utf-8' });
+        const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.xml': 'application/xml' };
+        const ct = types[path.extname(fp)] || 'application/octet-stream';
+        res.writeHead(200, { 'Content-Type': ct.startsWith('image/') ? ct : ct + '; charset=utf-8' });
         return res.end(fs.readFileSync(fp));
       }
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
