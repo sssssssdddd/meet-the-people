@@ -737,6 +737,91 @@ body:not(.adminmode) .hicons a:hover,body:not(.adminmode) .iconbtn:hover{backgro
 @media(max-width:900px){.megagrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dropdown.mega{left:50%;transform:translateX(-50%)}}
 @media(max-width:760px){.dropdown.mega{width:100%;max-height:60vh;left:0;transform:none}.megagrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.hicons a,.iconbtn{width:34px;height:34px;border-radius:10px}.hicons svg{width:17px;height:17px}}
 @media(max-width:420px){.megagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dropdown.mega a{font-size:12.5px;padding:5px 6px}}
+
+/* ===== 25 Dec owner fixes: search / hover / clickable detail / live / marketplace ===== */
+body:not(.adminmode) .hsearch{flex:1 1 300px;max-width:520px;display:flex;align-items:center;gap:8px;background:linear-gradient(#1B0F33,#1B0F33) padding-box,linear-gradient(90deg,#5B2EA6,#E85D4A) border-box;border:1.5px solid transparent;border-radius:999px;padding:5px 6px 5px 18px;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);transition:.2s}
+body:not(.adminmode) .hsearch:focus-within{box-shadow:0 0 0 4px rgba(232,93,74,.22),0 10px 28px rgba(0,0,0,.4);transform:translateY(-1px)}
+body:not(.adminmode) .hsearch input{flex:1;min-width:0;border:0!important;background:transparent!important;color:#F5EFFC;font-size:14.5px;padding:8px 2px}
+body:not(.adminmode) .hsearch input::placeholder{color:#9B87BC}
+body:not(.adminmode) .hsearch button{width:38px;height:38px;border-radius:50%;border:0;flex:none;cursor:pointer;background:linear-gradient(135deg,#E85D4A,#AC3224);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(232,93,74,.45);transition:.15s}
+body:not(.adminmode) .hsearch button:hover{transform:scale(1.07)}
+/* hover menus: no gap, bridge so mouse can travel into submenu (PC); tap still toggles */
+.navitem{padding-bottom:12px;margin-bottom:-12px}
+body:not(.adminmode) .dropdown{top:calc(100% - 2px)}
+body:not(.adminmode) .iconwrap{padding-bottom:10px;margin-bottom:-10px}
+body:not(.adminmode) .icondrop{top:calc(100% - 2px)}
+@media(hover:hover) and (min-width:761px){
+ .navitem:hover .dropdown,.iconwrap:hover .icondrop{display:block;animation:dropin .16s ease}
+ .navbtn:hover{color:#FF9A8A}
+}
+@keyframes dropin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dropdown.mega{animation:none}
+@media(hover:hover) and (min-width:761px){.navitem:hover .dropdown.mega{animation:dropin2 .16s ease}}
+@keyframes dropin2{from{opacity:0}to{opacity:1}}
+/* country flag only, no name */
+.worldbadge{width:22px;height:22px;font-size:15px;right:-7px;bottom:-7px;background:#241640}
+.worldlabel{display:none!important}
+/* every block clickable -> detail */
+.card.clickable,div.card[data-detail]{cursor:pointer}
+body:not(.adminmode) .card.clickable:hover,body:not(.adminmode) div.card[data-detail]:hover{border-color:#E85D4A;transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.card .cardimg{transition:.25s}
+.card.clickable:hover .cardimg,div.card[data-detail]:hover .cardimg{transform:scale(1.02)}
+.purpose-feature{cursor:pointer}
+.purpose-feature:hover{border-color:#E85D4A}
+.viewdetail{display:inline-block;margin-top:10px;font-weight:700;color:#FF9A8A;font-size:13.5px}
+/* pitch cards redesign */
+.pitchgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.pitchcard{padding:0!important;overflow:hidden;display:flex;flex-direction:column}
+.pitchcard .cardimg{height:170px;margin:0;border-radius:0}
+.pitchcard .pcbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pitchcard h3{margin:0;font-size:19px;line-height:1.3}
+.pitchcard .pcrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pitchcard .pcmeta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.votepill{background:#2A1A47;border:1px solid #3B2763;border-radius:999px;padding:4px 12px;font-weight:700;color:#FFB3A6}
+.bestpitch{display:grid;grid-template-columns:1.15fr 1fr;gap:0;padding:0!important;overflow:hidden;border-color:#E85D4A!important;background:linear-gradient(135deg,#2A1A47,#1E1233)}
+.bestpitch img{width:100%;height:100%;min-height:260px;object-fit:cover}
+.bestpitch .bpbody{padding:26px}
+.bestpitch h3{font-size:26px;line-height:1.25;margin:8px 0}
+@media(max-width:760px){.bestpitch{grid-template-columns:1fr}.bestpitch img{min-height:190px}}
+/* live activity redesign */
+.livewrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px}
+@media(max-width:900px){.livewrap{grid-template-columns:1fr}}
+.livehero{background:linear-gradient(135deg,#432874,#1E1233 70%);border:1px solid #5B2EA6;border-radius:18px;padding:22px}
+.livestats{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.livestat{background:rgba(255,255,255,.06);border:1px solid #3B2763;border-radius:14px;padding:12px 18px;min-width:110px}
+.livestat b{font-size:26px;display:block;color:#fff}
+.livestat span{color:#BCA9D6;font-size:12.5px}
+.pulsedot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 1.8s infinite;vertical-align:middle}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.actfeed{display:flex;flex-direction:column;gap:0}
+.actitem{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid #3B276355;align-items:flex-start}
+.actitem:last-child{border-bottom:0}
+.actico{width:34px;height:34px;flex:none;border-radius:10px;background:#2A1A47;border:1px solid #3B2763;display:grid;place-items:center}
+.actitem small{color:#9B87BC}
+.trendrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #3B276355}
+.trendrow:last-child{border-bottom:0}
+.leadrow{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid #3B276355;cursor:pointer}
+.leadrow:last-child{border-bottom:0}
+.leadrow:hover b{color:#FF9A8A}
+.rank{width:30px;height:30px;flex:none;border-radius:50%;background:linear-gradient(135deg,#E85D4A,#AC3224);color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+/* marketplace top categories + product cards */
+.topcats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+.topcat{display:flex;align-items:center;gap:8px;background:#241640;border:1px solid #3B2763;color:#EDE4FB;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer;transition:.15s}
+.topcat:hover,.topcat.on{background:linear-gradient(135deg,#E85D4A,#AC3224);border-color:#E85D4A;color:#fff;transform:translateY(-1px)}
+.prodcard{padding:0!important;overflow:hidden;display:flex;flex-direction:column}
+.prodcard .cardimg{height:190px;margin:0;border-radius:0}
+.prodcard .pcbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.prodcard h3{margin:0;font-size:17.5px;line-height:1.35}
+.price{font-size:19px;font-weight:800;color:#FFB3A6}
+/* detail page */
+.detailwrap{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start;margin:28px 0}
+@media(max-width:860px){.detailwrap{grid-template-columns:1fr}}
+.detailimg{width:100%;height:380px;object-fit:cover;border-radius:18px;border:1px solid #3B2763}
+@media(max-width:560px){.detailimg{height:240px}}
+.detailbox{background:#1E1233;border:1px solid #3B2763;border-radius:18px;padding:24px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #3B276355}
+.kv:last-child{border-bottom:0}
+.kv span{color:#9B87BC}
 </style></head><body>
 <script>(function(){var h=(location.hash||'').replace(/^#\//,'').split('?')[0];document.documentElement.dataset.route=h||'home';if(h==='admin')document.body.classList.add('adminmode')})();</script>
 <header>
@@ -784,7 +869,7 @@ body:not(.adminmode) .hicons a:hover,body:not(.adminmode) .iconbtn:hover{backgro
 <div class="herocard"><img class="heroimg" src="https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?q=80&amp;w=1080&amp;auto=format&amp;fit=crop" alt="People meeting and talking about a business idea" loading="eager" decoding="async">
 <div class="cap"><div><b>Live Startup &amp; Idea Rooms</b><small>Match in ~20 seconds by topic</small></div><span class="freechip">Free Access</span></div></div></section>
 <section class="st-section" id="homepurpose"><div class="st-head"><div><h2>Choose your purpose</h2><p>Start with Business &amp; Startup or pick any conversation track.</p></div><a href="#/categories" style="font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600">Browse All Categories →</a></div>
-<div class="purpose-feature"><div><span class="tag">🚀 Most Active</span><h3>Business, Startup &amp; Product Ideas</h3><p>Validate your startup idea, find a co-founder, get honest product feedback.</p>
+<div class="purpose-feature" onclick="if(!event.target.closest('button,a'))location.hash='#/business'"><div><span class="tag">🚀 Most Active</span><h3>Business, Startup &amp; Product Ideas</h3><p>Validate your startup idea, find a co-founder, get honest product feedback.</p>
 <div class="chiprow"><span class="tag">Startup Idea Validation</span><span class="tag">Co-founder Finding</span><span class="tag">Product Idea Feedback</span></div></div>
 <div class="row"><a href="#/business"><button class="btn">Open Business Hub</button></a><a href="#/live"><button class="btn alt">⚡ Talk Now</button></a></div></div>
 <div class="purpose-grid">
@@ -884,9 +969,9 @@ function sourceInfo(){try{const saved=JSON.parse(localStorage.getItem('mtp_sourc
 async function ensureGuest(){ if(me) return me; const j=await api('/api/guest',{scope,sourceInfo:sourceInfo()}); token=j.token;localStorage.setItem('mtp_token',token); await loadMe(); return me; }
 const catName=id=>{const c=cats.find(x=>x.id===id);return c?c.icon+' '+c.name:id};
 const sampleTag=x=>(x&&(x.sample||x.demo))?'<span class="samplelabel">Sample</span>':'';
-const UNSPLASH=['photo-1758519289074-9de36003622b', 'photo-1690378820474-b468b8ee64d3', 'photo-1758873268695-1b55590e507a', 'photo-1522071901873-411886a10004', 'photo-1758270705317-3ef6142d306f', 'photo-1758270705518-b61b40527e76', 'photo-1758270705297-6c5d76d6f3f5', 'photo-1758270705402-5ba2e05e9cf7', 'photo-1508061253366-f7da158b6d46', 'photo-1596591606975-97ee5cef3a1e', 'photo-1549007994-cb92caebd54b', 'photo-1441986300917-64674bd600d8', 'photo-1521572163474-6864f9cf17ab', 'photo-1505740420928-5e560c06d30e', 'photo-1497366216548-37526070297c', 'photo-1615485290382-441e4d049cb5', 'photo-1511381939415-e44015466834'];const unsplashImg=n=>'https://images.unsplash.com/'+UNSPLASH[Math.abs(n||0)%UNSPLASH.length]+'?q=80&w=1080&auto=format&fit=crop';function fixSampleImages(root){(root||document).querySelectorAll('img[src*="placehold.co"]').forEach((im,i)=>{im.src=unsplashImg(i+im.src.length)})}new MutationObserver(()=>fixSampleImages()).observe(document.documentElement,{childList:true,subtree:true});const sampleImg=(kind,n)=>unsplashImg((n||0)+kind.length); // placeholder: parent swaps licensed free stock
+const UNSPLASH=['photo-1552664730-d307ca884978','photo-1529156069898-49953e39b3ac','photo-1523240795612-9a054b0db644','photo-1519389950473-47ba0277781c','photo-1543269865-cbf427effbad','photo-1522202176988-66273c2fd55f','photo-1454165804606-c3d57bc86b40','photo-1441986300917-64674bd600d8','photo-1521572163474-6864f9cf17ab','photo-1505740420928-5e560c06d30e','photo-1615485290382-441e4d049cb5','photo-1596591606975-97ee5cef3a1e','photo-1549007994-cb92caebd54b','photo-1497366216548-37526070297c','photo-1524178232363-1fb2b075b655','photo-1495474472287-4d71bcdd2085','photo-1542291026-7eec264c27ff','photo-1553062407-98eeb64c6a62'];const unsplashImg=n=>'https://images.unsplash.com/'+UNSPLASH[Math.abs(n||0)%UNSPLASH.length]+'?q=80&w=1080&auto=format&fit=crop';function fixSampleImages(root){(root||document).querySelectorAll('img').forEach((im,i)=>{if((im.src||'').includes('placehold.co'))im.src=unsplashImg(i+im.src.length);if(!im.dataset.fb){im.dataset.fb='1';im.addEventListener('error',()=>{if(!im.dataset.fbdone){im.dataset.fbdone='1';im.src=unsplashImg(i+7)}})}})}new MutationObserver(()=>fixSampleImages()).observe(document.documentElement,{childList:true,subtree:true});const sampleImg=(kind,n)=>unsplashImg((n||0)+kind.length); // placeholder: parent swaps licensed free stock
 function personCard(u){
-  return `<div class="card">${u.image||u.photo?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(u.image||u.photo)}" alt="">`:''}<div class="row">${u.photo?`<img loading="lazy" decoding="async" class="avatarimg" src="${u.photo}" alt="">`:''}<span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${sampleTag(u)}${u.badge?`<span class="tag">🏆 ${esc(u.badge)}</span>`:''}<span class="tag">${u.accountType==='organization'?'🏢 Organization':u.accountType==='provider'?'Provider':'Seeker'}</span><span class="tag">${u.intent==='teach'?'Teaches':u.intent==='both'?'Learn + Teach':'Learns'}</span></div>
+  return `<div class="card clickable" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/user/${u.id}'">${u.image||u.photo?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(u.image||u.photo)}" alt="">`:''}<div class="row">${u.photo?`<img loading="lazy" decoding="async" class="avatarimg" src="${u.photo}" alt="">`:''}<span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${sampleTag(u)}${u.badge?`<span class="tag">🏆 ${esc(u.badge)}</span>`:''}<span class="tag">${u.accountType==='organization'?'🏢 Organization':u.accountType==='provider'?'Provider':'Seeker'}</span><span class="tag">${u.intent==='teach'?'Teaches':u.intent==='both'?'Learn + Teach':'Learns'}</span></div>
   ${u.organization?`<p class="mut">🏢 ${esc(u.organization.name)} · ${esc(u.organization.type||'')}${u.organization.industry?' · '+esc(u.organization.industry):''}${u.organization.website?' · <a href="'+esc(u.organization.website)+'" target="_blank" rel="noopener">Website</a>':''}</p>`:''}
   <p class="mut">${esc(u.district||'')} ${u.points?'· ⭐ '+u.points+' pts':''} ${u.streak?'· 🔥 '+u.streak+' day streak':''}</p>
   <p class="mut">${esc(u.role||'')}${u.rating?' · ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.country?esc(u.country):u.scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
@@ -956,7 +1041,7 @@ const HERO_IMG='https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?q=8
 const catById=id=>cats.find(c=>c.id===id)||{id,name:id,icon:'✨',online:0,description:''};
 function purposeCard(id,desc,link){const c=catById(id);return `<div class="card purpose-card" onclick="location.hash='#/category/${c.id}'"><div><div class="pchead"><span class="ico">${c.icon}</span><span class="onlinecount">${c.online||0} online</span></div><h3>${esc(c.name)}</h3><p class="mut">${esc(desc)}</p></div><span class="pclink">${link||'Browse →'}</span></div>`}
 function purposeSection(){const b=catById('business');return `<div class="st-head"><div><h2>Choose your purpose</h2><p>Start with Business &amp; Startup or pick any conversation track.</p></div><a href="#/categories" style="font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600">Browse All Categories →</a></div>
-<div class="purpose-feature"><div><div class="row" style="align-items:center"><span class="ico" style="width:44px;height:44px;border-radius:8px;background:#5B2EA6;display:inline-flex;align-items:center;justify-content:center;font-size:22px">💡</span><div><span style="color:#FF9A8A;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600">Most Active Purpose</span><h3>Business / Startup / Product Idea</h3></div></div>
+<div class="purpose-feature" onclick="if(!event.target.closest('button,a'))location.hash='#/business'"><div><div class="row" style="align-items:center"><span class="ico" style="width:44px;height:44px;border-radius:8px;background:#5B2EA6;display:inline-flex;align-items:center;justify-content:center;font-size:22px">💡</span><div><span style="color:#FF9A8A;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600">Most Active Purpose</span><h3>Business / Startup / Product Idea</h3></div></div>
 <p>Validate ideas, meet potential co-founders, review product roadmaps, plan local or export businesses, and get candid founder feedback.</p>
 <div class="chiprow">${['Idea Validation','Co-founder','Product Feedback','Funding','E-commerce','Local Business'].map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>
 <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:12px"><span class="tag" style="background:rgba(21,128,61,.18);color:#4ADE80">● ${b.online||0} builders online</span>
@@ -989,8 +1074,8 @@ function howSection(){return `<div class="st-head"><div><h2>How it works</h2><p>
 function aiBanner(){return `<div class="aibanner"><div><p style="color:#FF9A8A;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600;margin:0">🤖 AI Consultant • Free 24/7</p><h2 style="margin:4px 0">Need to sharpen your pitch before talking to founders?</h2><p>Test your problem statement, pricing model, and go-to-market plan with our AI Consultant first—clearly labelled AI with transparent guidance.</p></div><a href="#/ai"><button class="btn">✨ Ask AI Consultant</button></a></div>`}
 async function loadHomeExtra(){try{const [p,pr,se,d]=await Promise.all([api('/api/pitches').catch(()=>({pitches:[]})),api('/api/products').catch(()=>({products:[]})),api('/api/sessions').catch(()=>({sessions:[]})),api('/api/discover').catch(()=>({stories:[]}))]);
  const put=(id,html)=>{const e=$(id);if(e&&html)e.innerHTML=html};
- put('#homepitches',p.pitches.slice(0,3).map(x=>pitchCard(x,true)).join(''));
- put('#homemarket',pr.products.slice(0,3).map(productCard).join(''));
+ put('#homepitches','<div class="pitchgrid">'+p.pitches.slice(0,6).map(x=>pitchCard(x,true)).join('')+'</div>');
+ put('#homemarket',pr.products.slice(0,6).map(productCard).join(''));
  put('#homesessions',se.sessions.slice(0,3).map(sessionCard).join(''));
  put('#homestories',(d.stories||[]).slice(0,3).map(storyCard).join(''));}catch{}}
 function pageHead(eyebrow,title,sub){return `<div class="st-pagehead">${eyebrow?`<span class="pill" style="display:inline-block;background:#2A1A47;color:#C9A8FF;border:1px solid #3B2763;border-radius:999px;padding:4px 12px;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600;margin-bottom:12px">${eyebrow}</span>`:''}<h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>`}
@@ -1044,7 +1129,7 @@ async function route(keep){
     <section class="st-section"><div id="homefeed"><div class="st-head"><div><p class="st-eyebrow">Live</p><h2>Live activity</h2></div></div><div class="card"><p class="mut">See who is online, trending topics and top contributors.</p></div></div></section>
     <section class="st-section"><div class="st-head"><div><p class="st-eyebrow">Ideas</p><h2>Idea Pitch Cards</h2></div><a href="#/pitches"><button class="btn ghost">All pitch cards</button></a></div><div id="homepitches"></div></section>
     <section class="st-section"><div class="st-head"><div><p class="st-eyebrow">Sessions</p><h2>Sessions &amp; Events</h2></div><a href="#/sessions"><button class="btn ghost">All sessions</button></a></div><div class="grid" id="homesessions"></div></section>
-    <section class="st-section"><div class="st-head"><div><p class="st-eyebrow">Marketplace</p><h2>Marketplace picks</h2></div><a href="#/marketplace"><button class="btn ghost">Open marketplace</button></a></div><div class="grid" id="homemarket"></div></section>
+    <section class="st-section"><div class="st-head"><div><p class="st-eyebrow">Marketplace</p><h2>Marketplace picks</h2></div><a href="#/marketplace"><button class="btn ghost">Open marketplace</button></a></div><div class="topcats">${[['','🛒 All'],['product','🛍️ Products'],['service','🧑‍🏫 Services'],['wholesale','📦 Wholesale'],['ecommerce','🛒 E-commerce'],['local-business','🏪 Local Business']].map(t=>`<button class="topcat" onclick="location.hash='#/marketplace${t[0]?'?cat='+t[0]:''}'">${t[1]}</button>`).join('')}</div><div class="grid" id="homemarket"></div></section>
     <section class="st-section"><div class="st-head"><div><p class="st-eyebrow">Stories</p><h2>Success stories</h2></div><a href="#/stories"><button class="btn ghost">All stories</button></a></div><div class="grid" id="homestories"></div></section>
     <section class="st-section"><div class="st-head"><div><p class="st-eyebrow">Categories</p><h2>More categories</h2></div><a href="#/categories"><button class="btn ghost">See all <span id="catcount">${cats.length}</span> categories →</button></a></div>
     <div class="grid" id="homerest">${rest.map(c=>catCard(c)).join('')}</div></section>`;
@@ -1061,7 +1146,7 @@ async function route(keep){
     +sec('Pitch Cards',j.pitches.length?j.pitches.map(p=>pitchCard(p,true)).join(''):'')
     +sec('Sessions & Events',j.sessions.length?`<div class="grid">${j.sessions.map(sessionCard).join('')}</div>`:'')
     +sec('Success Stories',j.stories.length?`<div class="grid">${j.stories.map(storyCard).join('')}</div>`:'')
-    +sec('Courses',j.courses.length?`<div class="grid">${j.courses.map(c=>`<div class="card">${c.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(c.image)}" alt="">`:''}<h3>${esc(c.title)} ${sampleTag(c)}</h3><p>${esc(c.providerName||'')} · ${c.lessons||0} lessons</p><p><b>${c.price?c.price+' BDT':'Free'}</b></p></div>`).join('')}</div>`:'')
+    +sec('Courses',j.courses.length?`<div class="grid">${j.courses.map(c=>`<div class="card clickable" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/course/${c.id}'">${c.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(c.image)}" alt="">`:''}<h3>${esc(c.title)} ${sampleTag(c)}</h3><p>${esc(c.providerName||'')} · ${c.lessons||0} lessons</p><p><b>${c.price?c.price+' BDT':'Free'}</b></p></div>`).join('')}</div>`:'')
     +sec('Articles',j.articles.length?`<div class="grid">${j.articles.map(a=>`<div class="card clickable" onclick="location.hash='#/article/${a.slug||a.id}'">${a.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(a.image)}" alt="">`:''}<h3>${esc(a.title)} ${sampleTag(a)}</h3><p class="mut">${esc(a.author||'')}</p></div>`).join('')}</div>`:'')
     +(j.total?'':'<div class="card">No results. Try a person, skill, category or product name.</div>');
   }
@@ -1090,7 +1175,7 @@ async function route(keep){
     ${c.id==='business'?'<div class="warn">💡 Idea safety: hidden mode is not an NDA. Share the main idea, keep your secret formula with yourself.</div>':''}
     <div class="st-head"><div><h2 style="font-size:24px;line-height:32px">People available in ${esc(c.name)}</h2></div><a href="#/people?category=${c.id}">View all people →</a></div>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No one listed here yet in this scope. Be the first — register and add this category to your profile. <a href="#/register">Create account</a></div>'}
     <div class="st-head" style="margin-top:40px"><div><h2 style="font-size:24px;line-height:32px">Select a Subcategory</h2><p>${subs.length} specialized tracks • Bangladesh &amp; Global</p></div></div><div class="grid">${subs.map(s=>catCard(s)).join('')||'<div class="card">No subcategory yet. <a href="#/request-category">Request one</a></div>'}</div>
-    ${catPitches.length?`<h3>Idea Pitch Cards</h3>${catPitches.map(p=>pitchCard(p,true)).join('')}`:''}
+    ${catPitches.length?`<h3>Idea Pitch Cards</h3><div class="pitchgrid">${catPitches.map(p=>pitchCard(p,true)).join('')}</div>`:''}
     <h3>Sessions in this area</h3><div class="grid">${(disc.sessions||[]).filter(x=>x.category===c.id||x.category===c.parent||(c.id==='business'&&cats.find(y=>y.id===x.category)?.group==='Work & Business')).map(sessionCard).join('')||'<div class="card">No session yet — see <a href="#/sessions">all sessions</a>.</div>'}</div>
     ${catProducts.length?`<h3>Marketplace in this area</h3><div class="grid">${catProducts.map(productCard).join('')}</div>`:''}
     <div class="card" style="margin-top:26px"><h3>About this category</h3><p>${esc(c.description||'Meet seekers and providers for '+c.name)}</p><p class="mut">🟢 ${c.online||0} online · ⚡ ${c.liveChats||0} live chats · ${c.members||0} members</p></div>`;
@@ -1107,6 +1192,7 @@ async function route(keep){
     <p class="mut">Sample profiles carry a small Sample label and cannot be chatted with.</p>
     ${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No people yet in this scope.</div>'}`;
   }
+  else if(['product','pitchcard','session','story','course'].includes(parts[0])){ await detailPage(parts[0],parts[1]); }
   else if(parts[0]==='user'){
     const j=await api('/api/user?id='+parts[1]); const u=j.user;
     app.innerHTML=pageHead('Profile',esc(u.name)+(u.sample||u.demo?' <span class="samplelabel">Sample</span>':''),'')
@@ -1122,7 +1208,7 @@ async function route(keep){
     <div class="card"><h3>Categories</h3><div>${(u.categories||[]).map(id=>`<a class="tag" href="#/category/${id}">${catName(id)}</a>`).join('')||'<span class="mut">No categories listed.</span>'}</div></div>
     </div></section>
     <section class="st-section"><div class="st-head"><div><p class="st-eyebrow">Ideas</p><h2>Pitch Cards</h2></div></div>
-    ${j.pitches.length?j.pitches.map(pitchCard).join(''):'<p class="mut">No public pitch cards.</p>'}</section>
+    ${j.pitches.length?'<div class="pitchgrid">'+j.pitches.map(pitchCard).join('')+'</div>':'<p class="mut">No public pitch cards.</p>'}</section>
     <p style="margin-top:24px"><button class="btn ghost sm" onclick="fav('${u.id}')">🤍 Favorite</button> <button class="btn ghost sm" onclick="shareProfile('${u.id}')">Share</button>
     <button class="btn ghost sm" onclick="reportUser('${u.id}')">🚩 Report</button> <button class="btn ghost sm" onclick="blockUser('${u.id}')">⛔ Block</button></p>`;
   }
@@ -1203,8 +1289,8 @@ async function route(keep){
   else if(parts[0]==='chat'){ if(!requireLogin())return; await openChat(parts[1]); }
   else if(h==='pitches'){
     const j=await api('/api/pitches');
-    app.innerHTML=`<h2>💡 Idea Pitch Cards</h2><p><a href="#/pitch-new"><button class="btn">Create Pitch Card</button></a></p>
-    ${j.pitches.length?j.pitches.map(p=>pitchCard(p,true)).join(''):'<div class="card">No pitch cards yet. Be the first to pitch your business/product idea.</div>'}`;
+    app.innerHTML=pageHead('Ideas','💡 Idea Pitch Cards','Click any pitch card for full details — problem, solution, market, revenue and what the founder needs. Vote, give feedback or request to talk from the detail page.')+`<p><p><a href="#/pitch-new"><button class="btn">Create Pitch Card</button></a></p>
+    ${j.pitches.length?'<div class="pitchgrid">'+j.pitches.map(p=>pitchCard(p,true)).join('')+'</div>':'<div class="card">No pitch cards yet. Be the first to pitch your business/product idea.</div>'}`;
   }
   else if(h==='pitch-new'){
     app.innerHTML=`<div class="form"><h2>Create Pitch Card</h2><div class="warn">Not an NDA — share the main idea, keep secret formula with yourself.</div>
@@ -1246,14 +1332,14 @@ async function route(keep){
     ${j.payments.map(x=>`<div class="card" style="margin:8px 0">${esc(x.title)} · ${x.amount} ${esc(x.currency)} · <b>${esc(x.status)}</b> <span class="mut">manual payment record</span></div>`).join('')}
     <h3>Ledger</h3>${w.entries.map(e=>`<div class="card" style="margin:8px 0">${esc(e.type)} · ${e.amount} BDT · ${esc(e.detail)}</div>`).join('')||'<p class="mut">No ledger entries yet.</p>'}
     <p><a href="#/profile"><button class="btn ghost">Profile</button></a> <a href="#/my-pitches"><button class="btn ghost">My Pitch Cards</button></a> <a href="#/favorites"><button class="btn ghost">Favorites</button></a> <a href="#/invite"><button class="btn ghost">Invite</button></a></p>`;}
-  else if(h==='courses'){const j=await api('/api/courses');app.innerHTML=`<h2>🎓 Courses & Learning</h2><div class="grid">${j.courses.map(c=>`<div class="card">${c.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(c.image)}" alt="">`:''}<h3>${esc(c.title)} ${sampleTag(c)}</h3><p>${esc(c.providerName||'')} · ${c.lessons||0} lessons</p><p><b>${c.price?c.price+' BDT':'Free'}</b></p><button class="btn sm" onclick="enrollCourse('${c.id}',${c.price})">Enroll</button></div>`).join('')||'<div class="card">No courses yet</div>'}</div>`;}
+  else if(h==='courses'){const j=await api('/api/courses');app.innerHTML=`<h2>🎓 Courses & Learning</h2><div class="grid">${j.courses.map(c=>`<div class="card clickable" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/course/${c.id}'">${c.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(c.image)}" alt="">`:''}<h3>${esc(c.title)} ${sampleTag(c)}</h3><p>${esc(c.providerName||'')} · ${c.lessons||0} lessons</p><p><b>${c.price?c.price+' BDT':'Free'}</b></p><button class="btn sm" onclick="enrollCourse('${c.id}',${c.price})">Enroll</button></div>`).join('')||'<div class="card">No courses yet</div>'}</div>`;}
   else if(h==='membership'){const j=await api('/api/membership-plans');const mine=me?await api('/api/my-payments').catch(()=>null):null;
     app.innerHTML=copyPage('membership')+`<h2>👑 Member Account</h2><p class="mut">Free now, Premium when you want priority matching and paid-session benefits. ${mine?'Your plan: <b>'+esc(mine.membership.plan)+'</b>'+(mine.membership.expiresAt?' until '+new Date(mine.membership.expiresAt).toLocaleDateString():''):''}</p><div class="grid">${j.plans.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><p><b>${p.price?p.price+' '+p.currency:'Free'}</b>${p.days?' / '+p.days+' days':''}</p><p>${esc(p.features)}</p><button class="btn sm" onclick="buyMembership('${p.id}',${p.price})">${p.price?'Buy membership':'Stay free'}</button></div>`).join('')}</div>
     ${mine&&mine.payments.length?'<h3>My payments</h3>'+mine.payments.map(p=>`<div class="card">${esc(p.title)} · ${p.amount} ${esc(p.currency)} · <b>${esc(p.status)}</b></div>`).join(''):''}`;}
-  else if(h==='marketplace'||h==='store'){const j=await api('/api/products');
+  else if(h==='marketplace'||h==='store'){const j=await api('/api/products');const mq=new URLSearchParams(location.hash.split('?')[1]||'');const mcat=mq.get('cat')||'';const mprods=mcat?j.products.filter(x=>x.category===mcat||(mcat==='wholesale'&&x.saleMode!=='retail')||(mcat==='service'&&x.type==='service')||(mcat==='product'&&x.type==='product')):j.products;const topcats=[['','🛒 All'],['product','🛍️ Products'],['service','🧑‍🏫 Services'],['wholesale','📦 Wholesale'],['business','💼 Business'],['ecommerce','🛒 E-commerce'],['local-business','🏪 Local Business'],['mentorship','🌱 Mentorship'],['english','🗣️ English']];
     app.innerHTML=pageHead('Marketplace','🛒 Marketplace','Retail and wholesale from providers and companies — seller identity stays hidden, contact is platform-mediated.')+`<p class="mut">Buy services/products from providers and companies. Platform commission is shown to sellers; payment approval confirms orders.</p>
     <p class="mut">Retail single-unit buying and Alibaba-style wholesale: MOQ, tiered quantity pricing, sample orders, lead time and Trade Assurance escrow-style protection. Seller identity/contact is never shown — contact is platform-mediated through Meet the People.</p>
-    <div class="grid">${j.products.map(productCard).join('')||'<div class="card">No products yet</div>'}</div>
+    <h3 style="margin:22px 0 4px">Top categories</h3><div class="topcats">${topcats.map(t=>`<button class="topcat ${mcat===t[0]?'on':''}" onclick="location.hash='#/marketplace${t[0]?'?cat='+t[0]:''}'">${t[1]}</button>`).join('')}</div><div class="grid">${mprods.map(productCard).join('')||'<div class="card">No products in this category yet</div>'}</div>
     <div class="form"><h3>Sell on Meet the People</h3><label>Product / service title</label><input id="mp_title"><label>Detail</label><textarea id="mp_detail"></textarea><label>Price BDT</label><input id="mp_price" type="number"><label>Type</label><select id="mp_type"><option value="service">Service</option><option value="product">Product</option></select><label>Category</label><select id="mp_cat">${cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>Stock</label><input id="mp_stock" type="number" value="10"><label>SKU / variants / delivery</label><input id="mp_sku" placeholder="SKU"><input id="mp_var" placeholder="Variants or packages"><label>Sale mode</label><select id="mp_mode"><option value="retail">Retail only</option><option value="wholesale">Wholesale only</option><option value="both" selected>Retail + Wholesale</option></select>
     <label>MOQ (minimum order quantity)</label><input id="mp_moq" type="number" value="20">
     <label>Wholesale tiers (qty:price, comma separated)</label><input id="mp_tiers" placeholder="20:720, 50:650, 100:590">
@@ -1274,7 +1360,7 @@ async function route(keep){
     <p><a href="#/categories"><button class="btn alt">Meet a real person instead</button></a></p>`;
   }
 
-  else if(parts[0]==='article'){try{const aj=await api('/api/article?id='+encodeURIComponent(parts[1]));const a=aj.article;app.innerHTML=`${a.sample||a.demo?'<span class="samplelabel">Sample article</span>':'<span class="tag">Article</span>'}<h2>${esc(a.title)}</h2><p class="mut">${esc(a.author||'')} · ${new Date(a.at).toLocaleDateString()}</p><div class="card"><p>${esc(a.body)}</p><p><a href="#/articles">← All articles</a></p></div>`}catch(e){app.innerHTML=`<span class="samplelabel">Sample article</span><h2>${esc(parts[1].replace(/-/g,' '))}</h2><div class="card"><p>Sample article content. Real articles will be published here with date, author and category.</p><p>Start with a clear problem, talk to real people, validate before building, and keep your secret formula safe — hidden mode is not an NDA.</p><p><a href="#/articles">← All articles</a> · <a href="#/business">Business / Startup</a></p></div>`}}
+  else if(parts[0]==='article'){try{const aj=await api('/api/article?id='+encodeURIComponent(parts[1]));const a=aj.article;app.innerHTML=`${a.sample||a.demo?'<span class="samplelabel">Sample article</span>':'<span class="tag">Article</span>'}<h2>${esc(a.title)}</h2>${a.image?`<img class="detailimg" style="height:300px;margin:14px 0" src="${esc(a.image)}" alt="">`:''}<p class="mut">${esc(a.author||'')} · ${new Date(a.at).toLocaleDateString()}</p><div class="card"><p>${esc(a.body)}</p><p><a href="#/articles">← All articles</a></p></div>`}catch(e){app.innerHTML=`<span class="samplelabel">Sample article</span><h2>${esc(parts[1].replace(/-/g,' '))}</h2><div class="card"><p>Sample article content. Real articles will be published here with date, author and category.</p><p>Start with a clear problem, talk to real people, validate before building, and keep your secret formula safe — hidden mode is not an NDA.</p><p><a href="#/articles">← All articles</a> · <a href="#/business">Business / Startup</a></p></div>`}}
   else if(['discover' ,'live','leaderboard','stories','battles','challenge','anonymous-test','district','cofounder','skill-exchange','invite','request-category','services','articles','company','collaborate'].includes(h)){
     await extraPage(h);
   }
@@ -1295,23 +1381,97 @@ async function route(keep){
   }catch(e){ app.innerHTML=`<div class="card"><h3>Error</h3><p>${esc(e.message)}</p><button class="btn" onclick="route()">Retry</button></div>`; }
   window.scrollTo(0,0);
 }
-function productCard(p){return `<div class="card">${p.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(p.image)}" alt="">`:''}<h3>${esc(p.title)} ${sampleTag(p)}</h3><p>${esc(p.detail)}</p>
-    <p><b>Retail: ${p.retailPrice??p.price} BDT</b> · Stock ${p.stock} · ${esc(p.sellerLabel||'Seller via Meet the People')}</p>
-    ${p.saleMode!=='retail'?`<p><b>Wholesale</b> · MOQ ${p.moq} pcs · Lead time ${p.leadTimeDays} days ${p.tradeAssurance?'· 🛡️ Trade Assurance':''}<br>${(p.tiers||[]).map(t=>`${t.minQty}+ pcs: <b>${t.unitPrice} BDT/pc</b>`).join(' · ')}</p>
-    <button class="btn sm ghost" onclick="bulkInquiry('${p.id}',${p.moq||1})">Bulk inquiry / quote</button> ${p.sampleAvailable?`<button class="btn sm ghost" onclick="buyProduct('${p.id}',${p.samplePrice},true)">Order sample ${p.samplePrice} BDT</button>`:''}`:''}
-    <p><button class="btn sm" onclick="buyProduct('${p.id}',${p.retailPrice??p.price})">Buy retail now</button></p></div>`}
-function storyCard(x){return `<div class="card">${x.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(x.image)}" alt="">`:''}<h3>${esc(x.title)} ${sampleTag(x)}</h3><p><b>${esc(x.name)}</b></p><p>${esc(x.text)}</p></div>`}
+
+async function detailPage(kind,id){
+  const back={'product':'#/marketplace','pitchcard':'#/pitches','session':'#/sessions','story':'#/stories','course':'#/courses'}[kind];
+  const crumb=(label,title)=>`<p class="mut" style="margin:22px 0 0"><a href="${back}">${label}</a> / <span style="color:#C9A8FF">${esc(title)}</span></p>`;
+  try{
+  if(kind==='product'){const j=await api('/api/products');const p=j.products.find(x=>x.id===id);if(!p)throw new Error('Product not found');
+    const related=j.products.filter(x=>x.id!==id&&(x.category===p.category||x.type===p.type)).slice(0,3);
+    app.innerHTML=crumb('Marketplace',p.title)+`<div class="detailwrap"><div>${p.image?`<img class="detailimg" src="${esc(p.image)}" alt="">`:''}
+    <div class="card" style="margin-top:18px"><h3>About this ${p.type==='product'?'product':'service'}</h3><p>${esc(p.detail||'')}</p>
+    <p class="mut">Seller identity is hidden — contact and payment go through Meet the People. Admin sees seller details.</p></div></div>
+    <div class="detailbox"><div class="row"><span class="tag">${p.type==='product'?'🛍️ Product':'🧑‍🏫 Service'}</span>${sampleTag(p)}<span class="tag">${esc(catName(p.category||'business'))}</span></div>
+    <h1 style="font-size:28px;line-height:1.25;margin:12px 0">${esc(p.title)}</h1>
+    <p class="price" style="font-size:26px">${p.retailPrice??p.price} BDT</p>
+    <div class="kv"><span>Stock</span><b>${p.stock}</b></div>
+    <div class="kv"><span>Seller</span><b>${esc(p.sellerLabel||'Seller via Meet the People')}</b></div>
+    ${p.variants?`<div class="kv"><span>Variants</span><b>${esc(p.variants)}</b></div>`:''}
+    ${p.delivery?`<div class="kv"><span>Delivery</span><b>${esc(p.delivery)}</b></div>`:''}
+    ${p.saleMode!=='retail'?`<div class="kv"><span>Wholesale MOQ</span><b>${p.moq} pcs</b></div><div class="kv"><span>Lead time</span><b>${p.leadTimeDays} days</b></div>${(p.tiers||[]).map(t=>`<div class="kv"><span>${t.minQty}+ pcs</span><b>${t.unitPrice} BDT/pc</b></div>`).join('')}${p.tradeAssurance?'<p class="mut">🛡️ Trade Assurance protection on wholesale orders.</p>':''}`:''}
+    <div class="row" style="margin-top:18px"><button class="btn" onclick="buyProduct('${p.id}',${p.retailPrice??p.price})">🛒 Order now</button>
+    ${p.saleMode!=='retail'?`<button class="btn ghost" onclick="bulkInquiry('${p.id}',${p.moq||1})">Bulk inquiry / quote</button>`:''}
+    ${p.sampleAvailable?`<button class="btn ghost" onclick="buyProduct('${p.id}',${p.samplePrice},true)">Order sample ${p.samplePrice} BDT</button>`:''}</div>
+    <p class="mut" style="margin-top:12px">Pay by bKash/Nagad/bank and submit transaction ID — admin approval confirms your order.</p></div></div>
+    ${related.length?`<h3>Related picks</h3><div class="grid">${related.map(productCard).join('')}</div>`:''}`;return}
+  if(kind==='pitchcard'){const j=await api('/api/pitches');const p=j.pitches.find(x=>x.id===id);if(!p)throw new Error('Pitch not found');
+    const related=j.pitches.filter(x=>x.id!==id).slice(0,3);
+    app.innerHTML=crumb('Pitch Cards',p.title)+`<div class="detailwrap"><div>${p.image?`<img class="detailimg" src="${esc(p.image)}" alt="">`:''}
+    <div class="card" style="margin-top:18px"><h3>💡 Problem</h3><p>${esc(p.problem||'')}</p><h3>✅ Solution</h3><p>${esc(p.solution||'')}</p>
+    ${p.market?`<h3>🎯 Market — who will buy</h3><p>${esc(p.market)}</p>`:''}${p.revenue?`<h3>💰 Revenue — how money comes</h3><p>${esc(p.revenue)}</p>`:''}${p.need?`<h3>🤝 What the founder needs</h3><p>${esc(p.need)}</p>`:''}
+    <p class="mut">Published pitch card · Not an NDA — hidden mode hides identity, it is not a legal secrecy agreement.</p></div></div>
+    <div class="detailbox"><div class="row"><span class="tag">💡 ${esc(catName(p.subcategory||'business'))}</span>${sampleTag(p)}${p.anonymous?'<span class="tag">🕶 Anonymous idea test</span>':''}${p.challenge?'<span class="tag">⏱️ 1-min challenge</span>':''}</div>
+    <h1 style="font-size:28px;line-height:1.25;margin:12px 0">${esc(p.title)}</h1>
+    ${p.owner?`<div class="kv"><span>Founder</span><b><a href="#/user/${p.owner.id}">${esc(p.owner.name)}</a></b></div>`:''}
+    <div class="kv"><span>Votes</span><b>▲ ${p.votes||0}</b></div>
+    <div class="row" style="margin-top:18px"><button class="btn" onclick="votePitch('${p.id}')">▲ Vote for this pitch</button>
+    ${p.owner&&p.owner.id!=='anonymous'?`<button class="btn alt" onclick="requestTalk('${p.owner.id}')">⚡ Talk to founder</button><button class="btn ghost" onclick="requestTalk('${p.owner.id}',true)">🕶 Hidden feedback</button>`:''}</div>
+    <p class="mut" style="margin-top:12px">Give feedback, offer co-founding, mentoring or first-customer help in chat. Login required to talk.</p></div></div>
+    ${related.length?`<h3>More pitch cards</h3><div class="pitchgrid">${related.map(x=>pitchCard(x,true)).join('')}</div>`:''}`;return}
+  if(kind==='session'){const j=await api('/api/sessions');const x=j.sessions.find(v=>v.id===id);if(!x)throw new Error('Session not found');
+    const related=j.sessions.filter(v=>v.id!==id).slice(0,3);
+    app.innerHTML=crumb('Sessions & Events',x.title)+`<div class="detailwrap"><div>${x.image?`<img class="detailimg" src="${esc(x.image)}" alt="">`:''}
+    <div class="card" style="margin-top:18px"><h3>🎯 Topic</h3><p>${esc(x.topic||'')}</p><p class="mut">Join from anywhere if virtual, or come to the venue if physical. Bring your questions.</p></div></div>
+    <div class="detailbox"><div class="row"><span class="tag">${esc(catName(x.category||'business'))}</span>${sampleTag(x)}</div>
+    <h1 style="font-size:28px;line-height:1.25;margin:12px 0">${esc(x.title)}</h1>
+    <div class="kv"><span>📅 Date</span><b>${esc(x.date)}</b></div><div class="kv"><span>🕘 Time</span><b>${esc(x.time)}</b></div>
+    <div class="kv"><span>🌱 Mentor</span><b>${esc(x.mentor||'')}</b></div>
+    <div class="kv"><span>${x.mode==='physical'?'📍 Venue':'💻 Mode'}</span><b>${x.mode==='physical'?esc(x.venue||''):'Virtual'}</b></div>
+    <div class="kv"><span>Joined</span><b>${(x.joined||[]).length}${x.capacity?' / '+x.capacity:''}</b></div>
+    <div class="kv"><span>Price</span><b>${x.price?x.price+' '+(x.currency||'BDT'):'Free'}</b></div>
+    <div class="row" style="margin-top:18px"><button class="btn" onclick="${x.price?`bookPaidSession('${x.id}',${x.price})`:`joinSession('${x.id}')`}">${x.price?'💳 Book this session':'✅ Join this session'}</button></div>
+    <p class="mut" style="margin-top:12px">${x.price?'Pay by bKash/Nagad/bank and submit transaction ID — admin approval confirms your seat.':'Free session — login and join, we will keep your seat.'}</p></div></div>
+    ${related.length?`<h3>More sessions</h3><div class="grid">${related.map(sessionCard).join('')}</div>`:''}`;return}
+  if(kind==='story'){const d=await api('/api/discover');const x=(d.stories||[]).find(v=>v.id===id);if(!x)throw new Error('Story not found');
+    const related=(d.stories||[]).filter(v=>v.id!==id).slice(0,3);
+    app.innerHTML=crumb('Success Stories',x.title)+`<div class="detailwrap"><div>${x.image?`<img class="detailimg" src="${esc(x.image)}" alt="">`:''}</div>
+    <div class="detailbox"><div class="row">${sampleTag(x)}<span class="tag">🌟 Success story</span></div>
+    <h1 style="font-size:28px;line-height:1.25;margin:12px 0">${esc(x.title)}</h1>
+    <p><b>${esc(x.name||'')}</b></p><p style="line-height:1.7">${esc(x.text||'')}</p>
+    ${x.sample||x.demo?'<p class="mut">Sample story shown so you can see how member stories will look. Real stories replace samples as members publish them.</p>':''}
+    <div class="row" style="margin-top:16px"><a href="#/pitches"><button class="btn">💡 Pitch your idea</button></a><a href="#/people"><button class="btn ghost">Meet people</button></a></div></div></div>
+    ${related.length?`<h3>More stories</h3><div class="grid">${related.map(storyCard).join('')}</div>`:''}`;return}
+  if(kind==='course'){const j=await api('/api/courses');const c=j.courses.find(v=>v.id===id);if(!c)throw new Error('Course not found');
+    const related=j.courses.filter(v=>v.id!==id).slice(0,3);
+    app.innerHTML=crumb('Courses',c.title)+`<div class="detailwrap"><div>${c.image?`<img class="detailimg" src="${esc(c.image)}" alt="">`:''}
+    <div class="card" style="margin-top:18px"><h3>About this course</h3><p>${esc(c.detail||c.description||'Practical lessons with mentor support. Enroll to start learning step by step.')}</p></div></div>
+    <div class="detailbox"><div class="row"><span class="tag">🎓 ${esc(catName(c.category||'education'))}</span>${sampleTag(c)}</div>
+    <h1 style="font-size:28px;line-height:1.25;margin:12px 0">${esc(c.title)}</h1>
+    <div class="kv"><span>Provider</span><b>${esc(c.providerName||'')}</b></div>
+    <div class="kv"><span>Lessons</span><b>${c.lessons||0}</b></div>
+    <div class="kv"><span>Price</span><b>${c.price?c.price+' BDT':'Free'}</b></div>
+    <div class="row" style="margin-top:18px"><button class="btn" onclick="enrollCourse('${c.id}',${c.price||0})">🎓 Enroll now</button></div>
+    <p class="mut" style="margin-top:12px">Login required. Paid courses confirm after admin payment approval.</p></div></div>
+    ${related.length?`<h3>More courses</h3><div class="grid">${related.map(v=>`<div class="card clickable" data-detail onclick="location.hash='#/course/${v.id}'">${v.image?`<img loading="lazy" decoding="async" class="cardimg" src="${esc(v.image)}" alt="">`:''}<h3>${esc(v.title)} ${sampleTag(v)}</h3><p class="mut">${esc(v.providerName||'')} · ${v.lessons||0} lessons</p><p><b>${v.price?v.price+' BDT':'Free'}</b></p></div>`).join('')}</div>`:''}`;return}
+  }catch(e){app.innerHTML=`<div class="card" style="margin:30px 0"><h3>Not found</h3><p>${esc(e.message)}</p><a href="${back}"><button class="btn">← Back</button></a></div>`}
+}
+function productCard(p){return `<div class="card clickable prodcard" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/product/${p.id}'">${p.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(p.image)}" alt="">`:''}<div class="pcbody"><div class="row"><span class="tag">${p.type==='product'?'🛍️ Product':'🧑‍🏫 Service'}</span>${sampleTag(p)}${p.saleMode!=='retail'?'<span class="tag">Wholesale</span>':''}</div><h3>${esc(p.title)}</h3><p class="mut">${esc(String(p.detail||'').slice(0,110))}${String(p.detail||'').length>110?'…':''}</p>
+    <p class="price">${p.retailPrice??p.price} BDT <span class="mut" style="font-size:13px;font-weight:400">· Stock ${p.stock}</span></p>
+    <p class="mut">${esc(p.sellerLabel||'Seller via Meet the People')}</p>
+    <div class="row" style="margin-top:auto"><button class="btn sm" onclick="buyProduct('${p.id}',${p.retailPrice??p.price})">Buy now</button><span class="viewdetail">View details →</span></div></div></div>`}
+function storyCard(x){return `<div class="card clickable" data-detail onclick="location.hash='#/story/${x.id}'">${x.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(x.image)}" alt="">`:''}<h3>${esc(x.title)} ${sampleTag(x)}</h3><p><b>${esc(x.name)}</b></p><p>${esc(x.text)}</p></div>`}
 function catCard(c,big){return `<div class="card clickable ${big?'big':''}" onclick="location.hash='#/category/${c.id}'"><img loading="lazy" decoding="async" class="catimg" data-sample-image src="${sampleImg('category',c.id)}" alt=""><div class="ico">${c.icon}</div><h3>${esc(c.name)}</h3>
 <p class="mut"><span class="dot ${c.online?'on':''}"></span> ${c.online||0} online · ⚡ ${c.liveChats||0} live · ${c.members||0} members · ${esc(c.group)}${c.focus?' · Focus':''}</p>
 <div class="row"><button class="btn sm ${big?'':'alt'}">Open</button></div></div>`}
 function filterCats(q){q=q.toLowerCase();$('#catlist').innerHTML='<div class="grid">'+cats.filter(c=>c.name.toLowerCase().includes(q)).map(c=>catCard(c)).join('')+'</div>'}
-function pitchCard(p,withOwner){return `<div class="card" style="margin:10px 0">${p.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(p.image)}" alt="">`:''}<h3>💡 ${esc(p.title)} ${sampleTag(p)} ${p.anonymous?'<span class="tag">🕶 Anonymous idea test</span>':''} ${p.challenge?'<span class="tag">⏱️ 1-min challenge</span>':''}</h3>
-<p class="mut">Published pitch card · Not an NDA <a href="#" onclick="pitchDetails();return false"><b>More details</b></a></p>
-${withOwner&&p.owner?`<p class="mut">by <a href="#/user/${p.owner.id}">${esc(p.owner.name)}</a> · ${esc(p.subcategory||'')}</p>`:''}
-<p><b>Problem:</b> ${esc(p.problem)}</p><p><b>Solution:</b> ${esc(p.solution)}</p>
-${p.market?`<p><b>Market:</b> ${esc(p.market)}</p>`:''}${p.revenue?`<p><b>Revenue:</b> ${esc(p.revenue)}</p>`:''}${p.need?`<p><b>Need:</b> ${esc(p.need)}</p>`:''}
-<p><button class="btn sm ghost" onclick="votePitch('${p.id}')">▲ Vote (${p.votes||0})</button></p>
-${withOwner&&p.owner&&p.owner.id!=='anonymous'?`<button class="btn sm" onclick="requestTalk('${p.owner.id}')">Request to Talk</button> <button class="btn sm ghost" onclick="requestTalk('${p.owner.id}',true)">🕶 Hidden feedback</button>`:''}</div>`}
+function pitchCard(p,withOwner){return `<div class="card clickable pitchcard" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/pitchcard/${p.id}'">${p.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(p.image)}" alt="">`:''}<div class="pcbody">
+<div class="pcrow"><span class="tag">💡 ${esc(catName(p.subcategory||'business'))}</span>${sampleTag(p)}${p.anonymous?'<span class="tag">🕶 Anonymous</span>':''}${p.challenge?'<span class="tag">⏱️ 1-min</span>':''}</div>
+<h3>${esc(p.title)}</h3>
+<p class="mut"><b style="color:#EDE4FB">Problem:</b> ${esc(String(p.problem||'').slice(0,120))}${String(p.problem||'').length>120?'…':''}</p>
+<p class="mut"><b style="color:#EDE4FB">Solution:</b> ${esc(String(p.solution||'').slice(0,120))}${String(p.solution||'').length>120?'…':''}</p>
+${withOwner&&p.owner?`<p class="mut">by <a href="#/user/${p.owner.id}">${esc(p.owner.name)}</a></p>`:''}
+<div class="pcmeta"><span class="votepill">▲ ${p.votes||0} votes</span><span class="viewdetail">View full pitch →</span></div>
+</div></div>`}
 async function saveHidden(v){try{await api('/api/preferences',{acceptHidden:v});if(me)me.acceptHidden=v;toast(v?'🕶 Hidden mode ON — you accept hidden requests':'Hidden mode OFF')}catch(e){toast(e.message)}}
 async function resendVerify(){try{const j=await api('/api/resend-verification',{});toast(j.message||'Verification email resent');if(location.hash.startsWith('#/verify'))route()}catch(e){toast(e.message)}}
 async function verifyPage(){
@@ -1497,7 +1657,7 @@ function readPhoto(input,sel){const f=input.files[0];if(!f)return;const r=new Fi
 function shareProfile(id){const url=location.origin+location.pathname+'#/user/'+id;if(navigator.share)navigator.share({title:'Meet the People profile',url});else{navigator.clipboard?.writeText(url);toast('Profile link copied')}}
 function pitchDetails(){showModal(`<h3>What is a Pitch Card?</h3><p>A Pitch Card is a short public card for your business/product idea: <b>Problem → Solution → Market → Revenue → Need</b>.</p><p>People can vote, give feedback, request to talk, or become co-founder/mentor.</p><p><b>Not an NDA:</b> hidden/anonymous mode hides identity, but it is not a legal secrecy agreement. Share the main idea, keep your secret formula with yourself.</p><p><button class="btn" onclick="closeModal()">Got it</button></p>`)}
 async function votePitch(id){if(!requireLogin())return;try{const j=await api('/api/pitch-vote',{id});toast('Vote counted: '+j.votes);route()}catch(e){toast(e.message)}}
-function sessionCard(x){return `<div class="card">${x.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(x.image)}" alt="">`:''}<h3>${esc(x.title)} ${sampleTag(x)}</h3>
+function sessionCard(x){return `<div class="card clickable" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/session/${x.id}'">${x.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(x.image)}" alt="">`:''}<h3>${esc(x.title)} ${sampleTag(x)}</h3>
 <p>📅 ${esc(x.date)} · 🕘 ${esc(x.time)}<br>🎯 Topic: ${esc(x.topic)}<br>🌱 Mentor: <b>${esc(x.mentor)}</b><br>${x.mode==='physical'?'📍 Venue: '+esc(x.venue):'💻 Virtual'}</p>
 <p class="mut">${(x.joined||[]).length} joined · ${x.price?'💳 Paid: '+x.price+' '+(x.currency||'BDT'):'Free'}</p><button class="btn sm" onclick="${x.price?`bookPaidSession('${x.id}',${x.price})`:`joinSession('${x.id}')`}">${x.price?'Book paid session':'Join session'}</button></div>`}
 function bookPaidSession(id,price){if(!requireLogin())return;showModal(`<h3>Book paid session</h3><p>Price: <b>${price} BDT</b>. Pay by bKash/Nagad/bank, then submit transaction ID. Admin approval confirms your seat.</p><label>Payment method</label><select id="pay_method"><option>bKash</option><option>Nagad</option><option>Bank</option><option>Card</option></select><label>Transaction ID</label><input id="pay_txn" placeholder="Transaction ID"><p><button class="btn" onclick="submitPaidSession('${id}')">Submit payment</button> <button class="btn ghost" onclick="closeModal()">Cancel</button></p>`)}
@@ -1523,10 +1683,26 @@ async function submitDispute(type,id){try{const j=await api('/api/dispute',{targ
 async function enrollCourse(id,price){if(!requireLogin())return;try{const j=await api('/api/course-enroll',{courseId:id,method:'manual',transactionId:price?prompt('Payment transaction ID')||'':''});toast(j.message);route()}catch(e){toast(e.message)}}
 async function publishSession(){if(!requireLogin())return;try{await api('/api/session-availability',{title:$('#av_title').value,topic:$('#av_topic').value,date:$('#av_date').value,time:$('#av_time').value,price:Number($('#av_price').value),mode:$('#av_mode').value,venue:$('#av_venue').value});toast('Session published');route()}catch(e){toast(e.message)}}
 async function loadDiscover(sel){try{const d=await api('/api/discover');const el=$(sel);if(!el)return;
- el.innerHTML=`<h2>Live activity</h2><div class="grid"><div class="card"><h3>⚡ Now</h3><p>${d.live.online} online · ${d.live.liveChats} live chats</p>${d.activity.map(a=>`<p>${a.sample||a.demo?'<span class="samplelabel">Sample</span> ':''}${esc(a.text)}<br><small class="mut">${new Date(a.at).toLocaleString()}</small></p>`).join('')}</div>
- <div class="card"><h3>🔥 Trending topics</h3>${d.trending.map(t=>`<p><a href="#/category/${t.categoryId}">${esc(t.category)}</a> <span class="mut">${t.chats} chats</span></p>`).join('')||'<p class="mut">Trending topics grow with real talks.</p>'}</div>
- <div class="card"><h3>🏆 Top contributors</h3>${d.leaderboard.slice(0,5).map((u,i)=>`<p>${i+1}. ${esc(u.name)} ${sampleTag(u)} · ⭐ ${u.points||0}</p>`).join('')}</div></div>
- ${d.bestPitch?`<h2>Today's best pitch</h2>${pitchCard(d.bestPitch,true)}`:''}`}catch{}}
+ const ico=t=>/pitch|idea/i.test(t)?'💡':/session|event|join/i.test(t)?'📅':/talk|chat|match/i.test(t)?'💬':/market|order|buy|sell/i.test(t)?'🛒':/course|learn/i.test(t)?'🎓':'⚡';
+ el.innerHTML=`<div class="st-head"><div><p class="st-eyebrow"><span class="pulsedot"></span> Live now</p><h2>Live activity</h2><p>Real conversations, trending topics and top contributors — updated live.</p></div><a href="#/live-activity"><button class="btn ghost">All live activity</button></a></div>
+ <div class="livewrap">
+ <div class="livehero"><h3 style="margin:0"><span class="pulsedot"></span> Happening now</h3>
+ <div class="livestats"><div class="livestat"><b>${d.live.online}</b><span>people online</span></div><div class="livestat"><b>${d.live.liveChats}</b><span>live chats</span></div><div class="livestat"><b>${(d.trending||[]).length}</b><span>trending topics</span></div></div>
+ <div class="actfeed">${(d.activity||[]).slice(0,6).map(a=>`<div class="actitem"><span class="actico">${ico(a.text)}</span><div>${a.sample||a.demo?'<span class="samplelabel">Sample</span> ':''}${esc(a.text)}<br><small>${new Date(a.at).toLocaleString()}</small></div></div>`).join('')||'<p class="mut">Activity will appear here as people talk.</p>'}</div></div>
+ <div class="card"><h3 style="margin-top:0">🔥 Trending topics</h3>${(d.trending||[]).map(t=>`<div class="trendrow"><a href="#/category/${t.categoryId}"><b>${esc(t.category)}</b></a><span class="tag">${t.chats} chats</span></div>`).join('')||'<p class="mut">Trending topics grow with real talks.</p>'}
+ <p style="margin-top:14px"><a href="#/categories"><button class="btn sm ghost">Browse all categories →</button></a></p></div>
+ <div class="card"><h3 style="margin-top:0">🏆 Top contributors</h3>${(d.leaderboard||[]).slice(0,5).map((u,i)=>`<div class="leadrow" onclick="location.hash='#/user/${u.id}'"><span class="rank">${i+1}</span><div><b>${esc(u.name)}</b> ${sampleTag(u)}<br><small class="mut">⭐ ${u.points||0} points${u.role?' · '+esc(u.role):''}</small></div></div>`).join('')}
+ <p style="margin-top:14px"><a href="#/leaderboard"><button class="btn sm ghost">Full leaderboard →</button></a></p></div>
+ </div>
+ ${d.bestPitch?`<div class="st-head" style="margin-top:34px"><div><p class="st-eyebrow">🏆 Today's best pitch</p><h2>Today's best pitch</h2></div><a href="#/pitches"><button class="btn ghost">All pitch cards</button></a></div>
+ <div class="card clickable bestpitch" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/pitchcard/${d.bestPitch.id}'">${d.bestPitch.image?`<img loading="lazy" decoding="async" src="${esc(d.bestPitch.image)}" alt="">`:''}<div class="bpbody">
+ <div class="row"><span class="tag">💡 ${esc(catName(d.bestPitch.subcategory||'business'))}</span>${sampleTag(d.bestPitch)}<span class="votepill">▲ ${d.bestPitch.votes||0} votes</span></div>
+ <h3>${esc(d.bestPitch.title)}</h3>
+ <p class="mut"><b style="color:#EDE4FB">Problem:</b> ${esc(d.bestPitch.problem||'')}</p>
+ <p class="mut"><b style="color:#EDE4FB">Solution:</b> ${esc(d.bestPitch.solution||'')}</p>
+ ${d.bestPitch.owner?`<p class="mut">by <a href="#/user/${d.bestPitch.owner.id}">${esc(d.bestPitch.owner.name)}</a></p>`:''}
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="location.hash='#/pitchcard/${d.bestPitch.id}'">View full pitch</button>${d.bestPitch.owner&&d.bestPitch.owner.id!=='anonymous'?`<button class="btn alt" onclick="requestTalk('${d.bestPitch.owner.id}')">⚡ Talk to founder</button>`:''}</div>
+ </div></div>`:''}`}catch{}}
 async function extraPage(h){
  if(h==='discover'){const dp=(await api('/api/people?scope='+encodeURIComponent(scope)).catch(()=>({people:[]}))).people.slice(0,6);const dprod=(await api('/api/products').catch(()=>({products:[]}))).products.slice(0,6);const dstory=(await api('/api/discover').catch(()=>({stories:[]}))).stories.slice(0,4);
   app.innerHTML=pageHead('Discover','Discover','Live activity, people, marketplace picks and stories — all in one place.')+`<div id="disc"></div>
@@ -1570,8 +1746,7 @@ async function extraPage(h){
   <label>Category name</label><input id="cr_name"><label>Your skill</label><input id="cr_skill"><label>Group</label><input id="cr_group" placeholder="Work & Business / Education / Life...">
   <label>Category in detail (minimum 80 characters)</label><textarea id="cr_detail" rows="7" placeholder="Who is it for? What will people talk about? Seeker/provider examples? Safety notes?"></textarea>
   <p><button class="btn" onclick="requestCategory()">Send for admin approval</button></p></div>`;
- else if(h==='articles')app.innerHTML=`<h2>Articles</h2><div class="grid">
- ${[['validate-startup-idea','How to validate a startup idea'],['find-cofounder','Finding a co-founder safely'],['mentor-session-guide','Get the best from a mentor session']].map((a,i)=>`<div class="card clickable" onclick="location.hash='#/article/${a[0]}'"><img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${sampleImg('business',i+21)}" alt=""><span class="samplelabel">Sample</span><h3>${a[1]}</h3><p class="mut">Practical guidance from Meet the People Studio.</p></div>`).join('')}</div>`;
+ else if(h==='articles'){const aj=await api('/api/articles').catch(()=>({articles:[]}));app.innerHTML=pageHead('Articles','📰 Articles','Practical guidance from Meet the People Studio — click any article to read it in full.')+`<div class="grid">${aj.articles.map(a=>`<div class="card clickable" data-detail onclick="location.hash='#/article/${a.slug||a.id}'">${a.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(a.image)}" alt="">`:''}<h3>${esc(a.title)} ${sampleTag(a)}</h3><p class="mut">${esc(a.author||'')} · ${esc(catName(a.category||'business'))}</p><p class="mut">${esc(String(a.body||'').slice(0,110))}…</p><span class="viewdetail">Read article →</span></div>`).join('')||'<div class="card">No articles yet</div>'}</div>`;}
  else if(h==='company')app.innerHTML=`<h2>About Company</h2><div class="card"><p><b>Meet the People Studio</b> builds Meet the People — a purpose-based platform to meet seekers and providers for business, startup, product ideas, education, consultancy and more.</p><p>Public identity by default, hidden mode with consent, login required for chat, no games.</p></div>`;
  else if(h==='services')app.innerHTML=`<h2>All Services</h2><div class="grid">${cats.filter(c=>c.group==='Services').map(c=>catCard(c)).join('')}</div><h2>Every menu</h2><div class="grid">${[['discover','Discover'],['categories','Categories'],['people','People'],['live','Live Chat'],['pitches','Pitch Cards'],['sessions','Sessions & Events'],['ai','AI Consultant'],['chats','My Chats'],['favorites','Favorites'],['notifications','Notifications']].map(x=>`<div class="card clickable" onclick="location.hash='#/${x[0]}'"><h3>${x[1]}</h3></div>`).join('')}</div>`;
 }
@@ -2272,7 +2447,7 @@ async function adminResend(uid){
 function toggleDrop(el){const was=el.classList.contains('open');document.querySelectorAll('.navitem.open,.iconwrap.open').forEach(x=>x.classList.remove('open'));if(!was)el.classList.add('open')}
 document.addEventListener('click',e=>{if(!e.target.closest('.navitem,.iconwrap'))document.querySelectorAll('.navitem.open,.iconwrap.open').forEach(x=>x.classList.remove('open'));
  else if(e.target.closest('.dropdown a,.icondrop a'))document.querySelectorAll('.navitem.open,.iconwrap.open').forEach(x=>x.classList.remove('open'))});
-document.addEventListener('mouseover',e=>{const item=e.target.closest('.navitem,.iconwrap');document.querySelectorAll('.navitem.open,.iconwrap.open').forEach(x=>{if(x!==item)x.classList.remove('open')})});
+document.addEventListener('mouseover',e=>{const item=e.target.closest('.navitem,.iconwrap');document.querySelectorAll('.navitem.open,.iconwrap.open').forEach(x=>{if(x!==item)x.classList.remove('open')});if(item&&window.matchMedia('(hover:hover) and (min-width:761px)').matches)item.classList.add('open')});
 window.addEventListener('hashchange',()=>{document.querySelectorAll('.navitem.open,.iconwrap.open').forEach(x=>x.classList.remove('open'));route()});
 
 function fillHomeCats(){const p=$('#homepurpose'),r=$('#homerest'),n=$('#catcount');if(p&&cats.length)p.innerHTML=purposeSection();if(r)r.innerHTML=cats.filter(c=>!c.focus).slice(0,9).map(c=>catCard(c)).join('');if(n)n.textContent=cats.length}
