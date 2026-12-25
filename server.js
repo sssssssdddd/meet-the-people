@@ -67,8 +67,9 @@ const COUNTRIES=['Bangladesh','India','Pakistan','Nepal','Sri Lanka','UAE','Saud
 // Scope: 'BD' = Bangladesh, 'GLOBAL' = everywhere, otherwise a country name from COUNTRIES.
 function normScope(v){const x=String(v||'').trim();if(!x||x==='BD'||x.toLowerCase()==='bangladesh')return 'BD';if(x==='GLOBAL'||x.toLowerCase()==='global')return 'GLOBAL';const c=COUNTRIES.find(k=>k.toLowerCase()===x.toLowerCase());return c||'GLOBAL'}
 function scopeMatch(u,scope){const sc=normScope(scope);if(sc==='GLOBAL')return true;if(sc==='BD')return u.scope==='BD'||u.country==='Bangladesh';return u.country===sc||u.scope===sc}
-// SAMPLE_IMAGE placeholder structure — parent replaces these URLs with licensed free-stock images.
-function sampleImg(kind,n){const hues={people:'432874',business:'2D0E5D',product:'AC3224',session:'523884',story:'E85D4A',category:'432874'};return 'https://placehold.co/800x520/'+(hues[kind]||'432874')+'/FFFFFF/png?text='+encodeURIComponent('Meet+the+People+'+kind+' '+(n||''))}
+// Sample images: verified free-stock Unsplash photos (HEAD-checked 25 Dec 2026).
+const SAMPLE_IMGS={"people": ["photo-1529156069898-49953e39b3ac", "photo-1511632765486-a01980e01a18", "photo-1543269865-cbf427effbad", "photo-1522202176988-66273c2fd55f", "photo-1573497019940-1c28c88b4f3e", "photo-1560250097-0b93528c311a", "photo-1507003211169-0a1dd7228f2d", "photo-1494790108377-be9c29b29330", "photo-1438761681033-6461ffad8d80", "photo-1472099645785-5658abf4ff4e", "photo-1600880292203-757bb62b4baf", "photo-1544027993-37dbfe43562a"], "business": ["photo-1552664730-d307ca884978", "photo-1519389950473-47ba0277781c", "photo-1553877522-43269d4ea984", "photo-1460925895917-afdab827c52f", "photo-1454165804606-c3d57bc86b40", "photo-1488190211105-8b0e65b80b4e", "photo-1517245386807-bb43f82c33c4", "photo-1556742049-0cfed4f6a45d", "photo-1497366216548-37526070297c", "photo-1522071901873-411886a10004"], "product": ["photo-1441986300917-64674bd600d8", "photo-1521572163474-6864f9cf17ab", "photo-1505740420928-5e560c06d30e", "photo-1615485290382-441e4d049cb5", "photo-1596591606975-97ee5cef3a1e", "photo-1549007994-cb92caebd54b", "photo-1508061253366-f7da158b6d46", "photo-1511381939415-e44015466834", "photo-1495474472287-4d71bcdd2085", "photo-1587049352846-4a222e784d38", "photo-1596040033229-a9821ebd058d", "photo-1445205170230-053b83016050", "photo-1434389677669-e08b4cac3105", "photo-1523275335684-37898b6baf30", "photo-1542291026-7eec264c27ff", "photo-1553062407-98eeb64c6a62", "photo-1512496015851-a90fb38ba796", "photo-1571781926291-c477ebfd024b", "photo-1567401893414-76b7b1e5a7a5", "photo-1550009158-9ebf69173e03"], "session": ["photo-1524178232363-1fb2b075b655", "photo-1523240795612-9a054b0db644", "photo-1503676260728-1c00da094a0b", "photo-1456513080510-7bf3a84b82f8", "photo-1481627834876-b7833e8f5570", "photo-1513475382585-d06e58bcb0e0", "photo-1543269865-cbf427effbad", "photo-1517245386807-bb43f82c33c4"], "story": ["photo-1529156069898-49953e39b3ac", "photo-1511632765486-a01980e01a18", "photo-1544027993-37dbfe43562a", "photo-1600880292203-757bb62b4baf", "photo-1552664730-d307ca884978", "photo-1522202176988-66273c2fd55f"], "category": ["photo-1552664730-d307ca884978", "photo-1523240795612-9a054b0db644", "photo-1529156069898-49953e39b3ac", "photo-1454165804606-c3d57bc86b40", "photo-1495474472287-4d71bcdd2085", "photo-1519389950473-47ba0277781c"]};
+function sampleImg(kind,n){const pool=SAMPLE_IMGS[kind]||SAMPLE_IMGS.business;const idx=Math.abs(typeof n==='number'?n:String(n||'').split('').reduce((a,c)=>a+c.charCodeAt(0),0))%pool.length;return 'https://images.unsplash.com/'+pool[idx]+'?q=80&w=1080&auto=format&fit=crop'}
 const DEFAULT_EMAIL_TEMPLATES = {
   verification: {
     subject: 'Verify your email — Meet the People',
@@ -611,8 +612,8 @@ function seedDemo(){
 function seedSampleRich(){
   const strip=v=>String(v||'').replace(/^Demo\s*[—:-]\s*/i,'').replace(/^Demo\s+/i,'');
   // Normalise legacy demo rows: no "Demo" wording in visible titles/names, small Sample label instead.
-  db.users.forEach((u,i)=>{if(u.demo){u.sample=true;u.name=strip(u.name);u.bio=strip(u.bio);if(!u.image)u.image=sampleImg('people',i+1);if(!u.country)u.country='Bangladesh'}});
-  const fix=(rows,kind)=>rows.forEach((x,i)=>{if(x.demo){x.sample=true;if(x.title)x.title=strip(x.title);if(x.name)x.name=strip(x.name);if(x.mentor)x.mentor=strip(x.mentor);if(x.providerName)x.providerName=strip(x.providerName);if(x.detail)x.detail=strip(x.detail);if(x.body)x.body=strip(x.body);if(x.text)x.text=strip(x.text);if(x.venue)x.venue=strip(x.venue);if(!x.image)x.image=sampleImg(kind,i+1)}});
+  db.users.forEach((u,i)=>{if(u.demo){u.sample=true;u.name=strip(u.name);u.bio=strip(u.bio);if(!u.image||String(u.image).includes('placehold.co'))u.image=sampleImg('people',i+1);if(!u.country)u.country='Bangladesh'}});
+  const fix=(rows,kind)=>rows.forEach((x,i)=>{if(x.demo){x.sample=true;if(x.title)x.title=strip(x.title);if(x.name)x.name=strip(x.name);if(x.mentor)x.mentor=strip(x.mentor);if(x.providerName)x.providerName=strip(x.providerName);if(x.detail)x.detail=strip(x.detail);if(x.body)x.body=strip(x.body);if(x.text)x.text=strip(x.text);if(x.venue)x.venue=strip(x.venue);if(!x.image||String(x.image).includes('placehold.co'))x.image=sampleImg(kind,i+1)}});
   fix(db.products,'product');fix(db.pitches,'business');fix(db.sessions,'session');fix(db.stories,'story');fix(db.courses,'session');fix(db.articles,'business');fix(db.battles,'business');
   const P=[
    ['sample_p1','Ayesha Siddiqua','provider','teach','F-commerce Coach',['ecommerce','marketing'],['Facebook Ads','Live Selling'],'Dhaka','Bangladesh','BD',390,'Helps small sellers set up f-commerce pages, pricing and live-selling routines.'],
@@ -675,6 +676,101 @@ function seedSampleRich(){
    ['sample_course2','Spoken English Foundation','SkillBridge Institute','english',1499,16],
    ['sample_course3','F-commerce Selling Start','Ayesha Siddiqua','ecommerce',799,8]];
   COURSE.forEach(([id,title,providerName,category,price,lessons],i)=>{if(!db.courses.find(x=>x.id===id))db.courses.push({id,title,providerId:'sample_org1',providerName,category,price,currency:'BDT',lessons,status:'published',demo:true,sample:true,image:sampleImg('session',i+11),at:now()});});
+  // 25 Dec owner request: every content type 15-20 sample items with proper images.
+  const PROD2=[
+   ['sample_prod9','Almonds 500g — Retail & Wholesale','Premium almonds in 500g packs. Retail single pack or wholesale cartons for resellers.',850,'product','local-business'],
+   ['sample_prod10','Chocolate Gift Box 12 pcs','Assorted chocolate gift box for occasions and corporate gifting. Wholesale available.',990,'product','ecommerce'],
+   ['sample_prod11','Premium Dates 1kg','Soft premium dates, 1kg family pack. Retail and wholesale tiers.',780,'product','import-export'],
+   ['sample_prod12','Cotton T-shirt — Wholesale Pack','Plain cotton t-shirts, mixed colours. Wholesale packs for shops and resellers.',350,'product','ecommerce'],
+   ['sample_prod13','Wireless Headphones','Bluetooth over-ear headphones with long battery life. Retail and bulk pricing.',2400,'product','ecommerce'],
+   ['sample_prod14','Skincare Starter Set','Gentle cleanser, moisturiser and sunscreen set for daily care.',1350,'product','local-business'],
+   ['sample_prod15','Running Shoes','Lightweight everyday running shoes, sizes 40-45. Wholesale available.',2900,'product','ecommerce'],
+   ['sample_prod16','Leather Wallet','Handmade leather bifold wallet with card slots. Retail and wholesale.',1100,'product','local-business'],
+   ['sample_prod17','Smart Watch','Fitness and notification smart watch with heart-rate tracking.',3200,'product','ecommerce'],
+   ['sample_prod18','Coffee Beans 250g','Fresh roasted coffee beans, 250g bag. Cafe wholesale pricing available.',720,'product','local-business'],
+   ['sample_prod19','Mentor Session — 60 Minutes','One focused hour with an experienced startup mentor: problem, options, next steps.',1500,'service','mentorship'],
+   ['sample_prod20','CV & LinkedIn Review','Practical review of your CV and LinkedIn profile for job applications.',600,'service','job-career']];
+  PROD2.forEach(([id,title,detail,price,type,category],i)=>{
+    if(!db.products.find(x=>x.id===id))db.products.push({id,sellerId:'sample_seller_'+(i+9),sellerName:'Sample Seller (admin only)',sellerContact:'sample-seller@example.com',title,detail,price,retailPrice:price,saleMode:type==='product'?'both':'retail',moq:type==='product'?20:0,tiers:type==='product'?[{minQty:20,unitPrice:Math.round(price*.85)},{minQty:50,unitPrice:Math.round(price*.75)},{minQty:100,unitPrice:Math.round(price*.68)}]:[],sampleAvailable:type==='product',samplePrice:type==='product'?Math.round(price*.3):0,leadTimeDays:4,tradeAssurance:true,stock:150,type,category,sku:'SAMPLE-'+id.toUpperCase(),variants:'Standard',delivery:'Dhaka 2 days, nationwide courier',status:'approved',demo:true,sample:true,image:sampleImg('product',i+13),at:now()-(i+9)*3600000});});
+  const PITCH2=[
+   ['sample_pitch7','sample_p1','Subscription Tiffin for Bachelors','business','Bachelors in Dhaka struggle for healthy daily food.','Monthly home-style tiffin subscription by area with fixed menu.','Students and job holders','Monthly subscription','Kitchen partners and first subscribers',18],
+   ['sample_pitch8','sample_p8','Local Shop Inventory App','product-feedback','Small shops track stock in notebooks and lose sales.','Simple Bangla inventory and due-book app for small shops.','Retail shops','Monthly app fee','Shop owner feedback',20],
+   ['sample_pitch9','sample_p11','Handmade Gift Corporate Packs','local-business','Companies want meaningful local gifts, artisans need buyers.','Curated handmade corporate gift packs with artisan stories.','Offices and events','Per-pack margin','Corporate clients',14],
+   ['sample_pitch10','sample_p2','Village Cold Storage Sharing','startup-validation','Farmers lose produce for lack of cold storage.','Shared cold-storage slots booked by phone, pay per crate per day.','Farmers and traders','Per-crate daily fee','Storage owner partner',16],
+   ['sample_pitch11','sample_p7','English for Shopkeepers','education','Shopkeepers lose foreign customers for weak English.','Short spoken-English practice built around shop conversations.','Retail sellers','Course fee','Pilot learners',12],
+   ['sample_pitch12','sample_p3','Freelancer Portfolio Reviews','product-feedback','Good freelancers get rejected for weak portfolios.','Structured portfolio review with pricing and proposal feedback.','Freelancers','Review fee','Reviewer partners',15],
+   ['sample_pitch13','sample_p5','Export Ready Packaging Help','import-export','Small producers cannot meet export packaging standards.','Packaging design, labelling and compliance checklist service.','Food and craft producers','Service fee','First producer clients',13],
+   ['sample_pitch14','sample_p6','BCS Answer Writing Circle','education','BCS candidates write alone without feedback.','Weekly answer-writing circle with peer and mentor review.','BCS candidates','Monthly circle fee','Mentor reviewers',17],
+   ['sample_pitch15','sample_p10','Parent-Teacher Weekly Update','education','Parents do not know weekly progress until exams.','Simple weekly progress update from tutors to parents.','Parents and tutors','Monthly fee','Pilot tutors',11],
+   ['sample_pitch16','sample_p4','Founder Story Video Service','marketing','Founders cannot explain their story in 60 seconds.','Script and shoot a clear 1-minute founder story video.','Startups and SMEs','Per-video fee','First founder clients',19],
+   ['sample_pitch17','sample_p12','Cash-flow Clinic for SMEs','finance','SMEs confuse profit with cash and run dry.','Monthly cash-flow clinic with simple templates.','Small businesses','Clinic fee','SME participants',14],
+   ['sample_pitch18','sample_p9','Healthy Office Lunch Plan','nutrition','Office teams eat heavy lunch and feel sleepy.','Balanced weekly lunch plans for office teams.','Office teams','Per-person weekly fee','Office pilot',10]];
+  PITCH2.forEach(([id,uid,title,subcategory,problem,solution,market,revenue,need,votes],i)=>{
+    if(!db.pitches.find(x=>x.id===id))db.pitches.push({id,uid,title,subcategory,problem,solution,market,revenue,need,public:true,at:now()-(i+7)*7200000,demo:true,sample:true,image:sampleImg('business',i+12),votes,voters:[],anonymous:false,challenge:i%3===0});});
+  const SESS2=[
+   ['sample_s7','Idea Validation Workshop','Test your idea with 20 real conversations','Dhaka Startup Circle',2,'19:00','virtual','','startup-validation',500],
+   ['sample_s8','Marketing Basics for Small Sellers','Pricing, photos and first ads without waste','Ayesha Siddiqua',3,'20:00','virtual','','marketing',300],
+   ['sample_s9','Coding Career Roadmap','What to learn first for a developer job','Arman Hossain',4,'21:00','virtual','','coding',0],
+   ['sample_s10','BCS Written Practice Session','Timed answer writing with review','Mehedi Hasan',5,'18:00','virtual','','bcs',0],
+   ['sample_s11','Import Business Q&A','Sourcing, shipping and customs basics','Khalid Al Mansoori',6,'20:00','virtual','','import-export',600],
+   ['sample_s12','Product Feedback Night','Show your product, get honest user feedback','Priya Nair',7,'20:30','virtual','','product-feedback',0],
+   ['sample_s13','Women Founders Circle','Peer support and business sharing for women founders','Farida Yasmin',8,'19:30','virtual','','women-only',0],
+   ['sample_s14','Freelancing First Client','Profile, proposal and pricing for beginners','Vikram Singh',9,'21:00','virtual','','freelancing',400],
+   ['sample_s15','Adda & New Friends Evening','Relaxed conversation, no agenda','Tania Rahman',10,'20:00','virtual','','adda',0],
+   ['sample_s16','Chattogram Founders Meet','In-person founder and freelancer meetup','Dhaka Startup Circle',12,'17:00','physical','Agrabad, Chattogram','business',0],
+   ['sample_s17','Study Abroad Guidance','Applications, scholarships and visa basics','Sarah Mitchell',13,'19:00','virtual','','study-abroad',0],
+   ['sample_s18','Healthy Habits Check-in','Fitness and food habits peer session','Farida Yasmin',14,'07:00','virtual','','fitness',0]];
+  SESS2.forEach(([id,title,topic,mentor,d,time,mode,venue,category,price],i)=>{
+    if(!db.sessions.find(x=>x.id===id))db.sessions.push({id,title,topic,mentor,date:new Date(base+d*day).toISOString().slice(0,10),time,mode,venue,category,price,currency:'BDT',capacity:60,joined:[],bookings:[],status:'scheduled',demo:true,sample:true,image:sampleImg('session',i+13)});});
+  const STORY2=[
+   ['sample_st5','A co-founder found in one evening','Arman Hossain','A sample story: a developer pitched at matching evening and found a business partner the same week.'],
+   ['sample_st6','First wholesale order for handmade goods','Ruma Akter','A sample story: a reseller discovered the artisan catalogue and placed a first wholesale order.'],
+   ['sample_st7','Mentor session that fixed pricing','Imran Chowdhury','A sample story: one mentor hour exposed underpricing and doubled the subscription margin.'],
+   ['sample_st8','Study partner for BCS written','Mehedi Hasan','A sample story: two candidates now review each other answers every Friday.'],
+   ['sample_st9','Live selling without fear','Ayesha Siddiqua','A sample story: a shy seller hosted her first live with a ready script and sold out.'],
+   ['sample_st10','Feedback that saved a launch','Priya Nair','A sample story: user feedback cut a confusing feature before launch day.'],
+   ['sample_st11','English adda to job offer','Tania Rahman','A sample story: weekly speaking practice prepared a learner for an English interview.'],
+   ['sample_st12','Import route explained simply','Khalid Al Mansoori','A sample story: a first-time importer understood documents before paying any supplier.'],
+   ['sample_st13','Cash-flow clarity for a small shop','Vikram Singh','A sample story: a shop owner separated profit from cash and planned stock calmly.'],
+   ['sample_st14','Healthy routine with a buddy','Farida Yasmin','A sample story: two members check in daily on food and walking habits.'],
+   ['sample_st15','Pitch night to pilot customers','Sarah Mitchell','A sample story: a 1-minute pitch won five pilot customers from the audience.'],
+   ['sample_st16','Tutor matching that worked','Daniel Osei','A sample story: a trial class matched a student with the right tutor in one day.']];
+  STORY2.forEach(([id,title,name,text],i)=>{if(!db.stories.find(x=>x.id===id))db.stories.push({id,title,name,text,demo:true,sample:true,image:sampleImg('story',i+7),at:now()-(i+5)*86400000});});
+  const COURSE2=[
+   ['sample_course4','Business Planning Step by Step','Dhaka Startup Circle','business-planning',1299,12],
+   ['sample_course5','Facebook Marketing for Sellers','Ayesha Siddiqua','marketing',899,10],
+   ['sample_course6','Web Development Foundation','SkillBridge Institute','coding',2499,24],
+   ['sample_course7','BCS Written Answer Writing','Mehedi Hasan','bcs',999,14],
+   ['sample_course8','Import Export Basics','Khalid Al Mansoori','import-export',1799,10],
+   ['sample_course9','Pitch Deck Storytelling','Sarah Mitchell','startup-validation',1199,8],
+   ['sample_course10','Freelancing Career Start','SkillBridge Institute','freelancing',1099,12],
+   ['sample_course11','Small Business Bookkeeping','Vikram Singh','finance',999,10],
+   ['sample_course12','Healthy Meal Planning','Farida Yasmin','nutrition',699,8],
+   ['sample_course13','IELTS Speaking Practice','Tania Rahman','english',1599,16],
+   ['sample_course14','Product Management Basics','Priya Nair','product-feedback',1999,14],
+   ['sample_course15','E-commerce Store Setup','Ayesha Siddiqua','ecommerce',1299,12],
+   ['sample_course16','Co-founder Communication','Dhaka Startup Circle','cofounder',799,6],
+   ['sample_course17','Admission Test Preparation','SkillBridge Institute','admission',1199,18],
+   ['sample_course18','Local Business Growth','Ruma Akter','local-business',899,9]];
+  COURSE2.forEach(([id,title,providerName,category,price,lessons],i)=>{if(!db.courses.find(x=>x.id===id))db.courses.push({id,title,providerId:'sample_org2',providerName,category,price,currency:'BDT',lessons,status:'published',demo:true,sample:true,image:sampleImg('session',i+21),at:now()-(i+2)*86400000});});
+  const ART2=[
+   ['sample_art4','talk-before-building','Talk to 20 people before you build','business','Before writing code or renting a shop, talk to twenty people who have the problem. Ask what they do today, what it costs them, and what they tried. Patterns in those answers are worth more than opinions from friends.'],
+   ['sample_art5','cofounder-roles','Co-founder roles: write them down early','cofounder','List who owns product, sales, money and hiring. Agree how decisions are made when you disagree, and review the list every month while the team is small.'],
+   ['sample_art6','pricing-basics','Pricing basics for small sellers','ecommerce','Price from cost plus margin, not from fear. Include delivery, packaging, returns and your time. Test one price change at a time and watch repeat orders.'],
+   ['sample_art7','hidden-mode-safety','Using hidden mode safely','mind','Hidden mode protects identity, not secrets. Share the main idea, keep formulas and supplier names private, and reveal identity only when trust is built.'],
+   ['sample_art8','mentor-session-prep','Prepare for a mentor session','mentorship','Bring one decision, your numbers, and what you already tried. A focused question gets a useful answer; a life story gets general advice.'],
+   ['sample_art9','english-daily-practice','English speaking: 15 minutes daily','english','Speak aloud every day about your real day. Record once a week, note repeated mistakes, and practice with a partner who corrects kindly.'],
+   ['sample_art10','wholesale-first-order','Your first wholesale order, step by step','local-business','Start with a small carton, check quality and delivery time, then scale. Agree price tiers, sample policy and return rules in writing before paying.'],
+   ['sample_art11','pitch-one-minute','The 1-minute pitch structure','startup-validation','Problem in one line, solution in one line, who pays, why now, and what you need. Practice until a stranger can repeat it back.'],
+   ['sample_art12','bcs-answer-writing','BCS answer writing that scores','bcs','Answer the exact question first, then evidence, then a short conclusion. Practice with a timer and get one answer reviewed every week.'],
+   ['sample_art13','import-documents','Import documents beginners must know','import-export','Invoice, packing list, bill of lading and customs declaration decide your cost. Confirm HS code and duty before ordering, never after shipping.'],
+   ['sample_art14','cashflow-simple','Cash flow in one page','finance','Write money in and money out by week for the next two months. Profit on paper does not pay suppliers; timing does.'],
+   ['sample_art15','product-feedback-questions','Questions that get honest product feedback','product-feedback','Ask what users did last time, not what they would do. Watch them use the product silently, then ask what confused them.'],
+   ['sample_art16','freelance-first-client','Getting your first freelance client','freelancing','Show two relevant samples, write proposals about the client problem, and price the first job to learn fast without working free.'],
+   ['sample_art17','adda-respect','Good adda, respectful conversation','adda','Listen more than you speak, ask open questions, and leave space for quieter people. Respect is what brings people back.'],
+   ['sample_art18','session-hosting','Hosting a session people return to','business','Start on time, state the topic, give everyone a turn, and end with one clear next step. Consistency beats production value.']];
+  ART2.forEach(([id,slug,title,category,body],i)=>{if(!db.articles.find(x=>x.id===id))db.articles.push({id,slug,title,category,author:'Meet the People Studio',body,status:'published',demo:true,sample:true,image:sampleImg('business',i+25),at:now()-(i+4)*86400000});});
+
 }
 
 const queue = []; // {uid, category, scope, hidden, at}
