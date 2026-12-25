@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-surface-dim border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">verified_user</span>
+          <span>Trade Assurance Protected</span>
+        </span>
+        <span class="hidden sm:inline text-body-sm text-on-surface-variant">Dual B2B Wholesale &amp; B2C Retail Checkout</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="../07-supplier-dashboard/" class="text-label-md text-on-surface-variant hover:text-primary">Supplier Hub</a>
+        <a href="../08-admin-dashboard/" class="text-label-md text-on-surface-variant hover:text-primary">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../01-homepage/" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight">Meet the People</span>
+          <span class="font-label text-label-sm text-primary leading-tight">MARKETPLACE</span>
+        </div>
+      </a>
+
+      <form action="../product-listing/ProductListing.html" class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden focus-within:border-primary">
+        <input type="search" placeholder="Search products, SKUs, or verified suppliers..." class="flex-1 bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant text-body-md px-3.5 py-2.5 focus:ring-0">
+        <button type="submit" class="bg-primary text-on-primary font-label text-label-lg px-5 py-2.5 hover:opacity-90 flex items-center gap-1.5 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          <span class="hidden sm:inline">Search</span>
+        </button>
+      </form>
+
+      <nav aria-label="Global actions" class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3">
+        <a href="../12-login-pc/" class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-label-md text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="hidden sm:inline">Sign In</span>
+        </a>
+        <a href="../06-customer-dashboard/#inquiries" aria-label="Inquiry Basket (2)" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">request_quote</span>
+          <span class="hidden md:inline text-label-md">Inquiries</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">2</span>
+        </a>
+        <a href="../05-cart-checkout/" aria-label="Cart (3)" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span class="hidden md:inline text-label-md">Cart</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-6 overflow-x-auto">
+        <a href="../18-categories-browse-pc/" class="text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0">All Categories</a>
+        <a href="../19-deals-flash-sale-pc/" class="text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0">Flash Deals</a>
+        <a href="../44-about-us-pc/" class="text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0">About Us</a>
+        <a href="../45-contact-us-pc/" class="text-label-md text-primary whitespace-nowrap shrink-0">Contact</a>
+        <a href="../46-faq-pc/" class="text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0">FAQ</a>
+        <a href="../47-policies-pc/" class="text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0">Policies</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
+    <header class="flex flex-col gap-1.5 border-b border-outline-variant pb-6">
+      <h1 class="font-headline text-headline-lg text-on-surface">Contact &amp; Trade Support</h1>
+      <p class="text-body-md text-on-surface-variant">Reach our buyer protection specialists, supplier onboarding desk, or enterprise sourcing team.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Contact Form -->
+      <section class="lg:col-span-2 bg-surface-container border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col gap-5">
+        <h2 class="font-headline text-title-lg text-on-surface">Send Us a Message</h2>
+        <form class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="c-name" class="text-label-sm text-on-surface-variant">Full Name</label>
+            <input id="c-name" type="text" placeholder="Elena Vance" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-3.5 py-2.5">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="c-email" class="text-label-sm text-on-surface-variant">Email Address</label>
+            <input id="c-email" type="email" placeholder="elena@northstarretail.com" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-3.5 py-2.5">
+          </div>
+          <div class="sm:col-span-2 flex flex-col gap-1.5">
+            <label for="c-subject" class="text-label-sm text-on-surface-variant">Subject / Inquiry Type</label>
+            <select id="c-subject" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-3.5 py-2.5">
+              <option>Buyer Order &amp; Trade Assurance Support</option>
+              <option>Wholesale Bulk Sourcing Concierge</option>
+              <option>Supplier KYC &amp; Onboarding</option>
+              <option>Press &amp; Partnerships</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 flex flex-col gap-1.5">
+            <label for="c-msg" class="text-label-sm text-on-surface-variant">Message</label>
+            <textarea id="c-msg" rows="5" placeholder="Include your Order ID, RFQ reference, or supplier store name..." class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-3.5 py-2.5"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex items-center justify-between gap-4 pt-2">
+            <span class="text-body-sm text-on-surface-variant">Average response time: <strong class="text-success">Under 4 hours</strong></span>
+            <button type="button" class="px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Submit Ticket</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Support Desks & Global Offices -->
+      <aside class="flex flex-col gap-5">
+        <div class="bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-title-lg text-on-surface">Direct Support Emails</h2>
+          <div class="flex flex-col gap-3 text-body-sm">
+            <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+              <span class="text-label-sm text-on-surface-variant block">For Buyers (B2B &amp; B2C)</span>
+              <span class="font-mono text-primary">buyers@meetthepeople.io</span>
+            </div>
+            <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+              <span class="text-label-sm text-on-surface-variant block">For Verified Suppliers</span>
+              <span class="font-mono text-primary">suppliers@meetthepeople.io</span>
+            </div>
+            <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+              <span class="text-label-sm text-on-surface-variant block">Escrow &amp; Disputes</span>
+              <span class="font-mono text-on-surface">assurance@meetthepeople.io</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-6 flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-on-surface">Regional Offices</h2>
+          <div class="text-body-sm text-on-surface-variant flex flex-col gap-2">
+            <p><strong class="text-on-surface">San Francisco HQ:</strong> 548 Market St, Suite 41200, CA</p>
+            <p><strong class="text-on-surface">London Hub:</strong> 22 Bishopsgate, EC2N 4BQ, UK</p>
+            <p><strong class="text-on-surface">Shenzhen Sourcing:</strong> Nanshan High-Tech Park, CN</p>
+          </div>
+          <a href="../46-faq-pc/" class="mt-2 inline-flex items-center gap-1.5 text-label-md text-primary hover:underline">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+            <span>Browse Self-Service FAQ →</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="col-span-2 md:col-span-1 flex flex-col gap-2">
+        <span class="font-headline text-title-md text-on-surface">Meet the People Marketplace</span>
+        <p class="text-body-sm text-on-surface-variant">Global B2B wholesale &amp; B2C retail commerce with verified trade protection.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface">For Buyers</h3>
+        <a href="../02-product-listing-search/" class="text-body-sm text-on-surface-variant hover:text-primary">Browse Catalog</a>
+        <a href="../46-faq-pc/" class="text-body-sm text-on-surface-variant hover:text-primary">Buyer FAQ</a>
+        <a href="../06-customer-dashboard/" class="text-body-sm text-on-surface-variant hover:text-primary">Customer Dashboard</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface">For Suppliers</h3>
+        <a href="../04-supplier-store-page/" class="text-body-sm text-on-surface-variant hover:text-primary">Supplier Storefronts</a>
+        <a href="../07-supplier-dashboard/" class="text-body-sm text-on-surface-variant hover:text-primary">Supplier Dashboard</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface">Company &amp; Legal</h3>
+        <a href="../44-about-us-pc/" class="text-body-sm text-on-surface-variant hover:text-primary">About Us</a>
+        <a href="../45-contact-us-pc/" class="text-body-sm text-on-surface-variant hover:text-primary">Contact Us</a>
+        <a href="../47-policies-pc/" class="text-body-sm text-on-surface-variant hover:text-primary">Policies &amp; Terms</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

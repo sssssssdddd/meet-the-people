@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-surface-dim border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">verified_user</span>
+          <span>Trade Assurance Protected</span>
+        </span>
+        <span class="hidden sm:inline text-body-sm text-on-surface-variant">Dual B2B Wholesale &amp; B2C Retail Checkout</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="../07-supplier-dashboard/" class="text-label-md text-on-surface-variant hover:text-primary">Supplier Hub</a>
+        <a href="../08-admin-dashboard/" class="text-label-md text-on-surface-variant hover:text-primary">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../01-homepage/" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight">Meet the People</span>
+          <span class="font-label text-label-sm text-primary leading-tight">MARKETPLACE</span>
+        </div>
+      </a>
+
+      <form action="../product-listing/ProductListing.html" class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden focus-within:border-primary">
+        <input type="search" placeholder="Search products, SKUs, or verified suppliers..." class="flex-1 bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant text-body-md px-3.5 py-2.5 focus:ring-0">
+        <button type="submit" class="bg-primary text-on-primary font-label text-label-lg px-5 py-2.5 hover:opacity-90 flex items-center gap-1.5 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          <span class="hidden sm:inline">Search</span>
+        </button>
+      </form>
+
+      <nav aria-label="Global actions" class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3">
+        <a href="../12-login-pc/" class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-label-md text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="hidden sm:inline">Sign In</span>
+        </a>
+        <a href="../06-customer-dashboard/#inquiries" aria-label="Inquiry Basket (2)" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">request_quote</span>
+          <span class="hidden md:inline text-label-md">Inquiries</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">2</span>
+        </a>
+        <a href="../05-cart-checkout/" aria-label="Cart (3)" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span class="hidden md:inline text-label-md">Cart</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-6 overflow-x-auto">
+        <a href="../18-categories-browse-pc/" class="text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0">All Categories</a>
+        <a href="../19-deals-flash-sale-pc/" class="text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap shrink-0">Flash Deals</a>
+        <a href="../44-about-us-pc/" class="text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0">About Us</a>
+        <a href="../45-contact-us-pc/" class="text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0">Contact</a>
+        <a href="../46-faq-pc/" class="text-label-md text-primary whitespace-nowrap shrink-0">FAQ</a>
+        <a href="../47-policies-pc/" class="text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0">Policies</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
+    <!-- FAQ Search Hero -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-6 sm:p-8 flex flex-col gap-4">
+      <h1 class="font-headline text-headline-lg text-on-surface">Frequently Asked Questions</h1>
+      <p class="text-body-md text-on-surface-variant">Answers for B2B wholesale buyers, B2C retail shoppers, and verified marketplace suppliers.</p>
+      <div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden focus-within:border-primary max-w-xl">
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant pl-3.5" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search FAQ topics (e.g., MOQ, escrow, freight, KYC)..." class="flex-1 bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant text-body-sm px-3 py-2.5 focus:ring-0">
+      </div>
+    </section>
+
+    <!-- 6 Grouped Accordion Sections -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 1. Buying Wholesale -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-title-lg text-primary">1. Buying Wholesale (B2B)</h2>
+        <details open class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">How does MOQ tier pricing work?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Selecting a quantity that meets or exceeds a supplier&#39;s Minimum Order Quantity automatically unlocks the lower unit tier at checkout.</p>
+        </details>
+        <details class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">Can I request custom OEM packaging or branding?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Yes. Use &#34;Send Inquiry&#34; on any product page or post an RFQ to negotiate custom logos, cartons, and lead times.</p>
+        </details>
+      </section>
+
+      <!-- 2. Retail Orders -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-title-lg text-primary">2. Retail Orders (B2C)</h2>
+        <details open class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">Can I buy just 1 piece without meeting MOQ?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Yes. Products marked B2C Retail Ready allow single-unit checkout immediately at the listed retail price.</p>
+        </details>
+        <details class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">How fast do single-unit orders ship?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">In-stock B2C orders dispatch within 48 hours via DHL Express or FedEx Priority (3–6 business days).</p>
+        </details>
+      </section>
+
+      <!-- 3. Payments & Trade Assurance -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-title-lg text-primary">3. Payments &amp; Trade Assurance</h2>
+        <details open class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">How does Trade Assurance escrow protect my funds?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Your payment is held securely in escrow and only released to the supplier after you confirm delivery and quality.</p>
+        </details>
+        <details class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">Which payment methods are accepted?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Major credit/debit cards, ACH/SEPA bank transfers, and corporate wire (T/T) for wholesale invoices.</p>
+        </details>
+      </section>
+
+      <!-- 4. Shipping -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-title-lg text-primary">4. Shipping &amp; Customs</h2>
+        <details open class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">Do you support DDP (Delivered Duty Paid)?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Yes, most EU and North American routes include pre-calculated DDP customs clearance at checkout.</p>
+        </details>
+        <details class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">Where can I track my shipment?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Visit Order Tracking in your Customer Dashboard for live carrier milestones and waybill numbers.</p>
+        </details>
+      </section>
+
+      <!-- 5. Suppliers -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-title-lg text-primary">5. Suppliers &amp; Verification</h2>
+        <details open class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">How do I earn the Verified Supplier badge?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Submit your business license, tax registration, and factory inspection photos in the Supplier KYC portal.</p>
+        </details>
+        <details class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">What are the platform commission rates?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Default rates are 3.5% on B2B wholesale orders and 6.0% on B2C single-unit retail orders.</p>
+        </details>
+      </section>
+
+      <!-- 6. Disputes -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-title-lg text-primary">6. Disputes &amp; Refunds</h2>
+        <details open class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">What if goods arrive damaged or off-spec?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Open a dispute within 14 days of delivery from Order Tracking with photo evidence to freeze escrow payout.</p>
+        </details>
+        <details class="bg-surface-container-low border border-outline-variant rounded p-3.5">
+          <summary class="font-title text-title-sm text-on-surface cursor-pointer">How long do approved refunds take?</summary>
+          <p class="mt-2 text-body-sm text-on-surface-variant">Escrow refunds are issued back to your original payment method within 3–5 business days.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="col-span-2 md:col-span-1 flex flex-col gap-2">
+        <span class="font-headline text-title-md text-on-surface">Meet the People Marketplace</span>
+        <p class="text-body-sm text-on-surface-variant">Global B2B wholesale &amp; B2C retail commerce with verified trade protection.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface">For Buyers</h3>
+        <a href="../02-product-listing-search/" class="text-body-sm text-on-surface-variant hover:text-primary">Browse Catalog</a>
+        <a href="../46-faq-pc/" class="text-body-sm text-on-surface-variant hover:text-primary">Buyer FAQ</a>
+        <a href="../06-customer-dashboard/" class="text-body-sm text-on-surface-variant hover:text-primary">Customer Dashboard</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface">For Suppliers</h3>
+        <a href="../04-supplier-store-page/" class="text-body-sm text-on-surface-variant hover:text-primary">Supplier Storefronts</a>
+        <a href="../07-supplier-dashboard/" class="text-body-sm text-on-surface-variant hover:text-primary">Supplier Dashboard</a>
+      </div>
+      <div class="flex flex-col gap-2">
+        <h3 class="font-label text-label-md text-on-surface">Company &amp; Legal</h3>
+        <a href="../44-about-us-pc/" class="text-body-sm text-on-surface-variant hover:text-primary">About Us</a>
+        <a href="../45-contact-us-pc/" class="text-body-sm text-on-surface-variant hover:text-primary">Contact Us</a>
+        <a href="../47-policies-pc/" class="text-body-sm text-on-surface-variant hover:text-primary">Policies &amp; Terms</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

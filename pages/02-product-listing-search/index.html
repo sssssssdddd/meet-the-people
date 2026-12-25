@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-surface-dim border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">verified_user</span>
+          <span>Trade Assurance Protected</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="../07-supplier-dashboard/" class="text-label-md text-on-surface-variant hover:text-primary">Supplier Hub</a>
+        <a href="../08-admin-dashboard/" class="text-label-md text-on-surface-variant hover:text-primary">Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../01-homepage/" class="flex items-center shrink-0 rounded-md bg-on-surface px-2.5 py-1">
+        <img src="../../assets/logo.png" alt="Meet the People Marketplace" class="h-9 w-auto object-contain">
+      </a>
+
+      <form action="ProductListing.html" class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl flex items-center bg-surface-container-lowest border border-outline-variant rounded overflow-hidden focus-within:border-primary">
+        <input type="search" value="Electronics &amp; Power" aria-label="Search marketplace" class="flex-1 bg-transparent border-0 text-on-surface text-body-md px-3.5 py-2.5 focus:ring-0">
+        <button type="submit" class="bg-primary text-on-primary font-label text-label-lg px-5 py-2.5 hover:opacity-90 flex items-center gap-1.5 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          <span class="hidden sm:inline">Search</span>
+        </button>
+      </form>
+
+      <nav aria-label="Global actions" class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3">
+        <a href="../06-customer-dashboard/" class="inline-flex items-center gap-1.5 px-3 py-2 rounded text-label-md text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span class="hidden sm:inline">Account</span>
+        </a>
+        <a href="../06-customer-dashboard/#inquiries" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">request_quote</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary text-label-sm tabular-nums">2</span>
+        </a>
+        <a href="../05-cart-checkout/" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary text-label-sm tabular-nums">3</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Top Results Bar & Mode Toggle -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-outline-variant">
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface">All Marketplace Products</h1>
+        <p class="text-body-sm text-on-surface-variant tabular-nums">Showing 1,284 verified listings across wholesale &amp; retail</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- B2B / B2C Toggle -->
+        <div role="group" aria-label="Buying mode" class="inline-flex rounded bg-surface-container border border-outline-variant p-1">
+          <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Both B2B + B2C</button>
+          <button type="button" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md">Wholesale Only</button>
+          <button type="button" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md">Retail Ready</button>
+        </div>
+        <select aria-label="Sort products" class="rounded bg-surface-container border border-outline-variant text-on-surface text-label-md py-2 pl-3 pr-8 focus:border-primary focus:ring-0">
+          <option>Sort: Best Match</option>
+          <option>Price: Low to High</option>
+          <option>Lowest MOQ First</option>
+          <option>Top Rated Suppliers</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 pt-6 items-start">
+      <!-- Filters Sidebar -->
+      <aside class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface">Filters</h2>
+          <button type="button" class="text-label-md text-primary hover:underline">Reset</button>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
+          <h3 class="font-label text-label-md text-on-surface">Supplier Verification</h3>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>Verified Suppliers Only</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>Trade Assurance</span>
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
+          <h3 class="font-label text-label-md text-on-surface">Category</h3>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" checked class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>Consumer Electronics</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>Energy &amp; Solar</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>Technical Apparel</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>Commercial Kitchen</span>
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
+          <h3 class="font-label text-label-md text-on-surface">Price Range (USD)</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="number" placeholder="Min $" value="10" class="w-full rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-2.5 py-2 tabular-nums">
+            <input type="number" placeholder="Max $" value="800" class="w-full rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-2.5 py-2 tabular-nums">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
+          <h3 class="font-label text-label-md text-on-surface">Max MOQ</h3>
+          <select aria-label="Maximum MOQ" class="w-full rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm py-2 px-2.5">
+            <option>Any MOQ</option>
+            <option>1 – 10 pieces</option>
+            <option>Up to 50 pieces</option>
+            <option>100+ bulk only</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
+          <h3 class="font-label text-label-md text-on-surface">Supplier Country</h3>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>China (Shenzhen / Ningbo)</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>United States</span>
+          </label>
+          <label class="flex items-center gap-2.5 text-body-md text-on-surface cursor-pointer">
+            <input type="checkbox" class="rounded bg-surface-container-lowest border-outline text-primary focus:ring-primary">
+            <span>Germany &amp; Italy</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Product Grid -->
+      <section class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div class="p-4 flex flex-col gap-3">
+            <a href="../03-product-details/" class="block aspect-square rounded bg-surface-container-low overflow-hidden">
+              <img src="images/image_1.png" alt="Pro ANC Wireless Earbuds V5.3" class="w-full h-full object-cover">
+            </a>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Verified</span>
+              <span class="text-body-sm text-on-surface-variant tabular-nums">4.8 ★ (214)</span>
+            </div>
+            <a href="../03-product-details/" class="hover:text-primary"><h3 class="font-title text-title-md text-on-surface">Pro ANC Wireless Earbuds V5.3</h3></a>
+            <p class="text-body-sm text-on-surface-variant">Shenzhen SoundCraft Tech · CN</p>
+            <div class="bg-surface-container-low rounded p-2.5 flex flex-col gap-1 border border-outline-variant">
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">10–49 pcs</span><span class="text-primary font-title tabular-nums">$16.50</span></div>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">50+ pcs (MOQ)</span><span class="text-primary font-title tabular-nums">$14.80</span></div>
+              <div class="flex justify-between text-body-sm pt-1 border-t border-outline-variant"><span class="text-on-surface-variant">Retail (1 pc)</span><span class="text-on-surface font-title tabular-nums">$39.00</span></div>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex gap-2">
+            <a href="../03-product-details/" class="flex-1 text-center py-2 px-3 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">View Tiers</a>
+            <a href="../05-cart-checkout/" class="py-2 px-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md">Cart</a>
+          </footer>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div class="p-4 flex flex-col gap-3">
+            <a href="../03-product-details/" class="block aspect-square rounded bg-surface-container-low overflow-hidden">
+              <img src="images/image_2.png" alt="1000W LiFePO4 Solar Power Station" class="w-full h-full object-cover">
+            </a>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Verified</span>
+              <span class="text-body-sm text-on-surface-variant tabular-nums">4.9 ★ (98)</span>
+            </div>
+            <a href="../03-product-details/" class="hover:text-primary"><h3 class="font-title text-title-md text-on-surface">1000W LiFePO4 Solar Power Station</h3></a>
+            <p class="text-body-sm text-on-surface-variant">VoltPeak Energy Ltd. · CN</p>
+            <div class="bg-surface-container-low rounded p-2.5 flex flex-col gap-1 border border-outline-variant">
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">10–49 pcs</span><span class="text-primary font-title tabular-nums">$285.00</span></div>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">50+ pcs</span><span class="text-primary font-title tabular-nums">$258.00</span></div>
+              <div class="flex justify-between text-body-sm pt-1 border-t border-outline-variant"><span class="text-on-surface-variant">Retail (1 pc)</span><span class="text-on-surface font-title tabular-nums">$549.00</span></div>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex gap-2">
+            <a href="../03-product-details/" class="flex-1 text-center py-2 px-3 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">View Tiers</a>
+            <a href="../05-cart-checkout/" class="py-2 px-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md">Cart</a>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div class="p-4 flex flex-col gap-3">
+            <a href="../03-product-details/" class="block aspect-square rounded bg-surface-container-low overflow-hidden">
+              <img src="images/image_3.png" alt="CNC Aluminum 75% Keyboard" class="w-full h-full object-cover">
+            </a>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Verified</span>
+              <span class="text-body-sm text-on-surface-variant tabular-nums">4.7 ★ (163)</span>
+            </div>
+            <a href="../03-product-details/" class="hover:text-primary"><h3 class="font-title text-title-md text-on-surface">CNC Aluminum 75% Keyboard</h3></a>
+            <p class="text-body-sm text-on-surface-variant">KeyForge Precision · CN</p>
+            <div class="bg-surface-container-low rounded p-2.5 flex flex-col gap-1 border border-outline-variant">
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">25–99 pcs</span><span class="text-primary font-title tabular-nums">$46.50</span></div>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">100+ pcs</span><span class="text-primary font-title tabular-nums">$41.00</span></div>
+              <div class="flex justify-between text-body-sm pt-1 border-t border-outline-variant"><span class="text-on-surface-variant">Retail (1 pc)</span><span class="text-on-surface font-title tabular-nums">$119.00</span></div>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex gap-2">
+            <a href="../03-product-details/" class="flex-1 text-center py-2 px-3 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">View Tiers</a>
+            <a href="../05-cart-checkout/" class="py-2 px-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md">Cart</a>
+          </footer>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div class="p-4 flex flex-col gap-3">
+            <a href="../03-product-details/" class="block aspect-square rounded bg-surface-container-low overflow-hidden">
+              <img src="images/image_4.png" alt="All-Weather 3L Technical Shell Jacket" class="w-full h-full object-cover">
+            </a>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Verified</span>
+              <span class="text-body-sm text-on-surface-variant tabular-nums">4.8 ★ (142)</span>
+            </div>
+            <a href="../03-product-details/" class="hover:text-primary"><h3 class="font-title text-title-md text-on-surface">All-Weather 3L Shell Jacket</h3></a>
+            <p class="text-body-sm text-on-surface-variant">ApexOutdoor Apparel · VN</p>
+            <div class="bg-surface-container-low rounded p-2.5 flex flex-col gap-1 border border-outline-variant">
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">30–99 pcs</span><span class="text-primary font-title tabular-nums">$34.00</span></div>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">100+ pcs</span><span class="text-primary font-title tabular-nums">$28.50</span></div>
+              <div class="flex justify-between text-body-sm pt-1 border-t border-outline-variant"><span class="text-on-surface-variant">Retail (1 pc)</span><span class="text-on-surface font-title tabular-nums">$89.00</span></div>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex gap-2">
+            <a href="../03-product-details/" class="flex-1 text-center py-2 px-3 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">View Tiers</a>
+            <a href="../05-cart-checkout/" class="py-2 px-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md">Cart</a>
+          </footer>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div class="p-4 flex flex-col gap-3">
+            <a href="../03-product-details/" class="block aspect-square rounded bg-surface-container-low overflow-hidden">
+              <img src="images/image_5.png" alt="Dual-Boiler Commercial Espresso Machine" class="w-full h-full object-cover">
+            </a>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Verified</span>
+              <span class="text-body-sm text-on-surface-variant tabular-nums">4.9 ★ (74)</span>
+            </div>
+            <a href="../03-product-details/" class="hover:text-primary"><h3 class="font-title text-title-md text-on-surface">Dual-Boiler Espresso Machine</h3></a>
+            <p class="text-body-sm text-on-surface-variant">Milano BrewEquip · IT</p>
+            <div class="bg-surface-container-low rounded p-2.5 flex flex-col gap-1 border border-outline-variant">
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">5–19 pcs</span><span class="text-primary font-title tabular-nums">$640.00</span></div>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">20+ pcs</span><span class="text-primary font-title tabular-nums">$580.00</span></div>
+              <div class="flex justify-between text-body-sm pt-1 border-t border-outline-variant"><span class="text-on-surface-variant">Retail (1 pc)</span><span class="text-on-surface font-title tabular-nums">$1,180</span></div>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex gap-2">
+            <a href="../03-product-details/" class="flex-1 text-center py-2 px-3 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">View Tiers</a>
+            <a href="../05-cart-checkout/" class="py-2 px-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md">Cart</a>
+          </footer>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div class="p-4 flex flex-col gap-3">
+            <a href="../03-product-details/" class="block aspect-square rounded bg-surface-container-low overflow-hidden">
+              <img src="images/image_6.png" alt="Modular Industrial LED Panel 120W" class="w-full h-full object-cover">
+            </a>
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Verified</span>
+              <span class="text-body-sm text-on-surface-variant tabular-nums">4.8 ★ (112)</span>
+            </div>
+            <a href="../03-product-details/" class="hover:text-primary"><h3 class="font-title text-title-md text-on-surface">Modular LED Panel 120W</h3></a>
+            <p class="text-body-sm text-on-surface-variant">LumenCore Industrial · DE</p>
+            <div class="bg-surface-container-low rounded p-2.5 flex flex-col gap-1 border border-outline-variant">
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">10–49 pcs</span><span class="text-primary font-title tabular-nums">$42.00</span></div>
+              <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">50+ pcs</span><span class="text-primary font-title tabular-nums">$38.00</span></div>
+              <div class="flex justify-between text-body-sm pt-1 border-t border-outline-variant"><span class="text-on-surface-variant">Retail (1 pc)</span><span class="text-on-surface font-title tabular-nums">$85.00</span></div>
+            </div>
+          </div>
+          <footer class="p-4 pt-0 flex gap-2">
+            <a href="../03-product-details/" class="flex-1 text-center py-2 px-3 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">View Tiers</a>
+            <a href="../05-cart-checkout/" class="py-2 px-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md">Cart</a>
+          </footer>
+        </article>
+      </section>
+    </div>
+  </main>
+
+
+
+</body></html>

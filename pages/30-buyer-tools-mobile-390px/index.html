@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Tools Mobile (390px) — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Compact Mobile Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+    <a href="../09-mobile-homepage-390px/" class="flex items-center gap-2 min-w-0">
+      <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+      </span>
+      <div class="flex flex-col min-w-0">
+        <span class="font-headline text-title-sm text-on-surface leading-tight truncate">Buyer Tools</span>
+        <span class="font-label text-label-sm text-primary leading-tight">MEET THE PEOPLE</span>
+      </div>
+    </a>
+    <a href="../11-mobile-cart-checkout-390px/" aria-label="Cart (3)" class="relative p-2 rounded bg-surface-container border border-outline-variant text-on-surface shrink-0">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+      <span class="absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center tabular-nums">3</span>
+    </a>
+  </header>
+
+  <main class="flex-1 px-4 py-4 pb-24 flex flex-col gap-6">
+    <!-- Section 1: Wishlist Grid -->
+    <section aria-labelledby="mob-wishlist" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h1 id="mob-wishlist" class="font-headline text-title-lg text-on-surface">1. Saved Wishlist</h1>
+        <a href="../21-wishlist-favorites-pc/" class="text-label-sm text-primary">View all (4)</a>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <article class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <img src="../../assets/logo.png" alt="Pro ANC Earbuds" class="w-full h-24 object-cover">
+          <div class="p-2.5 flex flex-col gap-1.5">
+            <p class="font-title text-title-sm text-on-surface leading-snug truncate">Pro ANC Earbuds</p>
+            <div class="flex items-baseline justify-between tabular-nums">
+              <span class="font-title text-title-sm text-primary">$14.80</span>
+              <span class="text-body-sm text-on-surface-variant">$34 ret</span>
+            </div>
+            <a href="../11-mobile-cart-checkout-390px/" class="text-center py-1.5 rounded bg-primary text-on-primary font-label text-label-sm">Move to Cart</a>
+          </div>
+        </article>
+        <article class="bg-surface-container border border-outline-variant rounded-md overflow-hidden flex flex-col">
+          <img src="images/image_1.png" alt="1000W Power Station" class="w-full h-24 object-cover">
+          <div class="p-2.5 flex flex-col gap-1.5">
+            <p class="font-title text-title-sm text-on-surface leading-snug truncate">1000W Solar Station</p>
+            <div class="flex items-baseline justify-between tabular-nums">
+              <span class="font-title text-title-sm text-primary">$285</span>
+              <span class="text-body-sm text-on-surface-variant">$449 ret</span>
+            </div>
+            <a href="../11-mobile-cart-checkout-390px/" class="text-center py-1.5 rounded bg-primary text-on-primary font-label text-label-sm">Move to Cart</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Compare Mini-Table -->
+    <section aria-labelledby="mob-compare" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 id="mob-compare" class="font-headline text-title-lg text-on-surface">2. Compare Mini-Table</h2>
+        <a href="../22-compare-products-pc/" class="text-label-sm text-primary">Full table →</a>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+        <table class="w-full text-left border-collapse text-body-sm tabular-nums">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-outline-variant">
+              <th class="p-2.5 font-label text-label-sm text-on-surface-variant">Spec</th>
+              <th class="p-2.5 font-label text-label-sm text-primary">Earbuds</th>
+              <th class="p-2.5 font-label text-label-sm text-on-surface">LED 120W</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr>
+              <td class="p-2.5 text-on-surface-variant">B2B Tier</td>
+              <td class="p-2.5 text-primary font-title">$14.80</td>
+              <td class="p-2.5 text-on-surface">$38.00</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 text-on-surface-variant">MOQ</td>
+              <td class="p-2.5 text-on-surface">25 pcs</td>
+              <td class="p-2.5 text-on-surface">10 pcs</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 text-on-surface-variant">Rating</td>
+              <td class="p-2.5 text-on-surface">4.9 ★</td>
+              <td class="p-2.5 text-on-surface">4.9 ★</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Notifications List -->
+    <section aria-labelledby="mob-notifs" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 id="mob-notifs" class="font-headline text-title-lg text-on-surface">3. Notifications</h2>
+        <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-sm tabular-nums">2 Unread</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <div class="bg-surface-container border border-primary/40 rounded-md p-3 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">local_shipping</span>
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface">Order #MTP-88412 is In Transit</p>
+            <p class="text-body-sm text-on-surface-variant">Cleared LA customs · 12m ago</p>
+          </div>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-md p-3 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-success text-[18px] shrink-0 mt-0.5" aria-hidden="true">request_quote</span>
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface">SoundCraft replied to your RFQ</p>
+            <p class="text-body-sm text-on-surface-variant">Quoted $14.50/pc for 150 pcs · 1h ago</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Order Tracking Timeline -->
+    <section aria-labelledby="mob-tracking" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 id="mob-tracking" class="font-headline text-title-lg text-on-surface">4. Order Tracking</h2>
+        <span class="font-mono text-label-sm text-primary tabular-nums">#MTP-88412</span>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-success font-label">✓ Paid → Packed → Shipped</span>
+          <span class="text-on-surface-variant tabular-nums">Dec 20–22</span>
+        </div>
+        <div class="p-2.5 rounded bg-primary-container/30 border border-primary flex items-center justify-between text-body-sm">
+          <span class="text-primary font-label">● In Transit · DHL Express</span>
+          <span class="text-on-surface tabular-nums">Est. Dec 28</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+          <span>○ Delivered</span>
+          <a href="../27-order-tracking-pc/" class="text-primary font-label">Full details →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 z-50 bg-surface-container-low border-t border-outline-variant px-2 py-2 grid grid-cols-5">
+    <a href="../09-mobile-homepage-390px/" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../20-categories-deals-mobile-390px/" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+      <span class="font-label text-label-sm">Deals</span>
+    </a>
+    <a href="../30-buyer-tools-mobile-390px/" class="flex flex-col items-center gap-0.5 text-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmarks</span>
+      <span class="font-label text-label-sm">Tools</span>
+    </a>
+    <a href="../11-mobile-cart-checkout-390px/" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+      <span class="font-label text-label-sm">Cart</span>
+    </a>
+    <a href="../13-login-mobile-390px/" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+      <span class="font-label text-label-sm">Account</span>
+    </a>
+  </nav>
+
+
+
+</body></html>

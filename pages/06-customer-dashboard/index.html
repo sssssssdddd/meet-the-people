@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Sidebar Navigation -->
+  <aside class="w-full lg:w-64 bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant p-4 lg:p-5 flex flex-col gap-6 shrink-0 lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+    <a href="../01-homepage/" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+      </span>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-sm text-on-surface leading-tight">Meet the People</span>
+        <span class="font-label text-label-sm text-primary leading-tight">BUYER PORTAL</span>
+      </div>
+    </a>
+
+    <nav aria-label="Customer sections" class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+      <a href="#orders" class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded bg-primary text-on-primary font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">package_2</span>
+        <span>Orders</span>
+      </a>
+      <a href="#inquiries" class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">request_quote</span>
+        <span>Inquiries Sent (2)</span>
+      </a>
+      <a href="#favorites" class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+        <span>Favorites (8)</span>
+      </a>
+      <a href="#messages" class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span>Messages</span>
+      </a>
+      <a href="#settings" class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+        <span>Account Settings</span>
+      </a>
+    </nav>
+
+    <div class="hidden lg:flex flex-col gap-2 mt-auto pt-4 border-t border-outline-variant">
+      <a href="../07-supplier-dashboard/" class="text-label-md text-on-surface-variant hover:text-primary">Switch to Supplier View →</a>
+      <a href="../01-homepage/" class="text-label-md text-on-surface-variant hover:text-primary">← Back to Marketplace</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-5 sm:p-8 flex flex-col gap-8 max-w-6xl">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface">Welcome back, Elena Rostova</h1>
+        <p class="text-body-sm text-on-surface-variant">NorthStar Retail Group · Verified B2B + B2C Buyer</p>
+      </div>
+      <a href="../02-product-listing-search/" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Browse New Lots</a>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+        <span class="text-body-sm text-on-surface-variant">Active Orders</span>
+        <span class="font-headline text-headline-md text-on-surface tabular-nums">4</span>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+        <span class="text-body-sm text-on-surface-variant">Open Inquiries</span>
+        <span class="font-headline text-headline-md text-primary tabular-nums">2</span>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+        <span class="text-body-sm text-on-surface-variant">Saved Suppliers</span>
+        <span class="font-headline text-headline-md text-on-surface tabular-nums">8</span>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-1">
+        <span class="text-body-sm text-on-surface-variant">Unread Messages</span>
+        <span class="font-headline text-headline-md text-on-surface tabular-nums">3</span>
+      </div>
+    </section>
+
+    <!-- Recent Orders Table -->
+    <section id="orders" class="flex flex-col gap-3">
+      <h2 class="font-headline text-headline-sm text-on-surface">Recent Orders</h2>
+      <div class="bg-surface-container border border-outline-variant rounded-md overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-high border-b border-outline-variant">
+            <tr>
+              <th class="px-4 py-3 text-label-md text-on-surface-variant">Order ID</th>
+              <th class="px-4 py-3 text-label-md text-on-surface-variant">Supplier</th>
+              <th class="px-4 py-3 text-label-md text-on-surface-variant">Type</th>
+              <th class="px-4 py-3 text-label-md text-on-surface-variant">Total</th>
+              <th class="px-4 py-3 text-label-md text-on-surface-variant">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr>
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">ORD-88412</td>
+              <td class="px-4 py-3 text-body-md text-on-surface">Shenzhen SoundCraft Tech</td>
+              <td class="px-4 py-3 text-body-sm text-on-surface-variant">B2B (50 pcs)</td>
+              <td class="px-4 py-3 text-body-md text-on-surface tabular-nums">$740.00</td>
+              <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">In Transit</span></td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-mono-md text-on-surface tabular-nums">ORD-88309</td>
+              <td class="px-4 py-3 text-body-md text-on-surface">KeyForge Precision</td>
+              <td class="px-4 py-3 text-body-sm text-on-surface-variant">B2C (2 pcs)</td>
+              <td class="px-4 py-3 text-body-md text-on-surface tabular-nums">$238.00</td>
+              <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Delivered</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Inquiries Sent & Messages -->
+    <section id="inquiries" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-sm text-on-surface">Inquiries Sent</h2>
+        <div class="p-3.5 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+          <div class="flex justify-between"><strong class="text-title-sm text-on-surface">RFQ #402 · 1000W Solar Station</strong><span class="text-label-sm text-primary">Quote Received</span></div>
+          <p class="text-body-sm text-on-surface-variant">VoltPeak Energy Ltd. quoted $252/unit for 80 pcs DDP Seattle.</p>
+        </div>
+        <div class="p-3.5 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1">
+          <div class="flex justify-between"><strong class="text-title-sm text-on-surface">RFQ #398 · Custom ANC Packaging</strong><span class="text-label-sm text-on-surface-variant">Awaiting Reply</span></div>
+          <p class="text-body-sm text-on-surface-variant">Shenzhen SoundCraft Tech · Requested OEM box dielines.</p>
+        </div>
+      </div>
+
+      <div id="settings" class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+        <h2 class="font-headline text-headline-sm text-on-surface">Account Settings &amp; Favorites</h2>
+        <p class="text-body-sm text-on-surface-variant">Default Shipping: 742 Harbor Industrial Pkwy, Seattle, WA</p>
+        <p class="text-body-sm text-on-surface-variant">Trade Assurance Escrow: Enabled for all B2B &amp; B2C orders</p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <a href="../04-supplier-store-page/" class="px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-primary">Saved: SoundCraft Tech</a>
+          <a href="../04-supplier-store-page/" class="px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-label-md text-on-surface hover:border-primary">Saved: VoltPeak Energy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>

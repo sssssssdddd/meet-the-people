@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-surface-container-low border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <a href="../01-homepage/" class="flex items-center shrink-0 rounded-md bg-on-surface px-2.5 py-1">
+        <img src="../../assets/logo.png" alt="Meet the People Marketplace" class="h-9 w-auto object-contain">
+      </a>
+      <a href="../01-homepage/" class="text-label-md text-on-surface-variant hover:text-on-surface">← Back to Marketplace</a>
+    </div>
+  </header>
+
+  <!-- Split Dark Panel -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex items-center">
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 rounded-lg overflow-hidden border border-outline-variant bg-surface-container">
+      <!-- Left Trade Panel -->
+      <div class="lg:col-span-6 relative bg-surface-container-low p-8 lg:p-10 flex flex-col justify-between gap-8">
+        <img src="images/image_1.png" alt="Global trade marketplace" class="absolute inset-0 w-full h-full object-cover opacity-20 pointer-events-none">
+        <div class="relative flex flex-col gap-4">
+          <span class="self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Global B2B &amp; B2C Access</span>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance">Source direct or manage your storefront in one account.</h1>
+          <p class="text-body-md text-on-surface-variant text-pretty">Track wholesale RFQs, instant retail orders, and Trade Assurance shipments from 14,200+ verified suppliers.</p>
+        </div>
+        <div class="relative grid grid-cols-2 gap-4 pt-6 border-t border-outline-variant">
+          <div>
+            <span class="font-headline text-headline-sm text-primary tabular-nums block">14,200+</span>
+            <span class="text-body-sm text-on-surface-variant">Audited Suppliers</span>
+          </div>
+          <div>
+            <span class="font-headline text-headline-sm text-on-surface tabular-nums block">100%</span>
+            <span class="text-body-sm text-on-surface-variant">Escrow Protected</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sign-In Form -->
+      <div class="lg:col-span-6 p-8 lg:p-10 flex flex-col gap-6 bg-surface-container">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-headline text-headline-md text-on-surface">Sign in to your account</h2>
+          <p class="text-body-sm text-on-surface-variant">Enter your buyer or supplier credentials below.</p>
+        </div>
+
+        <form action="../customer-dashboard/CustomerDashboard.html" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Work or Personal Email</span>
+            <input type="email" placeholder="elena@northstarretail.com" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-md px-3.5 py-2.5 focus:border-primary focus:ring-primary">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Password</span>
+              <a href="../16-forgot-password-pc/" class="text-label-sm text-primary hover:underline">Forgot Password?</a>
+            </div>
+            <input type="password" placeholder="••••••••••••" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-md px-3.5 py-2.5 focus:border-primary focus:ring-primary">
+          </label>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 px-5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 mt-1">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-px bg-outline-variant"></div>
+          <span class="text-body-sm text-on-surface-variant">or continue with</span>
+          <div class="flex-1 h-px bg-outline-variant"></div>
+        </div>
+
+        <!-- Phone-Tap & Google Options Placeholder -->
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">passkey</span>
+            <span>Phone Tap</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
+            <span>Google</span>
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-2 text-body-sm">
+          <span class="text-on-surface-variant">New to Meet the People?</span>
+          <div class="flex items-center gap-4">
+            <a href="../14-register-customer-pc/" class="font-label text-label-md text-primary hover:underline">Register Buyer</a>
+            <a href="../15-register-supplier-pc/" class="font-label text-label-md text-on-surface hover:text-primary">Become a Supplier</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+
+</body></html>

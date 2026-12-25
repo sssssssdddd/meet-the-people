@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Commission — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Left Sidebar -->
+  <aside class="w-full lg:w-64 bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant p-4 lg:p-5 flex flex-col gap-5 shrink-0 lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+    <a href="../01-homepage/" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+      </span>
+      <div class="flex flex-col">
+        <span class="font-headline text-title-sm text-on-surface leading-tight">Meet the People</span>
+        <span class="font-label text-label-sm text-primary leading-tight">ADMIN CONSOLE</span>
+      </div>
+    </a>
+
+    <nav aria-label="Admin navigation" class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
+      <a href="../08-admin-dashboard/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span><span>Overview</span>
+      </a>
+      <a href="../32-admin-users-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span><span>Users</span>
+      </a>
+      <a href="../33-admin-products-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span><span>Products</span>
+      </a>
+      <a href="../34-admin-orders-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span><span>Orders</span>
+      </a>
+      <a href="../35-admin-payments-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span><span>Payments</span>
+      </a>
+      <a href="../36-admin-commission-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">percent</span><span>Commission</span>
+      </a>
+      <a href="../37-admin-payouts-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span><span>Payouts</span>
+      </a>
+      <a href="../38-admin-coupons-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span><span>Coupons</span>
+      </a>
+      <a href="../27-order-tracking-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span><span>Shipping</span>
+      </a>
+      <a href="../18-categories-browse-pc/" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">web</span><span>CMS</span>
+      </a>
+      <a href="../08-admin-dashboard/#overview" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span><span>Reports</span>
+      </a>
+      <a href="../08-admin-dashboard/#settings" class="inline-flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-5 sm:p-8 flex flex-col gap-6 max-w-6xl">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface">Commission &amp; Fee Settings</h1>
+        <p class="text-body-sm text-on-surface-variant">Configure platform B2B wholesale &amp; B2C retail commission rates and category overrides.</p>
+      </div>
+      <button type="button" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90">Save Rate Changes</button>
+    </header>
+
+    <!-- Defaults + Revenue Summary -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 tabular-nums">
+      <div class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+        <span class="text-body-sm text-on-surface-variant">Default B2B Wholesale Rate</span>
+        <div class="flex items-center gap-2">
+          <input type="text" value="3.5%" aria-label="B2B default rate" class="w-28 rounded bg-surface-container-lowest border border-outline-variant text-primary font-headline text-headline-sm px-3 py-1.5">
+          <span class="text-label-sm text-on-surface-variant">Applied to MOQ orders</span>
+        </div>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-2">
+        <span class="text-body-sm text-on-surface-variant">Default B2C Retail Rate</span>
+        <div class="flex items-center gap-2">
+          <input type="text" value="6.0%" aria-label="B2C default rate" class="w-28 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-headline text-headline-sm px-3 py-1.5">
+          <span class="text-label-sm text-on-surface-variant">Applied to single-unit</span>
+        </div>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md p-5 flex flex-col gap-1">
+        <span class="text-body-sm text-on-surface-variant">Commission Revenue (30d)</span>
+        <span class="font-headline text-headline-md text-success">$124,680</span>
+        <span class="text-label-sm text-on-surface-variant">4.39% blended take rate</span>
+      </div>
+    </section>
+
+    <!-- Per-Category Rate Table -->
+    <section class="bg-surface-container border border-outline-variant rounded-md overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[700px]">
+        <thead>
+          <tr class="bg-surface-container-low border-b border-outline-variant text-label-sm text-on-surface-variant">
+            <th class="p-4">Category</th>
+            <th class="p-4">B2B Rate</th>
+            <th class="p-4">B2C Rate</th>
+            <th class="p-4">30d Fee Revenue</th>
+            <th class="p-4 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant text-body-sm tabular-nums">
+          <tr>
+            <td class="p-4 font-title text-title-sm text-on-surface">Consumer Electronics</td>
+            <td class="p-4 text-primary font-mono">3.5%</td>
+            <td class="p-4 text-on-surface font-mono">6.0%</td>
+            <td class="p-4 text-on-surface">$48,210</td>
+            <td class="p-4 text-right"><button type="button" class="text-label-sm text-primary hover:underline">Edit</button></td>
+          </tr>
+          <tr>
+            <td class="p-4 font-title text-title-sm text-on-surface">Energy &amp; Solar</td>
+            <td class="p-4 text-primary font-mono">3.0%</td>
+            <td class="p-4 text-on-surface font-mono">5.5%</td>
+            <td class="p-4 text-on-surface">$31,940</td>
+            <td class="p-4 text-right"><button type="button" class="text-label-sm text-primary hover:underline">Edit</button></td>
+          </tr>
+          <tr>
+            <td class="p-4 font-title text-title-sm text-on-surface">Commercial Kitchen</td>
+            <td class="p-4 text-primary font-mono">3.5%</td>
+            <td class="p-4 text-on-surface font-mono">6.0%</td>
+            <td class="p-4 text-on-surface">$24,180</td>
+            <td class="p-4 text-right"><button type="button" class="text-label-sm text-primary hover:underline">Edit</button></td>
+          </tr>
+          <tr>
+            <td class="p-4 font-title text-title-sm text-on-surface">Technical Apparel</td>
+            <td class="p-4 text-primary font-mono">4.0%</td>
+            <td class="p-4 text-on-surface font-mono">7.0%</td>
+            <td class="p-4 text-on-surface">$20,350</td>
+            <td class="p-4 text-right"><button type="button" class="text-label-sm text-primary hover:underline">Edit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+
+
+</body></html>

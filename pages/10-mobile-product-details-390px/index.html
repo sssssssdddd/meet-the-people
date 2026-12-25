@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Product Details (390px) — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Contextual Mobile Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+    <a href="../09-mobile-homepage-390px/" aria-label="Back" class="p-1.5 rounded bg-surface-container border border-outline-variant text-on-surface">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <span class="font-headline text-title-sm text-on-surface">Product Details</span>
+    <a href="../11-mobile-cart-checkout-390px/" aria-label="Cart (3)" class="relative p-1.5 rounded bg-surface-container border border-outline-variant text-on-surface">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+      <span class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center tabular-nums">3</span>
+    </a>
+  </header>
+
+  <main class="flex-1 px-4 py-4 pb-24 flex flex-col gap-5">
+    <!-- Gallery + Video Thumbnail -->
+    <section class="flex flex-col gap-2.5">
+      <div class="aspect-square rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+        <img src="../../assets/logo.png" alt="Pro ANC Wireless Earbuds V5.3" class="w-full h-full object-cover">
+      </div>
+      <div class="grid grid-cols-4 gap-2">
+        <button type="button" class="aspect-square rounded border-2 border-primary overflow-hidden bg-surface-container">
+          <img src="images/image_1.png" alt="Front view" class="w-full h-full object-cover">
+        </button>
+        <button type="button" class="aspect-square rounded border border-outline-variant overflow-hidden bg-surface-container">
+          <img src="images/image_2.png" alt="Setup view" class="w-full h-full object-cover">
+        </button>
+        <button type="button" class="aspect-square rounded border border-outline-variant overflow-hidden bg-surface-container">
+          <img src="images/image_3.png" alt="QC line" class="w-full h-full object-cover">
+        </button>
+        <button type="button" class="aspect-square rounded border border-outline-variant bg-surface-container-high flex flex-col items-center justify-center gap-0.5">
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">play_circle</span>
+          <span class="text-label-sm text-on-surface">Video</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Title & SKU -->
+    <section class="flex flex-col gap-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-mono text-mono-md text-on-surface-variant">SKU: SC-ANC-530B</span>
+        <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container text-label-sm">Trade Assurance</span>
+      </div>
+      <h1 class="font-headline text-headline-sm text-on-surface">Pro ANC Wireless Earbuds V5.3</h1>
+      <span class="text-body-sm text-on-surface-variant tabular-nums">4.8 ★ (214 reviews) · 4,820 sold</span>
+    </section>
+
+    <!-- MOQ Tiered Pricing -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-sm text-on-surface">Wholesale &amp; Retail Tiers</h2>
+        <span class="text-body-sm text-primary">MOQ 10 pcs</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="p-2.5 rounded bg-surface-container-low border border-outline-variant">
+          <span class="text-label-sm text-on-surface-variant block">Retail (1–9)</span>
+          <span class="font-headline text-title-lg text-on-surface tabular-nums">$39.00</span>
+        </div>
+        <div class="p-2.5 rounded bg-surface-container-low border border-primary">
+          <span class="text-label-sm text-primary block">10–49 pcs</span>
+          <span class="font-headline text-title-lg text-primary tabular-nums">$16.50</span>
+        </div>
+        <div class="p-2.5 rounded bg-surface-container-low border border-outline-variant">
+          <span class="text-label-sm text-on-surface-variant block">50–99 pcs</span>
+          <span class="font-headline text-title-lg text-on-surface tabular-nums">$14.80</span>
+        </div>
+        <div class="p-2.5 rounded bg-surface-container-low border border-outline-variant">
+          <span class="text-label-sm text-on-surface-variant block">100+ pcs</span>
+          <span class="font-headline text-title-lg text-on-surface tabular-nums">$12.90</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Variants & Compact Quantity Stepper -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-3">
+      <div class="flex flex-col gap-1.5">
+        <span class="font-label text-label-sm text-on-surface">Finish: Matte Charcoal</span>
+        <div class="flex gap-2">
+          <button type="button" class="px-3 py-1.5 rounded border-2 border-primary bg-surface-container-high text-on-surface text-label-sm">Matte Charcoal</button>
+          <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant text-label-sm">Titanium Gray</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between pt-2.5 border-t border-outline-variant">
+        <span class="font-label text-label-md text-on-surface">Qty (Subtotal <strong class="text-primary tabular-nums">$740</strong>)</span>
+        <div class="inline-flex items-center rounded bg-surface-container-lowest border border-outline-variant">
+          <button type="button" aria-label="Decrease" class="px-3 py-1 text-on-surface">-</button>
+          <span class="px-3 py-1 font-mono text-mono-md text-on-surface tabular-nums">50</span>
+          <button type="button" aria-label="Increase" class="px-3 py-1 text-on-surface">+</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attributes / Specifications -->
+    <section class="bg-surface-container border border-outline-variant rounded-md overflow-hidden">
+      <div class="px-3.5 py-2.5 bg-surface-container-high border-b border-outline-variant">
+        <h2 class="font-title text-title-sm text-on-surface">Specifications</h2>
+      </div>
+      <table class="w-full text-left border-collapse">
+        <tbody class="divide-y divide-outline-variant text-body-sm">
+          <tr><th class="px-3.5 py-2 text-on-surface-variant w-2/5">Chipset</th><td class="px-3.5 py-2 text-on-surface">BES2600IHC · BT 5.3</td></tr>
+          <tr><th class="px-3.5 py-2 text-on-surface-variant">ANC</th><td class="px-3.5 py-2 text-on-surface">Hybrid -45dB + 6-Mic</td></tr>
+          <tr><th class="px-3.5 py-2 text-on-surface-variant">Battery</th><td class="px-3.5 py-2 text-on-surface tabular-nums">8h + 32h USB-C</td></tr>
+          <tr><th class="px-3.5 py-2 text-on-surface-variant">Rating</th><td class="px-3.5 py-2 text-on-surface">IPX5 · CE / FCC</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Supplier Card -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <a href="../04-supplier-store-page/" class="font-title text-title-sm text-on-surface">Shenzhen SoundCraft Tech</a>
+          <p class="text-body-sm text-on-surface-variant">6 Yrs · Shenzhen, CN · 98.4% On-Time</p>
+        </div>
+        <a href="../04-supplier-store-page/" class="px-2.5 py-1.5 rounded bg-surface-container-high border border-outline-variant text-label-sm text-on-surface shrink-0">Store</a>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+      <h2 class="font-title text-title-sm text-on-surface">Buyer Reviews (214)</h2>
+      <div class="p-2.5 rounded bg-surface-container-low border border-outline-variant">
+        <div class="flex justify-between text-body-sm"><strong class="text-on-surface">NordicAudio AB</strong><span class="text-primary tabular-nums">5.0 ★</span></div>
+        <p class="text-body-sm text-on-surface-variant">200 OEM units arrived in 6 days with zero defects.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Action Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-surface-container-low border-t border-outline-variant px-4 py-3 flex items-center gap-2.5">
+    <a href="../06-customer-dashboard/#inquiries" class="flex-1 text-center py-3 px-3 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md">Send Inquiry</a>
+    <a href="../11-mobile-cart-checkout-390px/" class="flex-1 text-center py-3 px-3 rounded bg-primary text-on-primary font-label text-label-md">Add to Cart</a>
+  </div>
+
+
+
+</body></html>

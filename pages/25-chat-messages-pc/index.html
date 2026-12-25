@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat &amp; Messages — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="../01-homepage/" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface leading-tight">Meet the People</span>
+          <span class="font-label text-label-sm text-primary leading-tight">TRADE MESSENGER</span>
+        </div>
+      </a>
+
+      <nav aria-label="Global actions" class="flex items-center gap-4">
+        <a href="../06-customer-dashboard/" class="text-label-md text-on-surface-variant hover:text-primary">Customer Dashboard</a>
+        <a href="../26-notifications-center-pc/" class="text-label-md text-on-surface-variant hover:text-primary">Notifications</a>
+        <a href="../05-cart-checkout/" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+          <span class="text-label-md">Cart (3)</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="bg-surface-container border border-outline-variant rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[680px]">
+      <!-- Left Inbox List -->
+      <aside class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-outline-variant bg-surface-container-low flex flex-col">
+        <div class="p-4 border-b border-outline-variant flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h1 class="font-headline text-headline-sm text-on-surface">Messages</h1>
+            <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">3 Unread</span>
+          </div>
+          <input type="search" placeholder="Search suppliers or orders..." class="w-full rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-sm px-3 py-2 focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="divide-y divide-outline-variant flex-1">
+          <!-- Active Thread -->
+          <button type="button" class="w-full text-left p-4 bg-surface-container border-l-2 border-primary flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-title text-title-sm text-on-surface truncate">Shenzhen SoundCraft Tech</span>
+                <span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container text-label-sm shrink-0">Verified</span>
+              </div>
+              <p class="text-body-sm text-on-surface mt-1 truncate">Yes, we can do $14.50/pc for 150 units...</p>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span class="text-label-sm text-on-surface-variant tabular-nums">10:42 AM</span>
+              <span class="min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+            </div>
+          </button>
+
+          <!-- Thread 2 -->
+          <button type="button" class="w-full text-left p-4 hover:bg-surface-container flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-title text-title-sm text-on-surface truncate">VoltPeak Energy Ltd.</span>
+                <span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container text-label-sm shrink-0">Verified</span>
+              </div>
+              <p class="text-body-sm text-on-surface-variant mt-1 truncate">Proforma invoice #VP-9042 attached.</p>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span class="text-label-sm text-on-surface-variant tabular-nums">Yesterday</span>
+              <span class="min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+            </div>
+          </button>
+
+          <!-- Thread 3 -->
+          <button type="button" class="w-full text-left p-4 hover:bg-surface-container flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <span class="font-title text-title-sm text-on-surface truncate block">Milano Barista Systems</span>
+              <p class="text-body-sm text-on-surface-variant mt-1 truncate">Sample shipment tracking updated.</p>
+            </div>
+            <span class="text-label-sm text-on-surface-variant tabular-nums shrink-0">Dec 22</span>
+          </button>
+
+          <!-- Thread 4 -->
+          <button type="button" class="w-full text-left p-4 hover:bg-surface-container flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <span class="font-title text-title-sm text-on-surface truncate block">NorthStar Retail (Buyer)</span>
+              <p class="text-body-sm text-on-surface-variant mt-1 truncate">Confirmed DDP delivery to LA warehouse.</p>
+            </div>
+            <span class="text-label-sm text-on-surface-variant tabular-nums shrink-0">Dec 20</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Conversation Thread -->
+      <section class="lg:col-span-8 flex flex-col justify-between bg-surface-container">
+        <!-- Thread Header -->
+        <div class="p-4 border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-primary-container text-primary font-headline text-title-md flex items-center justify-center">SS</span>
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Shenzhen SoundCraft Tech</h2>
+              <p class="text-body-sm text-on-surface-variant">Avg. response: 18 mins · Trade Assurance Supplier</p>
+            </div>
+          </div>
+          <a href="../04-supplier-store-page/" class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary">
+            View Storefront
+          </a>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="flex-1 p-5 flex flex-col gap-4 overflow-y-auto">
+          <!-- Embedded Product Card in Chat -->
+          <div class="self-start max-w-md bg-surface-container-low border border-outline-variant rounded-md p-3 flex items-center gap-3">
+            <img src="../../assets/logo.png" alt="Pro ANC Wireless Earbuds" class="w-14 h-14 rounded object-cover shrink-0">
+            <div class="min-w-0">
+              <span class="text-label-sm text-primary block">Referenced SKU · #ANC-880</span>
+              <a href="../03-product-details/" class="font-title text-title-sm text-on-surface hover:underline truncate block">Pro ANC Wireless Earbuds — Titanium</a>
+              <span class="text-body-sm text-on-surface-variant tabular-nums">Wholesale: $14.80/pc · MOQ 25</span>
+            </div>
+          </div>
+
+          <!-- Buyer Message -->
+          <div class="self-end max-w-lg bg-primary-container border border-primary/40 rounded-lg px-4 py-3 flex flex-col gap-1">
+            <p class="text-body-md text-on-surface">Hi team, we&#39;d like to order 150 pcs with custom matte-black packaging. Can you match $14.50/pc FOB Shenzhen?</p>
+            <span class="text-label-sm text-on-primary-container self-end tabular-nums">10:36 AM</span>
+          </div>
+
+          <!-- Supplier Reply -->
+          <div class="self-start max-w-lg bg-surface-container-high border border-outline-variant rounded-lg px-4 py-3 flex flex-col gap-1">
+            <p class="text-body-md text-on-surface">Yes, we can do $14.50/pc for 150 units including matte-black OEM box printing. Lead time is 7 business days after artwork sign-off.</p>
+            <span class="text-label-sm text-on-surface-variant self-end tabular-nums">10:42 AM</span>
+          </div>
+        </div>
+
+        <!-- Reply Box -->
+        <form action="../cart-checkout/CartAndCheckout.html" class="p-4 border-t border-outline-variant bg-surface-container-low flex items-center gap-3">
+          <button type="button" aria-label="Attach file" class="p-2.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">attach_file</span>
+          </button>
+          <input type="text" placeholder="Type your message or request a Trade Assurance order link..." class="flex-1 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-md px-3.5 py-2.5 focus:border-primary focus:ring-primary">
+          <button type="submit" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-90 inline-flex items-center gap-1.5 shrink-0">
+            <span>Send</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+
+
+</body></html>

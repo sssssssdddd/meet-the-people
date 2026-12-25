@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Cart &amp; Checkout (390px) — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Contextual Mobile Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+    <a href="../09-mobile-homepage-390px/" aria-label="Back to Marketplace" class="p-1.5 rounded bg-surface-container border border-outline-variant text-on-surface">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <div class="flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">verified_user</span>
+      <span class="font-headline text-title-sm text-on-surface">Cart &amp; Checkout</span>
+    </div>
+    <span class="text-label-sm text-on-surface-variant tabular-nums">3 items</span>
+  </header>
+
+  <main class="flex-1 px-4 py-4 pb-24 flex flex-col gap-5">
+    <!-- Stacked Cart Line Items -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-3">
+      <h1 class="font-headline text-title-md text-on-surface">Cart Items (B2B + B2C)</h1>
+
+      <!-- Item 1 -->
+      <div class="py-3 border-t border-outline-variant flex gap-3">
+        <img src="../../assets/logo.png" alt="Pro ANC Wireless Earbuds V5.3" class="w-16 h-16 rounded object-cover border border-outline-variant shrink-0">
+        <div class="flex-1 flex flex-col gap-1.5">
+          <p class="font-title text-title-sm text-on-surface leading-snug">Pro ANC Wireless Earbuds V5.3</p>
+          <span class="text-body-sm text-on-surface-variant">Wholesale MOQ 50 · $14.80/pc</span>
+          <div class="flex items-center justify-between pt-1">
+            <div class="inline-flex items-center rounded bg-surface-container-lowest border border-outline-variant">
+              <button type="button" aria-label="Decrease" class="px-2 py-0.5 text-on-surface">-</button>
+              <span class="px-2.5 py-0.5 font-mono text-mono-md text-on-surface tabular-nums">50</span>
+              <button type="button" aria-label="Increase" class="px-2 py-0.5 text-on-surface">+</button>
+            </div>
+            <span class="font-title text-title-sm text-primary tabular-nums">$740.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="py-3 border-t border-outline-variant flex gap-3">
+        <img src="images/image_1.png" alt="CNC Aluminum 75% Keyboard" class="w-16 h-16 rounded object-cover border border-outline-variant shrink-0">
+        <div class="flex-1 flex flex-col gap-1.5">
+          <p class="font-title text-title-sm text-on-surface leading-snug">CNC 75% Mechanical Keyboard</p>
+          <span class="text-body-sm text-on-surface-variant">Retail Sample · $119.00/pc</span>
+          <div class="flex items-center justify-between pt-1">
+            <div class="inline-flex items-center rounded bg-surface-container-lowest border border-outline-variant">
+              <button type="button" aria-label="Decrease" class="px-2 py-0.5 text-on-surface">-</button>
+              <span class="px-2.5 py-0.5 font-mono text-mono-md text-on-surface tabular-nums">2</span>
+              <button type="button" aria-label="Increase" class="px-2 py-0.5 text-on-surface">+</button>
+            </div>
+            <span class="font-title text-title-sm text-on-surface tabular-nums">$238.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stacked Order Summary -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+      <h2 class="font-headline text-title-md text-on-surface">Order Summary</h2>
+      <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">Wholesale Subtotal</span><span class="text-on-surface tabular-nums">$740.00</span></div>
+      <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">Retail Subtotal</span><span class="text-on-surface tabular-nums">$238.00</span></div>
+      <div class="flex justify-between text-body-sm"><span class="text-on-surface-variant">Air Express DDP</span><span class="text-on-surface tabular-nums">$68.00</span></div>
+      <div class="pt-2 border-t border-outline-variant flex justify-between items-baseline">
+        <span class="font-title text-title-md text-on-surface">Total Due</span>
+        <span class="font-headline text-headline-sm text-primary tabular-nums">$1,046.00</span>
+      </div>
+    </section>
+
+    <!-- Stacked Checkout Form -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+      <h2 class="font-headline text-title-md text-on-surface">Shipping Details</h2>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface">Contact Name</span>
+        <input type="text" value="Elena Rostova" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-3 py-2">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface">Address</span>
+        <input type="text" value="742 Harbor Industrial Pkwy, Seattle" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-3 py-2">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-on-surface">Shipping Method</span>
+        <select class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface text-body-sm px-3 py-2">
+          <option>Air Express DDP (5–7 days) — $68</option>
+          <option>Sea Freight LCL (18–25 days) — $34</option>
+        </select>
+      </label>
+    </section>
+
+    <!-- Payment Demo Placeholder -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-md text-on-surface">Payment (Demo)</h2>
+        <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container text-label-sm">No Real Charge</span>
+      </div>
+      <button type="button" class="p-3 rounded border-2 border-primary bg-surface-container-high text-left">
+        <span class="font-label text-label-md text-on-surface block">Corporate Card / Escrow</span>
+        <span class="text-body-sm text-on-surface-variant">Protected by Trade Assurance</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Checkout CTA -->
+  <div class="fixed bottom-0 inset-x-0 z-50 bg-surface-container-low border-t border-outline-variant px-4 py-3">
+    <a href="../06-customer-dashboard/" class="block w-full text-center py-3 px-4 rounded bg-primary text-on-primary font-label text-label-lg tabular-nums">
+      Place Protected Order · $1,046.00
+    </a>
+  </div>
+
+
+
+</body></html>

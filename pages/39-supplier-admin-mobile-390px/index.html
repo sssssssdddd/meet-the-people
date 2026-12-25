@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supplier &amp; Admin Mobile (390px) — Meet the People Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0F1115',
+        'on-background': '#F3F4F6',
+        'surface': '#0F1115',
+        'surface-dim': '#0B0D10',
+        'surface-bright': '#262B38',
+        'surface-container-lowest': '#12151C',
+        'surface-container-low': '#151821',
+        'surface-container': '#1B1F2A',
+        'surface-container-high': '#232836',
+        'surface-container-highest': '#2C3242',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#FF6B00',
+        'on-primary': '#0F1115',
+        'primary-container': '#2D1A0E',
+        'on-primary-container': '#FF9E5E',
+        'secondary': '#E5E7EB',
+        'on-secondary': '#111318',
+        'secondary-container': '#232836',
+        'on-secondary-container': '#E5E7EB',
+        'outline': '#4B5563',
+        'outline-variant': '#262C3A',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#11291B',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271500',
+        'warning-container': '#2B200B',
+        'on-warning-container': '#FCD34D',
+        'error': '#EF4444',
+        'on-error': '#1F0707',
+        'error-container': '#331416',
+        'on-error-container': '#FCA5A5',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Compact Mobile Header -->
+  <header class="sticky top-0 z-40 bg-surface-container-low border-b border-outline-variant px-4 py-3 flex items-center justify-between gap-2">
+    <a href="../09-mobile-homepage-390px/" class="flex items-center gap-2 min-w-0">
+      <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+      </span>
+      <div class="flex flex-col min-w-0">
+        <span class="font-headline text-title-sm text-on-surface leading-tight truncate">Supplier &amp; Admin</span>
+        <span class="font-label text-label-sm text-primary leading-tight">MEET THE PEOPLE</span>
+      </div>
+    </a>
+    <span class="px-2 py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Live</span>
+  </header>
+
+  <main class="flex-1 px-4 py-4 pb-24 flex flex-col gap-6">
+    <!-- Section 1: Add Product Quick Form -->
+    <section aria-labelledby="mob-add-prod" class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h1 id="mob-add-prod" class="font-headline text-title-lg text-on-surface">1. Add Product Quick Form</h1>
+        <a href="../31-add-product-supplier-pc/" class="text-label-sm text-primary">Full form →</a>
+      </div>
+      <input type="text" placeholder="Product title (e.g., ANC Earbuds)" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-sm px-3 py-2">
+      <div class="grid grid-cols-2 gap-2.5">
+        <input type="text" placeholder="B2B $14.80 (MOQ 25)" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-sm px-3 py-2 tabular-nums">
+        <input type="text" placeholder="B2C Retail $34.00" class="rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-on-surface-variant text-body-sm px-3 py-2 tabular-nums">
+      </div>
+      <button type="button" class="w-full py-2.5 rounded bg-primary text-on-primary font-label text-label-md">Submit for Approval</button>
+    </section>
+
+    <!-- Section 2: Admin Stats -->
+    <section aria-labelledby="mob-admin-stats" class="flex flex-col gap-3">
+      <h2 id="mob-admin-stats" class="font-headline text-title-lg text-on-surface">2. Admin Platform Stats</h2>
+      <div class="grid grid-cols-2 gap-3 tabular-nums">
+        <div class="bg-surface-container border border-outline-variant rounded-md p-3.5">
+          <span class="text-body-sm text-on-surface-variant block">GMV (30d)</span>
+          <span class="font-headline text-headline-sm text-on-surface">$2.84M</span>
+          <span class="text-label-sm text-success block">+22.1% MoM</span>
+        </div>
+        <div class="bg-surface-container border border-outline-variant rounded-md p-3.5">
+          <span class="text-body-sm text-on-surface-variant block">Escrow Held</span>
+          <span class="font-headline text-headline-sm text-primary">$418.9k</span>
+          <span class="text-label-sm text-on-surface-variant block">1,420 orders</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Pending Approvals List -->
+    <section aria-labelledby="mob-approvals" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 id="mob-approvals" class="font-headline text-title-lg text-on-surface">3. Pending Approvals</h2>
+        <span class="px-2 py-0.5 rounded bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">12 Queue</span>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-title text-title-sm text-on-surface truncate">Pro ANC Wireless Earbuds</p>
+            <p class="text-body-sm text-on-surface-variant">Shenzhen SoundCraft · $14.80</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" class="px-2.5 py-1.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Approve</button>
+            <button type="button" class="px-2.5 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-sm">Reject</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Payout Approvals -->
+    <section aria-labelledby="mob-payouts" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 id="mob-payouts" class="font-headline text-title-lg text-on-surface">4. Payout Approvals</h2>
+        <a href="../37-admin-payouts-pc/" class="text-label-sm text-primary">All (3) →</a>
+      </div>
+      <div class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="font-title text-title-sm text-on-surface truncate">Shenzhen SoundCraft Tech</p>
+          <p class="text-body-sm text-primary font-mono tabular-nums">$14,200.00 · SWIFT</p>
+        </div>
+        <button type="button" class="px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-sm shrink-0">Pay</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 z-50 bg-surface-container-low border-t border-outline-variant px-2 py-2 grid grid-cols-5">
+    <a href="../09-mobile-homepage-390px/" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../20-categories-deals-mobile-390px/" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apps</span>
+      <span class="font-label text-label-sm">Deals</span>
+    </a>
+    <a href="../30-buyer-tools-mobile-390px/" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmarks</span>
+      <span class="font-label text-label-sm">Tools</span>
+    </a>
+    <a href="../39-supplier-admin-mobile-390px/" class="flex flex-col items-center gap-0.5 text-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+      <span class="font-label text-label-sm">Console</span>
+    </a>
+    <a href="../13-login-mobile-390px/" class="flex flex-col items-center gap-0.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+      <span class="font-label text-label-sm">Account</span>
+    </a>
+  </nav>
+
+
+
+</body></html>
