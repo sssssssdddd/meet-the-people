@@ -617,6 +617,101 @@ body:not(.adminmode) main>.form:first-child{margin-top:48px}
  .profilehead{grid-template-columns:minmax(0,1fr)}
  .toolbar input,.toolbar select{width:100%}
 }
+
+/* === Stitch file exact layout, dark theme only (25 Dec 2026) ===
+   Tokens from downloaded Stitch files: max-w-7xl=1280, px-8=32, section=48,
+   gap-6=24, gap-8=32, rounded-xl=12, rounded-lg=8, rounded-full pills,
+   display-lg 48/56 Instrument Sans 700, headline-lg 32/40, headline-md 24/32,
+   title-lg 18/26, title-md 16/24, body Alata 16/24,14/21,13/18, label 14/20 600, label-md 12/16 */
+body:not(.adminmode){background:#12081F;color:#F5EFFC;font-family:'Alata',sans-serif;font-size:14px;line-height:21px}
+body:not(.adminmode) main{max-width:1280px;margin:0 auto;padding:0 32px 48px;width:100%}
+body:not(.adminmode) h1,body:not(.adminmode) h2,body:not(.adminmode) h3,body:not(.adminmode) h4{font-family:'Instrument Sans',sans-serif;color:#F5EFFC}
+body:not(.adminmode) h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.015em}
+body:not(.adminmode) h3{font-size:18px;line-height:26px;font-weight:600}
+body:not(.adminmode) header{background:#1E1233;border-bottom:1px solid #3B2763;box-shadow:none}
+body:not(.adminmode) .htop{max-width:1280px;margin:0 auto;padding:0 32px;min-height:64px}
+body:not(.adminmode) .hmenu{border-top:1px solid #3B2763}
+body:not(.adminmode) .hmenu nav{max-width:1280px;margin:0 auto;padding:0 32px;gap:24px}
+body:not(.adminmode) nav a,body:not(.adminmode) .navbtn{font-family:'Instrument Sans',sans-serif;font-size:14px;line-height:20px;font-weight:600;color:#BCA9D6;padding:12px 0}
+body:not(.adminmode) nav a:hover,body:not(.adminmode) .navbtn:hover{color:#F5EFFC}
+body:not(.adminmode) .btn{border-radius:999px;padding:12px 24px;font-family:'Instrument Sans',sans-serif;font-size:14px;line-height:20px;font-weight:600;background:#5B2EA6;color:#fff;border:1px solid transparent;transition:background .12s ease-out}
+body:not(.adminmode) .btn:hover{background:#432874;filter:none}
+body:not(.adminmode) .btn.alt{background:#AC3224}body:not(.adminmode) .btn.alt:hover{background:#5B2EA6}
+body:not(.adminmode) .btn.ghost{background:#1E1233;color:#F5EFFC;border:1px solid #3B2763}
+body:not(.adminmode) .btn.ghost:hover{background:#2A1A47}
+body:not(.adminmode) .btn.sm{padding:8px 16px;font-size:12px;line-height:16px}
+body:not(.adminmode) .card{background:#1E1233;border:1px solid #3B2763;border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+body:not(.adminmode) .grid{gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body:not(.adminmode) .tag{background:#2A1A47;color:#C9A8FF;border-radius:999px;padding:4px 10px;font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:14px;font-weight:600}
+body:not(.adminmode) input,body:not(.adminmode) select,body:not(.adminmode) textarea{background:#180D2B;color:#F5EFFC;border:1px solid #3B2763;border-radius:6px;padding:10px 16px;font-family:'Alata',sans-serif;font-size:14px;line-height:21px}
+body:not(.adminmode) label{font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:16px;font-weight:600;color:#F5EFFC}
+body:not(.adminmode) .mut{color:#BCA9D6;font-size:13px;line-height:18px}
+body:not(.adminmode) a{color:#C9A8FF}
+/* Hero: Stitch grid-cols-12 gap-8 py-section, col 7/5 */
+body:not(.adminmode) .hero2{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center;padding:48px 0}
+body:not(.adminmode) .hero2>div:first-child{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+body:not(.adminmode) .hero2 .pill{background:#2A1A47;color:#C9A8FF;border:1px solid #3B2763;border-radius:999px;padding:4px 12px;font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:16px;font-weight:600}
+body:not(.adminmode) .heroscopes{display:inline-flex;align-items:center;padding:4px;border-radius:999px;background:#241640;border:1px solid #3B2763;margin:0}
+body:not(.adminmode) .heroscopes button{padding:4px 14px;border-radius:999px;font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:16px;font-weight:600;color:#BCA9D6;background:none;border:0}
+body:not(.adminmode) .heroscopes button.on{background:#5B2EA6;color:#fff}
+body:not(.adminmode) .hero2 h1{font-size:48px;line-height:56px;font-weight:700;letter-spacing:-.02em;margin:0;color:#F5EFFC}
+body:not(.adminmode) .hero2 h1 span{color:#F5EFFC}
+body:not(.adminmode) .hero2 p{font-size:16px;line-height:24px;color:#BCA9D6;max-width:65ch;margin:0}
+body:not(.adminmode) .heroctas{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+body:not(.adminmode) .onlineline{display:flex;align-items:center;gap:24px;padding-top:8px;font-size:14px;color:#BCA9D6}
+body:not(.adminmode) .herocard{background:#1E1233;border:1px solid #3B2763;border-radius:12px;padding:16px;min-height:0;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+body:not(.adminmode) .herocard:after{display:none}
+body:not(.adminmode) .herocard .heroimg{position:static;width:100%;height:320px;object-fit:cover;border-radius:8px;display:block}
+body:not(.adminmode) .herocard .cap{position:static;background:none;border:0;padding:16px 8px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#F5EFFC}
+body:not(.adminmode) .herocard .cap b{font-family:'Instrument Sans',sans-serif;font-size:16px;line-height:24px;font-weight:600;color:#F5EFFC}
+body:not(.adminmode) .herocard .cap small{font-size:13px;line-height:18px;color:#BCA9D6}
+body:not(.adminmode) .freechip{background:rgba(232,93,74,.16);color:#FF9A8A;border-radius:999px;padding:4px 12px;font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:16px;font-weight:600;white-space:nowrap}
+/* Purpose: pb-section, head mb-6, featured p-8 border-2 grid 8/4 mb-6, cards grid-3 gap-6 p-6 */
+body:not(.adminmode) .st-section{padding:0 0 48px}
+body:not(.adminmode) .st-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+body:not(.adminmode) .st-head h2{margin:0}
+body:not(.adminmode) .st-head p{font-size:14px;line-height:21px;color:#BCA9D6;margin:0}
+body:not(.adminmode) .st-eyebrow{display:none}
+body:not(.adminmode) .purpose-feature{display:grid;grid-template-columns:8fr 4fr;gap:24px;align-items:center;background:#1E1233;border:2px solid #7B4FD0;border-radius:12px;padding:32px;margin-bottom:24px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+body:not(.adminmode) .purpose-feature h3{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.01em;margin:0}
+body:not(.adminmode) .purpose-feature p{font-size:16px;line-height:24px;color:#BCA9D6;max-width:65ch}
+body:not(.adminmode) .purpose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+body:not(.adminmode) .purpose-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;cursor:pointer;transition:border-color .12s ease-out}
+body:not(.adminmode) .purpose-card:hover{border-color:#7B4FD0;transform:none}
+body:not(.adminmode) .purpose-card .ico{width:40px;height:40px;border-radius:8px;background:#2A1A47;display:flex;align-items:center;justify-content:center;font-size:20px}
+body:not(.adminmode) .purpose-card .pchead{display:flex;align-items:center;justify-content:space-between}
+body:not(.adminmode) .onlinecount{font-family:'Red Hat Mono',monospace;font-size:13px;line-height:18px;color:#BCA9D6}
+body:not(.adminmode) .purpose-card .pclink{font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:16px;font-weight:600;color:#C9A8FF}
+/* How it works + AI banner as Stitch cards */
+body:not(.adminmode) .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body:not(.adminmode) .aibanner{background:#1E1233;border:1px solid #3B2763;border-radius:12px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+body:not(.adminmode) .aibanner h2{font-size:24px;line-height:32px}
+body:not(.adminmode) .aibanner p{color:#BCA9D6;font-size:14px;line-height:21px}
+/* Page head / info: Stitch max-w-5xl py-10, headline-lg */
+body:not(.adminmode) .st-pagehead{padding:40px 0 24px}
+body:not(.adminmode) .st-pagehead h1{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.015em;margin:0}
+body:not(.adminmode) .st-pagehead p{font-size:16px;line-height:24px;color:#BCA9D6;margin:8px 0 0;max-width:65ch}
+body:not(.adminmode) .infostats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 24px}
+body:not(.adminmode) .infostats .card{padding:20px;border-radius:12px;text-align:left}
+body:not(.adminmode) .infostats b{font-family:'Instrument Sans',sans-serif;font-size:32px;line-height:40px;color:#C9A8FF;display:block}
+body:not(.adminmode) .numcard{display:grid;grid-template-columns:auto 1fr;gap:16px;margin-bottom:24px}
+body:not(.adminmode) .faqitem{margin-bottom:24px}
+/* Auth: Stitch register max-w-4xl card p-8; login grid 7/5 p-8/p-7 */
+body:not(.adminmode) .authlayout{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:start;padding:48px 0;max-width:1024px;margin:0 auto}
+body:not(.adminmode) .authintro,body:not(.adminmode) .form{background:#1E1233;border:1px solid #3B2763;border-radius:12px;padding:32px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+body:not(.adminmode) .form{max-width:none;margin:0}
+body:not(.adminmode) .googlebtn{border-radius:999px;padding:10px 20px;background:#180D2B;color:#BCA9D6;border:1px solid #3B2763;font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600}
+/* Footer: Stitch minimal bar structure, owner columns kept inside 1280/32 */
+body:not(.adminmode) footer{background:#1E1233;border-top:1px solid #3B2763;color:#BCA9D6;padding:0}
+body:not(.adminmode) .footgrid{max-width:1280px;margin:0 auto;padding:24px 32px;gap:24px}
+body:not(.adminmode) .copyrightbar{border-top:1px solid #3B2763}
+body:not(.adminmode) .copyrightbar .inner{max-width:1280px;margin:0 auto;padding:16px 32px}
+body:not(.adminmode) .soc a{width:36px;height:36px;border-radius:999px;background:#241640;border:1px solid #3B2763;display:inline-flex;align-items:center;justify-content:center;color:#F5EFFC}
+@media(max-width:900px){body:not(.adminmode) main{padding:0 16px 32px}body:not(.adminmode) .htop,body:not(.adminmode) .hmenu nav,body:not(.adminmode) .footgrid,body:not(.adminmode) .copyrightbar .inner{padding-left:16px;padding-right:16px}
+body:not(.adminmode) .hero2,body:not(.adminmode) .purpose-feature,body:not(.adminmode) .authlayout,body:not(.adminmode) .aibanner{grid-template-columns:minmax(0,1fr)}
+body:not(.adminmode) .hero2{padding:32px 0}body:not(.adminmode) .hero2 h1{font-size:32px;line-height:38px}
+body:not(.adminmode) .purpose-grid,body:not(.adminmode) .steps3,body:not(.adminmode) .grid{grid-template-columns:minmax(0,1fr)}
+body:not(.adminmode) .infostats{grid-template-columns:1fr 1fr}body:not(.adminmode) .herocard .heroimg{height:240px}}
 </style></head><body>
 <script>(function(){var h=(location.hash||'').replace(/^#\//,'').split('?')[0];document.documentElement.dataset.route=h||'home';if(h==='admin')document.body.classList.add('adminmode')})();</script>
 <header>
@@ -653,17 +748,17 @@ body:not(.adminmode) main>.form:first-child{margin-top:48px}
 </header>
 <div id="verifybar"></div><main id="app"><div id="statichome">
 <section class="hero2"><div>
-<span class="pill">Free first • Purpose-driven conversations</span>
-<div class="heroscopes"><button class="on" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button onclick="setScope('GLOBAL')">🌍 Global</button></div>
-<h1>Meet people<br>by <span>purpose</span></h1>
-<p>Main target: <b>Business, Startup &amp; Product Ideas</b>. Validate your idea, find a co-founder, get honest feedback from real people — plus education help, adda and more.</p>
-<div class="heroctas"><a href="#/live"><button class="btn">⚡ Talk Now — Free</button></a>
-<a href="#/business"><button class="btn alt">Explore Business &amp; Startup</button></a>
+<div class="row" style="gap:12px"><span class="pill">✓ Free first • Purpose-driven conversations</span>
+<div class="heroscopes"><button class="on" onclick="setScope('BD')">Bangladesh</button><button onclick="setScope('GLOBAL')">Global</button></div></div>
+<h1>Meet people by purpose</h1>
+<p>Built for founders, builders, and curious minds. Validate your startup idea, find a co-founder, get honest product feedback, or talk through what matters—free first, open or hidden mode.</p>
+<div class="heroctas"><a href="#/live"><button class="btn alt">⚡ Talk Now — Free</button></a>
+<a href="#/business"><button class="btn">🚀 Explore Business &amp; Startup</button></a>
 <a href="#/register"><button class="btn ghost">Register Account</button></a></div>
-<p class="onlineline">🟢 Bangladesh / Global scope · Hidden-mode supported · Login required for chat</p></div>
+<div class="onlineline"><span><span class="dot"></span> Bangladesh / Global scope</span><span>• Hidden-mode supported</span></div></div>
 <div class="herocard"><img class="heroimg" src="https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?q=80&amp;w=1080&amp;auto=format&amp;fit=crop" alt="People meeting and talking about a business idea" loading="eager" decoding="async">
 <div class="cap"><div><b>Live Startup &amp; Idea Rooms</b><small>Match in ~20 seconds by topic</small></div><span class="freechip">Free Access</span></div></div></section>
-<section class="st-section" id="homepurpose"><div class="st-head"><div><p class="st-eyebrow">Most Active Purpose</p><h2>Choose your purpose</h2><p>Start where people are already talking — business first, then education, adda and more.</p></div><a href="#/categories"><button class="btn ghost">Browse All Categories</button></a></div>
+<section class="st-section" id="homepurpose"><div class="st-head"><div><h2>Choose your purpose</h2><p>Start with Business &amp; Startup or pick any conversation track.</p></div><a href="#/categories" style="font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600">Browse All Categories →</a></div>
 <div class="purpose-feature"><div><span class="tag">🚀 Most Active</span><h3>Business, Startup &amp; Product Ideas</h3><p>Validate your startup idea, find a co-founder, get honest product feedback.</p>
 <div class="chiprow"><span class="tag">Startup Idea Validation</span><span class="tag">Co-founder Finding</span><span class="tag">Product Idea Feedback</span></div></div>
 <div class="row"><a href="#/business"><button class="btn">Open Business Hub</button></a><a href="#/live"><button class="btn alt">⚡ Talk Now</button></a></div></div>
@@ -828,66 +923,71 @@ premium:['Premium','<p>Meet the People is <b>free</b> now. Premium (priority mat
 
 const HERO_IMG='https://images.unsplash.com/photo-1758518731706-be5d5230e5a5?q=80&w=1080&auto=format&fit=crop';
 const catById=id=>cats.find(c=>c.id===id)||{id,name:id,icon:'✨',online:0,description:''};
-function purposeCard(id,desc){const c=catById(id);return `<div class="card purpose-card" onclick="location.hash='#/category/${c.id}'"><div class="ico">${c.icon}</div><h3>${esc(c.name)}</h3><p class="mut">${esc(desc)}</p><p class="onlinecount"><span class="dot ${c.online?'on':''}"></span> ${c.online||0} online now</p><button class="btn sm ghost">Open</button></div>`}
-function purposeSection(){const b=catById('business');return `<div class="st-head"><div><p class="st-eyebrow">Most Active Purpose</p><h2>Choose your purpose</h2><p>Start where people are already talking — business first, then education, adda and more.</p></div><a href="#/categories"><button class="btn ghost">Browse All Categories</button></a></div>
-<div class="purpose-feature"><div><span class="tag">🚀 Most Active</span><h3>Business, Startup &amp; Product Ideas</h3>
-<p>Validate your startup idea, find a co-founder, get honest product feedback and meet mentors, freelancers and local business people.</p>
-<div class="chiprow">${['Startup Idea Validation','Co-founder Finding','Product Idea Feedback','Marketing & Sales','Funding'].map(x=>`<span class="tag">${x}</span>`).join('')}</div>
-<p class="onlinecount"><span class="dot ${b.online?'on':''}"></span> ${b.online||0} online now · ${scopeLabel()}</p></div>
-<div class="row"><a href="#/business"><button class="btn">Open Business Hub</button></a><button class="btn alt" onclick="location.hash='#/talk';talkNow('business')">⚡ Talk Now</button></div></div>
+function purposeCard(id,desc,link){const c=catById(id);return `<div class="card purpose-card" onclick="location.hash='#/category/${c.id}'"><div><div class="pchead"><span class="ico">${c.icon}</span><span class="onlinecount">${c.online||0} online</span></div><h3>${esc(c.name)}</h3><p class="mut">${esc(desc)}</p></div><span class="pclink">${link||'Browse →'}</span></div>`}
+function purposeSection(){const b=catById('business');return `<div class="st-head"><div><h2>Choose your purpose</h2><p>Start with Business &amp; Startup or pick any conversation track.</p></div><a href="#/categories" style="font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600">Browse All Categories →</a></div>
+<div class="purpose-feature"><div><div class="row" style="align-items:center"><span class="ico" style="width:44px;height:44px;border-radius:8px;background:#5B2EA6;display:inline-flex;align-items:center;justify-content:center;font-size:22px">💡</span><div><span style="color:#FF9A8A;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600">Most Active Purpose</span><h3>Business / Startup / Product Idea</h3></div></div>
+<p>Validate ideas, meet potential co-founders, review product roadmaps, plan local or export businesses, and get candid founder feedback.</p>
+<div class="chiprow">${['Idea Validation','Co-founder','Product Feedback','Funding','E-commerce','Local Business'].map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:12px"><span class="tag" style="background:rgba(21,128,61,.18);color:#4ADE80">● ${b.online||0} builders online</span>
+<div class="row"><a href="#/business"><button class="btn">Open Business Hub</button></a><button class="btn alt" onclick="location.hash='#/talk';talkNow('business')">Talk Now</button></div></div></div>
 <div class="purpose-grid">
-${purposeCard('education','Learn, teach, admission, BCS, English, coding and study-abroad guidance.')}
-${purposeCard('adda','Friendly adda and conversation when you feel lonely or just want to talk.')}
-${purposeCard('friends','Make new friends and meet people by district, interest and language.')}
-${purposeCard('health','Share health experiences with peers — support, not medical advice.')}
-${purposeCard('mind','Mental support and someone to listen — peers, not therapy.')}
-${purposeCard('consultancy','Consultancy, mentorship, legal, finance and visa guidance topics.')}
+${purposeCard('education','Study partners, IELTS & scholarship prep, coding mentors, and career transitions.','Browse Education →')}
+${purposeCard('adda','Warm, respectful everyday conversation when you want genuine company without pressure.','Join Adda →')}
+${purposeCard('friends','Meet thoughtful people around shared hobbies, books, travel, and city life.','Find Friends →')}
+${purposeCard('health','Fitness accountability, nutrition habits, and peer wellness check-ins.','Explore Health →')}
+${purposeCard('mind','Safe, hidden-mode peer listening for founder stress, burnout, and clarity.','Talk Safely →')}
+${purposeCard('consultancy','Focused 1-on-1 advice on legal setup, accounting, branding, and growth.','Find Advisors →')}
 </div>`}
-function heroSection(){return `<section class="hero2"><div>
-<span class="pill">Free first • Purpose-driven conversations</span>
-<div class="heroscopes"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')">🌍 Global</button></div>
-<h1>Meet people<br>by <span>purpose</span></h1>
-<p>Main target: <b>Business, Startup &amp; Product Ideas</b>. Validate your idea, find a co-founder, get honest feedback from real people — plus education help, adda and more. Public identity by default, hidden mode when you need it.</p>
-<div class="heroctas"><button class="btn" onclick="location.hash='#/talk';talkNow('business')">⚡ Talk Now — Free</button>
-<a href="#/business"><button class="btn alt">Explore Business &amp; Startup</button></a>
+function heroSection(){const total=cats.reduce((a,c)=>a+(c.online||0),0);return `<section class="hero2"><div>
+<div class="row" style="gap:12px"><span class="pill">✓ Free first • Purpose-driven conversations</span>
+<div class="heroscopes"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')">Bangladesh</button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')">Global</button></div></div>
+<h1>Meet people by purpose</h1>
+<p>Built for founders, builders, and curious minds. Validate your startup idea, find a co-founder, get honest product feedback, or talk through what matters—free first, open or hidden mode.</p>
+<div class="heroctas"><button class="btn alt" onclick="location.hash='#/talk';talkNow('business')">⚡ Talk Now — Free</button>
+<a href="#/business"><button class="btn">🚀 Explore Business &amp; Startup</button></a>
 <a href="#/register"><button class="btn ghost">Register Account</button></a></div>
-<p class="onlineline">🟢 ${scopeLabel()} scope · Hidden-mode supported · Login required for chat</p></div>
-<div class="herocard"><img class="heroimg" src="${HERO_IMG}" alt="People meeting and talking about a business idea" loading="eager" decoding="async">
+<div class="onlineline"><span><span class="dot ${total?'on':''}"></span> ${total} builders online in ${scope==='BD'?'Bangladesh':scope==='GLOBAL'?'Global':esc(scope)}</span><span>• Hidden-mode supported</span></div></div>
+<div class="herocard"><img class="heroimg" src="${HERO_IMG}" alt="Two founders collaborating over a laptop and sketchpad" loading="eager" decoding="async">
 <div class="cap"><div><b>Live Startup &amp; Idea Rooms</b><small>Match in ~20 seconds by topic</small></div><span class="freechip">Free Access</span></div></div></section>`}
-function howSection(){return `<div class="st-head"><div><p class="st-eyebrow">How it works</p><h2>Three steps to a real conversation</h2></div></div>
+function howSection(){return `<div class="st-head"><div><h2>How it works</h2><p>Three simple steps from purpose to a real conversation.</p></div></div>
 <div class="steps3">
-<div class="card"><div class="stepnum">1</div><h3>Pick a purpose</h3><p class="mut">Business idea, education, adda, health, consultancy — unlimited categories and subcategories.</p></div>
-<div class="card"><div class="stepnum">2</div><h3>Meet a person</h3><p class="mut">Talk Now for a quick match by topic and country, or browse people and request the right person.</p></div>
-<div class="card"><div class="stepnum">3</div><h3>Public or hidden</h3><p class="mut">Public identity by default so trust can grow. Hidden alias for sensitive topics, only with consent.</p></div>
+<div class="card"><div class="stepnum">1</div><h3>Pick your purpose &amp; region</h3><p class="mut">Choose Business, Startup, or any topic, and switch between Bangladesh or Global peers.</p></div>
+<div class="card"><div class="stepnum">2</div><h3>Match instantly or browse profiles</h3><p class="mut">Click Talk Now for live queue matching, or inspect founder Idea Pitch Cards before requesting a chat.</p></div>
+<div class="card"><div class="stepnum">3</div><h3>Talk openly or in hidden mode</h3><p class="mut">Start in text, voice, or video. Stay anonymous until both sides choose to reveal identity.</p></div>
 </div>`}
-function aiBanner(){return `<div class="aibanner"><div><p class="st-eyebrow">AI Consultant</p><h2 style="margin:0">Not sure where to start?</h2><p>Ask the clearly labelled AI Consultant for general guidance while real people join — pick a topic, ask your question, then meet a real person.</p></div><a href="#/ai"><button class="btn">🤖 Ask AI Consultant</button></a></div>`}
+function aiBanner(){return `<div class="aibanner"><div><p style="color:#FF9A8A;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600;margin:0">🤖 AI Consultant • Free 24/7</p><h2 style="margin:4px 0">Need to sharpen your pitch before talking to founders?</h2><p>Test your problem statement, pricing model, and go-to-market plan with our AI Consultant first—clearly labelled AI with transparent guidance.</p></div><a href="#/ai"><button class="btn">✨ Ask AI Consultant</button></a></div>`}
 async function loadHomeExtra(){try{const [p,pr,se,d]=await Promise.all([api('/api/pitches').catch(()=>({pitches:[]})),api('/api/products').catch(()=>({products:[]})),api('/api/sessions').catch(()=>({sessions:[]})),api('/api/discover').catch(()=>({stories:[]}))]);
  const put=(id,html)=>{const e=$(id);if(e&&html)e.innerHTML=html};
  put('#homepitches',p.pitches.slice(0,3).map(x=>pitchCard(x,true)).join(''));
  put('#homemarket',pr.products.slice(0,3).map(productCard).join(''));
  put('#homesessions',se.sessions.slice(0,3).map(sessionCard).join(''));
  put('#homestories',(d.stories||[]).slice(0,3).map(storyCard).join(''));}catch{}}
-function pageHead(eyebrow,title,sub){return `<div class="st-pagehead"><p class="st-eyebrow">${eyebrow}</p><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>`}
+function pageHead(eyebrow,title,sub){return `<div class="st-pagehead">${eyebrow?`<span class="pill" style="display:inline-block;background:#2A1A47;color:#C9A8FF;border:1px solid #3B2763;border-radius:999px;padding:4px 12px;font-family:'Instrument Sans',sans-serif;font-size:12px;font-weight:600;margin-bottom:12px">${eyebrow}</span>`:''}<h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>`}
 function faqFilter(q){q=q.toLowerCase();document.querySelectorAll('.faqitem').forEach(e=>e.style.display=e.textContent.toLowerCase().includes(q)?'':'none')}
 function infoPage(h){
- if(h==='about')return pageHead('About','About Meet the People','A purpose-based platform to meet the right people — business, startup and product ideas first, plus education, consultancy, adda and more.')
- +`<div class="infostats"><div class="card"><b>${cats.length||'40+'}</b><span class="mut">Categories</span></div><div class="card"><b>2</b><span class="mut">Bangladesh &amp; Global scope</span></div><div class="card"><b>18+</b><span class="mut">Adults only</span></div><div class="card"><b>Free</b><span class="mut">Free to start</span></div></div>
- <div class="purpose-grid">${purposeCard('business','Our main target: validate ideas, find co-founders, get product feedback.')}${purposeCard('education','Learn and teach with real people.')}${purposeCard('adda','Adda, friends and friendly conversation.')}</div>
- <section class="st-section"><div class="card"><h3>Public by default, hidden by choice</h3><p>Identity is public by default so trust can grow. For sensitive topics you can choose hidden mode, if the other person agrees. Bangladesh visitors start in Bangladesh scope, others in Global — switch anytime from the world icon.</p>
- <p><a href="#/register"><button class="btn">Create free account</button></a> <a href="#/categories"><button class="btn ghost">Browse categories</button></a></p></div></section>`;
- if(h==='how')return pageHead('How It Works','How Meet the People works','Pick a purpose, meet a person, talk public or hidden.')+howSection()
- +`<section class="st-section">${aiBanner()}</section>`;
- if(h==='faq'){const qa=[['Is it free?','Yes, free to start. Premium may come later.'],['Do I need an account?','Guests can look around. Register (name, phone, email) and verify your email to Talk Now, create pitch cards, be a helper and keep favorites. Phone/email are admin-only, never shown to others.'],['What is hidden mode?','Talk with an alias on a topic, only if the other person accepts hidden requests.'],['Is the AI Consultant a person?','No — it is clearly labelled AI, not a human and not a verified expert.'],['Bangladesh or Global?','Bangladesh visitors start in Bangladesh scope, others in Global. Switch anytime with the world icon.'],['Can organizations join?','Yes — register as an Organization alongside Seeker and Provider.']];
-  return pageHead('FAQ','Frequently asked questions','Quick answers about accounts, hidden mode, safety and scope.')
-  +`<div class="toolbar"><input class="grow" placeholder="Search questions…" oninput="faqFilter(this.value)"></div>
-  <div class="purposechips">${['Free','Account','Hidden mode','AI Consultant','Bangladesh','Organization'].map(x=>`<a href="#" onclick="faqFilter('${x}');return false">${x}</a>`).join('')}<a href="#" onclick="faqFilter('');return false">All</a></div>`
-  +qa.map(x=>`<div class="card faqitem"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');}
+ if(h==='about')return pageHead('','About Meet the People','Meet people by purpose, not endless feeds.')
+ +`<div class="card" style="padding:40px;margin-bottom:24px"><p style="font-size:16px;line-height:24px;color:#BCA9D6">Built in Bangladesh for founders, builders, students, and thinkers worldwide—we connect you directly with the right person to validate an idea, find a co-founder, or have an honest conversation.</p>
+ <p class="row"><a href="#/register"><button class="btn">Join for free</button></a><a href="#/categories"><button class="btn ghost">Explore categories</button></a></p></div>
+ <div class="infostats"><div class="card"><b>${cats.length||'40+'}</b><span class="mut">Purpose categories &amp; tracks</span></div><div class="card"><b>BD + Global</b><span class="mut">Switch regions anytime</span></div><div class="card"><b>100%</b><span class="mut">Free-first core access</span></div><div class="card"><b>18+</b><span class="mut">Adults only</span></div></div>
+ <div class="purpose-grid">
+ <div class="card"><div class="ico">🎯</div><h3>Purpose Over Noise</h3><p class="mut">No algorithmic clutter or vanity followers. Every room starts with what you want to solve or discuss.</p></div>
+ <div class="card"><div class="ico">🕶</div><h3>Privacy by Choice</h3><p class="mut">Test early ideas candidly in Hidden Mode and reveal your identity only when trust is earned.</p></div>
+ <div class="card"><div class="ico">🌍</div><h3>Local Roots, Global Reach</h3><p class="mut">Defaulted to Bangladesh with one-tap Global switching and Bangla/English support.</p></div></div>`;
+ if(h==='how')return pageHead('','How Meet the People works','Pick a purpose, meet a person, talk public or hidden.')+howSection()
+ +`<section class="st-section" style="padding-top:48px">${aiBanner()}</section>`;
+ if(h==='faq'){const qa=[['How does Hidden Mode work?','In Hidden Mode, you join live chats as Stranger with your name and photo hidden. You can share your identity at any time using the Reveal Identity dialog—and choose whether to share name, photo, or social links.'],['Is Meet the People really free?','Yes. Core matching, Public and Hidden Mode chats, Voice & Video calls, and up to 2 Idea Pitch Cards are 100% free forever. Founder Pro is optional for unlimited AI Consultant deep-dives.'],['Can I switch between Bangladesh and Global?','Yes! Bangladesh is selected by default, and you can toggle to Global on the Home page, in Categories, in the Talk Now Intent Form, or inside Settings.'],['How do I report or block someone?','Tap Report/Block right in the chat header at any time. Blocking immediately ends the session and prevents that person from matching with or messaging you again.'],['Do I need an account?','Guests can look around. Register (name, phone, email) and verify your email to Talk Now, create pitch cards, be a helper and keep favorites. Phone/email are admin-only, never shown to others.'],['Can organizations join?','Yes — register as an Organization alongside Seeker and Provider.']];
+  return pageHead('Help Center','How can we help you today?','')
+  +`<div class="toolbar"><input class="grow" placeholder="Search" oninput="faqFilter(this.value)"></div>
+  <div class="purposechips">${['All Topics','Hidden Mode','Idea Pitch Cards','Calls & Safety','Free & Pro'].map(x=>`<a href="#" onclick="faqFilter('${x==='All Topics'?'':x.split(' ')[0]}');return false">${x}</a>`).join('')}</div>`
+  +`<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">`+qa.map(x=>`<div class="card faqitem"><h3>${x[0]}</h3><p class="mut">${x[1]}</p></div>`).join('')+`</div>`
+  +`<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap"><div><h3>Still need help?</h3><p class="mut">Our Dhaka &amp; Global support team usually replies within 4 hours.</p></div><a href="#/contact"><button class="btn">Contact Support</button></a></div>`;}
  if(h==='terms'||h==='privacy'){const items=h==='terms'
-  ?[['18+ only','Meet the People is for adults. Be respectful to every person you meet.'],['No scams','No MLM/pyramid or crypto schemes, no advance-fee offers, no fake investor or expert claims. Never send money to strangers.'],['Ideas are not an NDA','Idea sharing here is not an NDA — share the main idea, keep your secret formula with yourself.'],['Peer sharing, not advice','Health, mental, legal and financial chats are peer sharing, not professional advice.'],['Enforcement','We may ban accounts that break these rules.']]
-  :[['Public profile','Your name and profile are public by default so trust can grow.'],['Phone & email private','Phone and email are admin-only and never shown to other users.'],['Hidden mode','Hidden mode shows an alias to your partner; admin can see real identity only for abuse investigation.'],['No data selling','We do not sell chat, health or mental-health data.']];
-  return pageHead(h==='terms'?'Terms':'Privacy',h==='terms'?'Terms of Service':'Privacy Policy','Last updated: December 2026. Plain-language summary of how Meet the People works.')
-  +items.map((x,i)=>`<div class="card numcard"><div class="stepnum">${i+1}</div><div><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('');}
- return pageHead('Meet the People',INFO[h][0],'')+`<div class="card">${INFO[h][1]}</div>`;
+  ?[['Eligibility & Account Responsibility','You must be at least 18 years old to create an account or join live matching rooms. You are responsible for maintaining the security of your login credentials and for all activity under your profile.'],['Purpose-First & Acceptable Use','Meet the People is built for constructive startup, educational, consultancy, and supportive conversations. Unsolicited mass advertising, phishing, impersonation, or harassment is strictly prohibited.'],['Your Idea Pitch Cards & Content','You retain full ownership of the Idea Pitch Cards, messages, and profiles you publish. By posting a public pitch card, you grant Meet the People permission to display it to other logged-in members for matching.'],['AI Consultant & Peer Advice Disclaimer','Responses from the AI Consultant and community members are for informational brainstorming only and do not constitute legal, financial, or medical advice.'],['Account Suspension & Appeals','We may temporarily restrict or terminate accounts that violate our Community Guidelines. Restricted users may submit an appeal for human review through our Trust & Safety desk.']]
+  :[['Information You Choose to Share','We collect only the details you provide during registration (name, email or phone, purpose category, and skills) plus any Idea Pitch Cards you publish. We never sell your personal data to advertisers.'],['How Hidden Mode Protects Your Identity','In Hidden Mode, your name, profile photo, and social links are masked and shown as Stranger. Your identity is only shared if you explicitly choose what to reveal in the Reveal Identity dialog.'],['Voice, Video & AI Consultant Chats','Live voice and video calls are encrypted in transit and are not recorded. AI Consultant threads are stored only so you can revisit your own business brainstorming history.'],['Your Control & Permanent Deletion','You can update your visibility preference anytime in Settings or permanently delete your account, pitch cards, and chat history with one request.']];
+  return pageHead(h==='terms'?'Effective: December 2026':'Last Updated: December 2026',h==='terms'?'Terms of Service':'Privacy Policy',h==='terms'?'The rules and responsibilities for using Meet the People across Bangladesh and Global rooms.':'Plain-English summary of how Meet the People protects your identity, chats, and account data.')
+  +items.map((x,i)=>`<div class="card numcard"><div class="stepnum">${i+1}</div><div><h3>${i+1}. ${x[0]}</h3><p class="mut">${x[1]}</p></div></div>`).join('')
+  +`<p class="row"><a href="#/guidelines"><button class="btn ghost">Read Community Guidelines</button></a>${h==='terms'?'<a href="#/contact"><button class="btn">Contact Legal / Support</button></a>':'<a href="#/contact"><button class="btn alt">Delete My Data</button></a>'}</p>`;}
+ return pageHead('',INFO[h][0],'')+`<div class="card">${INFO[h][1]}</div>`;
 }
 async function route(keep){
   stopPoll(); paintScope();
@@ -949,14 +1049,13 @@ async function route(keep){
     const allPitches=(await api('/api/pitches').catch(()=>({pitches:[]}))).pitches;
     const catPitches=allPitches.filter(p=>p.subcategory===c.id||(c.group==='Work & Business'&&cats.find(x=>x.id===p.subcategory)?.group==='Work & Business')).slice(0,6);
     const catProducts=(await api('/api/products').catch(()=>({products:[]}))).products.filter(p=>p.category===c.id||(c.id==='business'&&p.category)).slice(0,6);
-    app.innerHTML=`<div class="hero" style="padding-top:16px"><img loading="lazy" decoding="async" class="cardimg" data-sample-image style="height:190px" src="${sampleImg('category',c.id)}" alt=""><div class="ico">${c.icon}</div><h1>${esc(c.name)}</h1>
-    <p>${c.id==='business'?'Validate your startup idea, find a co-founder, get product feedback from real people.':'Meet people for '+esc(c.name)+'.'} · ${scopeLabel()}</p>
-    <p class="mut">Choose a person below and request to talk — public, or hidden if they accept hidden requests.</p>
-    ${c.group==='Work & Business'?'<a href="#/pitch-new"><button class="btn ghost">💡 Create Pitch Card</button></a>':''}</div>
+    app.innerHTML=`<div class="card" style="padding:32px;margin:40px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap"><div style="max-width:672px"><p class="mut"><a href="#/categories">Categories</a> / <span style="color:#C9A8FF">${esc(c.name)}</span></p><h1 style="font-size:32px;line-height:40px;margin:8px 0">${c.id==='business'?'Business / Startup / Product Idea':esc(c.name)}</h1>
+    <p style="font-size:16px;line-height:24px;color:#BCA9D6">${c.id==='business'?'Pick a specific business track below to match live or browse founders ready to discuss ideas, co-founding, and execution.':'Meet people for '+esc(c.name)+'. Choose a person below and request to talk — public, or hidden if they accept hidden requests.'} · ${scopeLabel()}</p></div>
+    <div class="row">${c.group==='Work & Business'?'<a href="#/pitch-new"><button class="btn">📣 Pitch your idea</button></a>':''}</div></div>
     ${c.disclaimer?'<div class="warn">⚠️ People here are peers, not verified professionals. This is not medical, legal or financial advice. Never send money to strangers. Fake investor asking a fee first = scam.</div>':''}
     ${c.id==='business'?'<div class="warn">💡 Idea safety: hidden mode is not an NDA. Share the main idea, keep your secret formula with yourself.</div>':''}
-    <h3>People in this category (${scopeLabel()})</h3>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No one listed here yet in this scope. Be the first — register and add this category to your profile. <a href="#/register">Create account</a></div>'}
-    <h3>Subcategories</h3><div class="grid">${subs.map(s=>catCard(s)).join('')||'<div class="card">No subcategory yet. <a href="#/request-category">Request one</a></div>'}</div>
+    <div class="st-head"><div><h2 style="font-size:24px;line-height:32px">People available in ${esc(c.name)}</h2></div><a href="#/people?category=${c.id}">View all people →</a></div>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No one listed here yet in this scope. Be the first — register and add this category to your profile. <a href="#/register">Create account</a></div>'}
+    <div class="st-head" style="margin-top:40px"><div><h2 style="font-size:24px;line-height:32px">Select a Subcategory</h2><p>${subs.length} specialized tracks • Bangladesh &amp; Global</p></div></div><div class="grid">${subs.map(s=>catCard(s)).join('')||'<div class="card">No subcategory yet. <a href="#/request-category">Request one</a></div>'}</div>
     ${catPitches.length?`<h3>Idea Pitch Cards</h3>${catPitches.map(p=>pitchCard(p,true)).join('')}`:''}
     <h3>Sessions in this area</h3><div class="grid">${(disc.sessions||[]).filter(x=>x.category===c.id||x.category===c.parent||(c.id==='business'&&cats.find(y=>y.id===x.category)?.group==='Work & Business')).map(sessionCard).join('')||'<div class="card">No session yet — see <a href="#/sessions">all sessions</a>.</div>'}</div>
     ${catProducts.length?`<h3>Marketplace in this area</h3><div class="grid">${catProducts.map(productCard).join('')}</div>`:''}
@@ -965,8 +1064,8 @@ async function route(keep){
   else if(h==='people'){
     const q=new URLSearchParams(location.hash.split('?')[1]||'');
     const people=(await api('/api/people?scope='+encodeURIComponent(scope)+'&category='+encodeURIComponent(q.get('category')||'')+'&type='+(q.get('type')||'')+'&district='+encodeURIComponent(q.get('district')||'')+'&skill='+encodeURIComponent(q.get('skill')||''))).people.filter(u=>!me||u.id!==me.id);
-    const chips=[['','All purposes'],['business','🚀 Business'],['education','📚 Education'],['adda','🌙 Adda'],['health','❤️ Health'],['mind','🧠 Mind'],['consultancy','🎯 Consultancy']];
-    app.innerHTML=pageHead('People','Find People','Seekers, providers and organizations — '+scopeLabel()+' scope. Talk Now with a person, or open their profile first.')
+    const chips=[['','All Purposes'],['business','Business / Startup'],['education','Education'],['consultancy','Consultancy'],['adda','Hidden-mode accepted']];
+    app.innerHTML=pageHead('','Browse People','Connect directly with founders, operators, and peers open to purposeful talks.')
     +`<div class="purposechips">${chips.map(x=>`<a class="${(q.get('category')||'')===x[0]?'on':''}" href="#/people${x[0]?'?category='+x[0]:''}">${x[1]}</a>`).join('')}</div>
     <div class="toolbar"><div class="heroscopes" style="margin:0"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')">🌍 Global</button></div>
     <a href="#/people"><button class="btn sm ghost">All</button></a><a href="#/people?type=seeker"><button class="btn sm ghost">Seekers</button></a><a href="#/people?type=provider"><button class="btn sm ghost">Providers</button></a><a href="#/people?type=organization"><button class="btn sm ghost">🏢 Organizations</button></a>
@@ -995,7 +1094,7 @@ async function route(keep){
   }
   else if(h==='register'){
     const settings=(await api('/api/settings').catch(()=>({settings:{photoUpload:true}}))).settings;window._regFields=settings.registrationFields||[];window._showField=f=>!window._regFields.length||window._regFields.includes(f);
-    app.innerHTML=`<div class="authlayout"><div class="authintro"><p class="st-eyebrow">Join Meet the People</p><h2>Create your account</h2><p>Meet seekers, providers and organizations by purpose — business, startup and product ideas first.</p><ul><li>Free to start, 18+</li><li>Public identity by default, hidden mode by choice</li><li>Phone &amp; email stay admin-only</li><li>Bangladesh &amp; Global scope</li></ul><p>Already have an account? <a href="#/login" style="color:#FFB3A6"><b>Login</b></a></p></div><div class="form"><h2>Create account</h2><p class="mut">Name is public. Phone & email are admin-only. <b>Login + email verification required for chat.</b></p>
+    app.innerHTML=`<div class="authlayout"><div class="authintro"><span class="pill" style="display:inline-block;background:#2A1A47;color:#C9A8FF;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600">Free First • Takes 1 Minute</span><h2>Create Profile &amp; Register</h2><p>Set up your purpose profile so founders and peers can match with you—openly or in hidden mode.</p><ul><li>Free to start, 18+</li><li>Public identity by default, hidden mode by choice</li><li>Phone &amp; email stay admin-only</li><li>Bangladesh &amp; Global scope</li></ul><p>Already have an account? <a href="#/login" style="color:#FFB3A6"><b>Login</b></a></p></div><div class="form"><h2>Create Profile &amp; Register</h2><p class="mut">Name is public. Phone & email are admin-only. <b>Login + email verification required for chat.</b></p>
     <label>I am a</label><div class="row"><label><input type="radio" name="r_type" value="seeker" checked style="width:auto" onchange="toggleOrg()"> 🔎 Seeker — I am looking for co-founder / course / mentor / help</label>
     <label><input type="radio" name="r_type" value="provider" style="width:auto" onchange="toggleOrg()"> 🎁 Provider — I give knowledge / skill / mentoring</label>
     <label><input type="radio" name="r_type" value="organization" style="width:auto" onchange="toggleOrg()"> 🏢 Organization — company / institute / community</label></div>
@@ -1009,29 +1108,29 @@ async function route(keep){
     <label>District</label><input id="r_district" placeholder="e.g. Dhaka">
     ${settings.photoUpload?'<label>Photo (optional)</label><input id="r_photo" type="file" accept="image/*"><img id="r_preview" class="avatarimg" style="display:none">':''}
     <label>Referral code (optional)</label><input id="r_ref" value="${esc(new URLSearchParams(location.hash.split('?')[1]||'').get('ref')||'')}">
-    <label>Full name</label><input id="r_name"><label>Phone</label><input id="r_phone"><label>Email</label><input id="r_email" type="email">
-    <label>Password (6+)</label><input id="r_pw" type="password"><label>Confirm password</label><input id="r_pw2" type="password"><label>Gender (optional)</label><select id="r_gender"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select><label>Role (e.g. Idea Giver, Mentor, Student)</label><input id="r_role">
-    <label>Skills (comma separated)</label><input id="r_skills"><label>Bio</label><textarea id="r_bio"></textarea>
-    <label>Main categories — select one, many, or all</label>
+    <label>Full Name</label><input id="r_name"><label>Phone Number</label><input id="r_phone"><label>Email Address</label><input id="r_email" type="email">
+    <label>Password (6+)</label><input id="r_pw" type="password"><label>Confirm password</label><input id="r_pw2" type="password"><label>Gender (optional)</label><select id="r_gender"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select><label>Your Role (e.g. Idea Giver, Mentor, Student)</label><input id="r_role">
+    <label>Skills &amp; Topic Tags (comma separated)</label><input id="r_skills"><label>Bio</label><textarea id="r_bio"></textarea>
+    <label>Primary Purpose Category — select one, many, or all</label>
     <div class="regcat" id="regcat"><button type="button" onclick="document.querySelector('#regcat').classList.toggle('open')"><span id="regcatlabel">Select categories ▾</span><span class="mut" id="regcatcount">0 selected</span></button>
     <div class="regcatpanel"><div class="row"><button type="button" class="btn sm ghost" onclick="regCatAll(true)">Select all</button><button type="button" class="btn sm ghost" onclick="regCatAll(false)">Clear</button></div>
     ${Object.entries(cats.reduce((g,c)=>{(g[c.group]=g[c.group]||[]).push(c);return g},{})).map(([g,list])=>`<h5>${esc(g)}</h5>${list.map(c=>`<label><input type="checkbox" class="r_cat" value="${c.id}" style="width:auto" onchange="regCatCount()"> ${c.icon} ${esc(c.name)}</label>`).join('')}`).join('')}
     </div></div>
     <label><input type="checkbox" id="r_helper" style="width:auto"> I want to help others (helper)</label><br>
-    <label><input type="checkbox" id="r_hidden" checked style="width:auto"> I accept hidden/anonymous requests</label><br>
+    <label>Default Visibility Preference</label><br><label><input type="checkbox" id="r_hidden" checked style="width:auto"> Hidden Mode First — appear as Stranger until you reveal (unchecked: Public Profile)</label><br>
     <label><input type="checkbox" id="r_age" style="width:auto"> I am 18+ and agree to Terms</label>
-    <p><button class="btn" onclick="doRegister()">Create account</button> <button class="btn ghost" onclick="guestIn()">Browse without account</button></p>
+    <p class="mut">Free-first access. No credit card required.</p><p><button class="btn" onclick="doRegister()">👤 Create account</button> <button class="btn ghost" onclick="guestIn()">Browse without account</button></p>
     <div class="ordiv">or</div><button class="googlebtn" disabled title="Google sign-in coming soon">G&nbsp; Continue with Google — coming soon</button></div></div>`; const rp=document.querySelector('#r_photo'); if(rp)rp.onchange=()=>readPhoto(rp,'#r_preview');
   }
   else if(h==='login'){
-    app.innerHTML=`<div class="authlayout"><div class="authintro"><p class="st-eyebrow">Welcome back</p><h2>Meet your people again</h2><p>Login to Talk Now, keep favorites, pitch cards and chats — business, education, adda and more.</p><ul><li>Login + email verification required for chat</li><li>Hidden mode when you need it</li><li>No games — real conversations</li></ul><p>New here? <a href="#/register" style="color:#FFB3A6"><b>Create account</b></a></p></div>
-    <div class="form"><h2>Welcome back</h2><p class="mut">Login to continue.</p><label>Email / phone / name</label><input id="l_who"><label>Password</label><input id="l_pw" type="password">
+    app.innerHTML=`<div class="authlayout"><div class="authintro"><h2>Welcome back</h2><p>Sign in to continue your startup conversations, saved connections, and Idea Pitch Cards.</p><ul><li>Login + email verification required for chat</li><li>Hidden mode when you need it</li><li>No games — real conversations</li></ul><p>New here? <a href="#/register" style="color:#FFB3A6"><b>Create account</b></a></p></div>
+    <div class="form"><h2>Welcome back</h2><p class="mut">Sign in to continue your startup conversations, saved connections, and Idea Pitch Cards.</p><label>Email or Phone Number</label><input id="l_who"><label>Password</label><input id="l_pw" type="password">
     <label><input type="checkbox" id="l_remember" checked style="width:auto"> Remember me</label>
-    <p><button class="btn" onclick="doLogin()">Login</button><a href="#" class="forgotlink" onclick="document.querySelector('#forgotbox').style.display='block';return false">Forgot password?</a></p>
+    <p><button class="btn" onclick="doLogin()">Login to Account</button><a href="#" class="forgotlink" onclick="document.querySelector('#forgotbox').style.display='block';return false">Forgot password?</a></p>
     <div class="ordiv">or</div><button class="googlebtn" disabled title="Google sign-in coming soon">G&nbsp; Continue with Google — coming soon</button>
     <p><button class="btn ghost" onclick="guestIn()">Browse as guest (no chat)</button> <a href="#/register"><button class="btn ghost">Create account</button></a></p>
     <p class="mut" style="font-size:12px">Demo/sample profiles are labelled Sample on People — there is no demo login.</p>
-    <div id="forgotbox" style="display:none"><h3>Reset password</h3><label>Email</label><input id="f_email"><label>Registered phone</label><input id="f_phone"><label>New password</label><input id="f_pw" type="password">
+    <div id="forgotbox" style="display:none"><h3>🔑 Forgot Password</h3><p class="mut">Receive a 6-digit verification code</p><label>Email</label><input id="f_email"><label>Registered phone</label><input id="f_phone"><label>New password</label><input id="f_pw" type="password">
     <p><button class="btn alt" onclick="doForgot()">Reset password</button></p></div></div></div>`;
   }
   else if(h==='profile'){
@@ -1146,10 +1245,12 @@ async function route(keep){
     await extraPage(h);
   }
   else if(h==='contact'){
-    app.innerHTML=pageHead('Contact','Contact us','Questions, safety reports, company collaboration or account help — send a message and admin will reply by email.')
-    +`<div class="authlayout" style="padding-top:0"><div class="authintro"><h2>We reply</h2><p>For urgent safety issues use Report / Block inside any chat — the other person is not told.</p><p>Companies: <a href="#/collaborate" style="color:#FFB3A6"><b>Company Collaboration</b></a></p></div>
-    <div class="form"><h2>Send a message</h2><label>Name</label><input id="ct_name"><label>Email</label><input id="ct_email"><label>Subject</label><input id="ct_subject" placeholder="General / Safety / Collaboration / Account"><label>Message</label><textarea id="ct_msg" rows="6"></textarea>
-    <p><button class="btn" onclick="sendContact()">Send message</button></p></div></div>`;
+    app.innerHTML=`<div class="authlayout" style="grid-template-columns:5fr 7fr"><div><span class="pill" style="display:inline-block;background:#2A1A47;color:#C9A8FF;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600">Support Desk</span><h1 style="font-size:32px;line-height:40px;margin:12px 0 8px">Contact &amp; Support</h1><p style="color:#BCA9D6;font-size:14px;line-height:21px">Have a question about your account, a safety report, or Founder Pro? Reach out directly.</p>
+    <div class="card" style="margin:20px 0;padding:20px"><h3>✉️ General Support</h3><p class="mut">Use the form — admin replies by email.<br>Replies within 4 hours</p></div>
+    <div class="card" style="padding:20px"><h3>🛡 Trust &amp; Safety Appeals</h3><p class="mut">For urgent safety issues use Report / Block inside any chat — the other person is not told.<br>24/7 priority review for urgent reports</p></div>
+    <p><a href="#/faq"><b>Browse FAQ &amp; Help Center first →</b></a></p><p>Companies: <a href="#/collaborate"><b>Company Collaboration</b></a></p></div>
+    <div class="form"><h2 style="font-size:24px;line-height:32px">Send us a message</h2><label>Topic</label><select id="ct_subject"><option>Account &amp; Login Help</option><option>Report a Safety Issue</option><option>Account Restriction Appeal</option><option>Founder Pro Billing</option><option>Partnership / Feedback</option></select><label>Name</label><input id="ct_name"><label>Your Email</label><input id="ct_email"><label>Subject</label><input id="ct_subject2" placeholder="Subject"><label>Message</label><textarea id="ct_msg" rows="6"></textarea>
+    <p style="text-align:right"><button class="btn" onclick="sendContact()">➤ Submit support request</button></p></div></div>`;
   }
   else if(h==='verify'||h==='verify-email'){ verifyPage(); }
   else if(h==='admin'){ adminPage(); }
