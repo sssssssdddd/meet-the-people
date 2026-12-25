@@ -1012,7 +1012,7 @@ function aPager(kind,page,pages,total){
 function aSlice(list,page){const per=adminState.perPage,pages=Math.max(1,Math.ceil(list.length/per));
   const p=Math.min(Math.max(1,page),pages);return{rows:list.slice((p-1)*per,p*per),page:p,pages,total:list.length}}
 function adminGoPage(kind,page){adminState[kind+'Page']=page;renderAdminContent()}
-function adminSection(name){adminState.section=name;renderAdminShell()}
+function adminSection(name){adminState.section=name;renderAdminShell();if(name==='analytics'&&adminData&&(!adminData.analytics||adminData.analytics.lazy))adminAnalyticsCategory(adminState.analyticsCategory)}
 function adminSearch(v){adminState.q=v.trim().toLowerCase();adminState.userPage=1;adminState.chatPage=1;adminState.topicPage=1;renderAdminContent()}
 function adminFilter(key,v){adminState[key]=v;adminState.userPage=1;adminState.chatPage=1;renderAdminContent()}
 function adminPerm(k){return {overview:'overview',users:'users',chats:'chats',topics:'analytics',traffic:'traffic',analytics:'analytics',reports:'reports',categories:'categories',email:'email',sitesettings:'settings',contact:'contact',roles:'roles',members:'members',payments:'payments',content:'content',events:'events',store:'store',projects:'projects',crm:'crm',travel:'travel',stock:'stock',social:'social',kanban:'kanban',gallery:'gallery',files:'files',calendar:'calendar',verification:'verification',matching:'matching',finance:'finance',support:'support',collaboration:'collaboration',notifications:'notifications',system:'system',personal:'personal',health:'overview',action:'overview',exports:'analytics'}[k]||k}
@@ -1142,23 +1142,15 @@ async function adminPage(){
   <label>Username</label><input id="a_user" autocomplete="username"><label>Password</label><input id="a_pw" type="password" autocomplete="current-password">
   <p><button class="btn" style="width:100%" onclick="adminLogin()">Login</button></p>
   <p style="text-align:center"><a href="#/">← Back to website</a></p></div></div>`;return}
+  if(adminData)renderAdminShell();
   const H={Authorization:'Bearer '+adminToken};
-  const get=async p=>{const r=await fetch(p,{headers:H});const j=await r.json();if(!r.ok)throw new Error(j.error||'Admin load failed');return j};
-  const meAdmin=(await get('/api/admin/me')).admin;const perms=meAdmin.permissions||[];const has=p=>perms.includes(p);
+  const r=await fetch('/api/admin/bootstrap?category='+encodeURIComponent(adminState.analyticsCategory),{headers:H});
+  const b=await r.json();if(!r.ok)throw new Error(b.error||'Admin load failed');
+  const meAdmin=b.admin;const perms=meAdmin.permissions||[];const has=p=>perms.includes(p);
   const emptyOv={users:0,liveChats:0,reportsOpen:0,categories:0,pendingVerification:0,online:0,series14:[],trafficSources:[],countryViews:[],topTopics:[],payments:{pending:0,revenue:0},members:{premium:0,free:0},store:{products:0,outOfStock:0}};
-  const [ov,us,ch,rp,ct,co,em,catsAdmin,siteSettings,topics,analytics,members,payments,content,events,rolesData,market]=await Promise.all([
-    has('overview')?get('/api/admin/overview'):emptyOv,has('users')?get('/api/admin/users'):{users:[]},has('chats')?get('/api/admin/chats?limit=500'):{chats:[],total:0},
-    has('reports')?get('/api/admin/reports'):{reports:[]},has('contact')?get('/api/admin/contact'):{contact:[]},has('crm')?get('/api/admin/collaborations'):{collaborations:[]},
-    has('email')?get('/api/admin/email-settings'):{smtp:{configured:false},note:'No email permission',templates:{verification:{subject:'',body:''},welcome:{subject:'',body:''},passwordReset:{subject:'',body:''}},pending:[]},
-    has('categories')?get('/api/admin/categories'):{categories:[]},has('settings')?get('/api/admin/settings'):{settings:{},categoryRequests:[]},
-    has('analytics')?get('/api/admin/top-topics'):{topics:[]},has('analytics')?get('/api/admin/analytics?category='+encodeURIComponent(adminState.analyticsCategory)):{selected:null,categories:[],all:null},
-    has('members')?get('/api/admin/members'):{plans:[],members:[],counts:{}},has('payments')?get('/api/admin/payments'):{payments:[],summary:{}},
-    has('content')?get('/api/admin/content'):{pitches:[],stories:[],battles:[],sessions:[]},has('events')?get('/api/admin/events'):{events:[]},
-    has('roles')?get('/api/admin/roles'):{roles:[],permissions:[],admins:[]},has('store')?get('/api/admin/marketplace'):{products:[],orders:[],commissionPercent:10,summary:{}}]);
-  const dash=await get('/api/admin/dashboard-data').catch(()=>({}));const modules={};await Promise.all(['store','projects','crm','travel','stock','social','kanban','gallery','files','calendar'].map(async m=>{modules[m]=has(m)?(await get('/api/admin/module?module='+m)).items:[]}));
-  adminData={meAdmin,perms,ov:{...emptyOv,...ov},users:us.users,chats:ch.chats,chatTotal:ch.total,reports:rp.reports,contact:ct.contact,collaborations:co.collaborations||[],em,
-    categories:catsAdmin.categories,siteSettings,dash,topics:topics.topics||topics.topTopics||[],analytics,members,payments,content,events:events.events,rolesData,modules,market};
-  window._em=em;
+  adminData={meAdmin,perms,ov:{...emptyOv,...(b.ov||{})},users:b.users.users,chats:b.chats.chats,chatTotal:b.chats.total,reports:b.reports.reports,contact:b.contact.contact,collaborations:b.collaborations.collaborations||[],em:b.em,
+    categories:b.categories.categories,siteSettings:b.siteSettings,dash:b.dash||{},topics:b.topics.topics||b.topics.topTopics||[],analytics:b.analytics,members:b.members,payments:b.payments,content:b.content,events:b.events.events,rolesData:b.rolesData,modules:b.modules||{},market:b.market};
+  window._em=b.em;
   if(!has(adminPerm(adminState.section)))adminState.section=perms[0]||'overview';
   renderAdminShell();
 }
