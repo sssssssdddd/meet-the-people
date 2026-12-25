@@ -683,6 +683,66 @@ function actionCenter(){const oldest=list=>list.length?Math.min(...list.map(x=>x
   ['email','Pending email verification',db.users.filter(u=>isUnverified(u)).map(u=>({at:u.createdAt}))]];
  return rows.map(([section,label,list])=>({section,label,count:list.length,oldestAt:oldest(list)}))}
 function platformHealth(){return{site:'up',database:'file data.json (ephemeral on free hosting — move to Postgres/Supabase before real money)',smtpConfigured:smtpConfig().configured,aiConfigured:!!process.env.AI_API_KEY,paymentProvider:'manual records only — not connected',pendingVerification:db.users.filter(u=>isUnverified(u)).length,users:db.users.length,chats:db.chats.length,visits:(db.visits||[]).length,storage:{users:db.users.length,messages:db.chats.reduce((n,c)=>n+c.messages.length,0),files:(db.files||[]).length},maintenance:!!db.settings.maintenance,keepAlive:'external cron (owner setup)',errors:(db.securityLogs||[]).slice(0,10)}}
+function adminOverviewData(){
+const totalChatSeconds = db.chats.reduce((sum, c) => sum + chatDurationSeconds(c), 0);
+const topics = topTopics(10);
+const series14 = activitySeries(14);
+const todayRow = series14[series14.length - 1] || {};
+return {
+  users: db.users.length,
+  registered: db.users.filter(u => !u.guest).length,
+  guests: db.users.filter(u => u.guest).length,
+  verified: db.users.filter(u => !u.guest && u.emailVerified).length,
+  unverified: db.users.filter(u => isUnverified(u)).length,
+  online: db.users.filter(online).length,
+  onlineRegistered: db.users.filter(u => !u.guest && online(u)).length,
+  onlineGuests: db.users.filter(u => u.guest && online(u)).length,
+  bangladeshUsers: db.users.filter(u => (u.scope || 'BD') === 'BD').length,
+  globalUsers: db.users.filter(u => u.scope === 'GLOBAL').length,
+  banned: db.users.filter(u => u.banned).length,
+  chats: db.chats.length,
+  liveChats: db.chats.filter(c => c.active).length,
+  endedChats: db.chats.filter(c => !c.active).length,
+  hiddenChats: db.chats.filter(c => c.hidden).length,
+  publicChats: db.chats.filter(c => !c.hidden).length,
+  totalMessages: db.chats.reduce((sum, c) => sum + c.messages.length, 0),
+  totalChatMinutes: round1(totalChatSeconds / 60),
+  averageChatMinutes: db.chats.length ? round1(totalChatSeconds / 60 / db.chats.length) : 0,
+  pitches: db.pitches.length,
+  reports: db.reports.length,
+  reportsOpen: db.reports.filter(r => r.status === 'open').length,
+  contactMessages: db.contact.length,
+  waitlist: (db.waitlist || []).length,
+  aiConfigured: !!process.env.AI_API_KEY, categories: db.categories.length,
+  smtpConfigured: smtpConfig().configured,
+  pendingVerification: db.users.filter(u => isUnverified(u)).length,
+  visits: (db.visits || []).length,
+  visitsToday: todayRow.visits || 0,
+  newUsersToday: todayRow.users || 0,
+  chatsToday: todayRow.chats || 0,
+  messagesToday: todayRow.messages || 0,
+  series14, activitySeries: series14, trafficSources: trafficSources(),
+  maleUsers: db.users.filter(u=>cleanGender(u.gender)==='male').length,
+  femaleUsers: db.users.filter(u=>cleanGender(u.gender)==='female').length,
+  otherGenderUsers: db.users.filter(u=>cleanGender(u.gender)==='other').length,
+  genderNotSet: db.users.filter(u=>!cleanGender(u.gender)).length,
+  audioCalls: (db.calls||[]).filter(c=>c.type==='audio').length,
+  videoCalls: (db.calls||[]).filter(c=>c.type==='video').length,
+  callMinutes: round1((db.calls||[]).reduce((n,c)=>n+(c.durationSeconds||0),0)/60),
+  topTopics: topics, topCategories: topics, countryViews:countryViews(), payments:{pending:db.payments.filter(x=>x.status==='pending').length,revenue:db.payments.filter(x=>x.status==='approved').reduce((n,x)=>n+(Number(x.amount)||0),0)},members:{premium:db.users.filter(u=>membershipOf(u).premium).length,free:db.users.filter(u=>!u.guest&&!membershipOf(u).premium).length},store:{products:(db.adminModules.store||[]).length,outOfStock:(db.adminModules.stock||[]).filter(x=>!(x.qty>0)).length},
+  seekers:db.users.filter(u=>!u.guest&&u.accountType==='seeker').length,providers:db.users.filter(u=>!u.guest&&u.accountType==='provider').length,
+  both:db.users.filter(u=>u.intent==='both').length,companies:db.companies.length,verifiedProviders:db.users.filter(u=>u.accountType==='provider'&&u.verifications&&(u.verifications.credential||u.verifications.business)).length,
+  ordersToday:db.orders.filter(o=>dayKey(o.at)===dayKey(now())).length,gmv:financeSummary().gmv,commission:financeSummary().commission,revenue:financeSummary().revenue,
+  sessionsBooked:db.sessions.reduce((n,x)=>n+(x.bookings||[]).length,0),sessionsCompleted:db.sessions.reduce((n,x)=>n+(x.bookings||[]).filter(b=>b.status==='completed').length,0),
+  pendingPayouts:financeSummary().pendingPayouts,pendingPayoutAmount:financeSummary().pendingPayoutAmount,
+  actionCenter:actionCenter(),health:platformHealth(),finance:financeSummary(),
+  funnel:{searches:(db.visits||[]).length,requests:db.matchRequests.length,accepted:db.matchRequests.filter(x=>x.status==='connected'||x.status==='accepted').length,connected:db.chats.length,transactions:db.orders.filter(o=>o.status==='confirmed').length+db.payments.filter(x=>x.type==='session'&&x.status==='approved').length},
+  liveActivity:db.chats.slice(-10).reverse().map(c=>({text:(byId(c.a)||{}).name+' ↔ '+(byId(c.b)||{}).name+' · '+categoryName(c.category),at:c.createdAt,active:c.active})),
+  recentReviews:db.reviews.slice(0,10),recentUsers:db.users.slice(-10).reverse().map(u=>adminUserView(u)),
+  topProviders:db.users.filter(u=>u.accountType==='provider').sort((a,b)=>(b.points||0)-(a.points||0)).slice(0,10).map(u=>adminUserView(u)),
+  rangeNote:'Counts are all-time unless labelled today; demo content is labelled DEMO in lists.',
+};
+}
 function dashboardData(me){const has=perm=>me.permissions&&me.permissions.includes(perm);const out={};
  if(has('verification'))out.verifications=db.verifications.slice(0,200);
  if(has('matching'))out.matching={requests:db.matchRequests.slice(0,200),weights:db.settings.matchingWeights,featured:db.users.filter(u=>u.featured).map(u=>adminUserView(u)),queue:queue.length,waitlist:db.waitlist.slice().reverse()};
@@ -1175,6 +1235,35 @@ if (p === '/api/products') return send(res,200,{products:db.products.filter(x=>x
       const permMap={'/api/admin/overview':'overview','/api/admin/analytics':'analytics','/api/admin/traffic':'traffic','/api/admin/top-topics':'analytics','/api/admin/users':'users','/api/admin/user':'users','/api/admin/chats':'chats','/api/admin/chat':'chats','/api/admin/settings':'settings','/api/admin/reports':'reports','/api/admin/categories':'categories','/api/admin/contact':'contact','/api/admin/collaborations':'crm','/api/admin/email-settings':'email','/api/admin/email-templates':'email','/api/admin/email-test':'email','/api/admin/reset-password':'users','/api/admin/members':'members','/api/admin/payments':'payments','/api/admin/content':'content','/api/admin/marketplace':'store','/api/admin/events':'events','/api/admin/roles':'roles','/api/admin/admins':'roles','/api/admin/dashboard-data':'overview','/api/admin/section-action':'overview','/api/admin/export':'analytics'};
       const needPerm=perm=>{if(perm&&!me.permissions?.includes(perm)){send(res,403,{error:'permission_denied',permission:perm,message:'Your admin role does not have '+perm+' permission.'});return true}return false};
       if(p==='/api/admin/me')return send(res,200,{admin:{id:me.id,name:me.name,username:me.username,email:me.email||'',roleId:me.roleId,roleName:me.roleName,permissions:me.permissions,superAdmin:!!me.superAdmin},allPermissions:ADMIN_PERMISSIONS});
+      if(p==='/api/admin/bootstrap'){
+        const has=perm=>me.permissions&&me.permissions.includes(perm);
+        const sortedUsers=db.users.slice().sort((a,b)=>(online(b)-online(a))||((b.createdAt||0)-(a.createdAt||0)));
+        const sortedChats=db.chats.slice().sort((a,b)=>((b.active?1:0)-(a.active?1:0))||((b.createdAt||0)-(a.createdAt||0)));
+        const payList=db.payments.slice().reverse().map(x=>({...x,userName:(byId(x.uid)||{}).name||'Deleted',userEmail:(byId(x.uid)||{}).email||''}));
+        const confirmed=db.orders.filter(o=>o.status==='confirmed');
+        const cfg=smtpConfig();
+        const modules={};for(const m of MODULES)modules[m]=has(m)?(db.adminModules[m]||[]):[];
+        return send(res,200,{
+          admin:{id:me.id,name:me.name,username:me.username,email:me.email||'',roleId:me.roleId,roleName:me.roleName,permissions:me.permissions,superAdmin:!!me.superAdmin},
+          ov:has('overview')?adminOverviewData():null,
+          users:has('users')?{users:sortedUsers.map(adminUserView),total:sortedUsers.length}:{users:[]},
+          chats:has('chats')?{chats:sortedChats.slice(0,200).map(adminChatView),total:sortedChats.length}:{chats:[],total:0},
+          reports:has('reports')?{reports:db.reports.slice().reverse()}:{reports:[]},
+          contact:has('contact')?{contact:db.contact.slice().reverse()}:{contact:[]},
+          collaborations:has('crm')?{collaborations:(db.collaborations||[]).slice().reverse()}:{collaborations:[]},
+          em:has('email')?{smtp:{host:cfg.host,port:cfg.port,user:cfg.user,from:cfg.from,secure:cfg.secure,configured:cfg.configured,passSet:!!cfg.pass,passMasked:cfg.pass?'••••••••':''},note:cfg.configured?'SMTP is configured via Render env vars (SMTP_HOST/PORT/USER/PASS/FROM). Password is never shown.':'SMTP is NOT configured yet. Real verification emails cannot be sent until the owner sets SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM in Render env. Until then, pending users and their verification link/code are shown below for testing.',templates:emailTemplates(),placeholders:['{{name}}','{{link}}','{{code}}'],pending:db.users.filter(u=>isUnverified(u)).map(u=>({id:u.id,name:u.name,email:u.email,phone:u.phone,createdAt:u.createdAt,code:u.verifyCode,link:verifyLink(u,req),expires:u.verifyExpires}))}:{smtp:{configured:false},note:'No email permission',templates:{verification:{subject:'',body:''},welcome:{subject:'',body:''},passwordReset:{subject:'',body:''}},pending:[]},
+          categories:has('categories')?{categories:db.categories}:{categories:[]},
+          siteSettings:has('settings')?{settings:db.settings,categoryRequests:db.categoryRequests.slice().reverse()}:{settings:{},categoryRequests:[]},
+          topics:has('analytics')?{topTopics:topTopics(20),topics:topTopics()}:{topics:[]},
+          analytics:{selected:null,categories:[],all:null,lazy:true},
+          members:has('members')?{plans:db.membershipPlans,members:db.users.filter(u=>!u.guest).map(u=>({...adminUserView(u),membership:membershipOf(u)})),counts:{total:db.users.filter(u=>!u.guest).length,premium:db.users.filter(u=>membershipOf(u).premium).length,free:db.users.filter(u=>!u.guest&&!membershipOf(u).premium).length}}:{plans:[],members:[],counts:{}},
+          payments:has('payments')?{payments:payList,summary:{pending:payList.filter(x=>x.status==='pending').length,approved:payList.filter(x=>x.status==='approved').length,rejected:payList.filter(x=>x.status==='rejected').length,revenue:payList.filter(x=>x.status==='approved').reduce((n,x)=>n+(Number(x.amount)||0),0),pendingAmount:payList.filter(x=>x.status==='pending').reduce((n,x)=>n+(Number(x.amount)||0),0)}}:{payments:[],summary:{}},
+          content:has('content')?{pitches:db.pitches.slice().reverse(),stories:db.stories.slice().reverse(),battles:db.battles.slice().reverse(),sessions:db.sessions}:{pitches:[],stories:[],battles:[],sessions:[]},
+          events:has('events')?{events:db.sessions.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))}:{events:[]},
+          rolesData:has('roles')?{roles:allRoles(),permissions:ADMIN_PERMISSIONS,admins:(db.admins||[]).map(a=>({id:a.id,username:a.username,name:a.name,email:a.email,roleId:a.roleId,roleName:(roleById(a.roleId)||{}).name||a.roleId,permissions:a.permissions?.length?a.permissions:((roleById(a.roleId)||{}).permissions||[]),active:a.active!==false,createdAt:a.createdAt,lastLogin:a.lastLogin||null}))}:{roles:[],permissions:[],admins:[]},
+          market:has('store')?{products:db.products.slice().reverse(),orders:db.orders.slice().reverse(),commissionPercent:db.settings.commissionPercent,summary:{orders:db.orders.length,pending:db.orders.filter(o=>o.status==='pending-payment').length,gross:confirmed.reduce((n,o)=>n+o.total,0),commission:Math.round(confirmed.reduce((n,o)=>n+o.commission,0)*100)/100,sellerEarnings:Math.round(confirmed.reduce((n,o)=>n+o.sellerEarning,0)*100)/100}}:{products:[],orders:[],commissionPercent:10,summary:{}},
+          dash:dashboardData(me),modules});
+      }
       if(p==='/api/admin/module'){
         const mod=clean(url.searchParams.get('module')||body.module,30);if(!MODULES.includes(mod))return send(res,400,{error:'unknown module'});
         if(needPerm(mod))return;
@@ -1310,66 +1399,7 @@ if (p === '/api/products') return send(res,200,{products:db.products.filter(x=>x
         if(req.method==='GET')return send(res,200,{events:db.sessions.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))});
         if(req.method==='POST'){if(body.action==='delete')db.sessions=db.sessions.filter(x=>x.id!==body.id);else{const title=clean(body.title,100);if(!title)return send(res,400,{error:'title required'});db.sessions.push({id:id('s'),title,topic:clean(body.topic,200),mentor:clean(body.mentor,80),date:clean(body.date,20),time:clean(body.time,20),mode:body.mode==='physical'?'physical':'virtual',venue:clean(body.venue,200),category:clean(body.category,40)||'business',price:Math.max(0,Number(body.price)||0),currency:'BDT',capacity:Math.max(1,Number(body.capacity)||50),joined:[],bookings:[],demo:false})}save();return send(res,200,{ok:true,events:db.sessions})}
       }
-      if (p === '/api/admin/overview') {
-        const totalChatSeconds = db.chats.reduce((sum, c) => sum + chatDurationSeconds(c), 0);
-        const topics = topTopics(10);
-        const series14 = activitySeries(14);
-        const todayRow = series14[series14.length - 1] || {};
-        return send(res, 200, {
-          users: db.users.length,
-          registered: db.users.filter(u => !u.guest).length,
-          guests: db.users.filter(u => u.guest).length,
-          verified: db.users.filter(u => !u.guest && u.emailVerified).length,
-          unverified: db.users.filter(u => isUnverified(u)).length,
-          online: db.users.filter(online).length,
-          onlineRegistered: db.users.filter(u => !u.guest && online(u)).length,
-          onlineGuests: db.users.filter(u => u.guest && online(u)).length,
-          bangladeshUsers: db.users.filter(u => (u.scope || 'BD') === 'BD').length,
-          globalUsers: db.users.filter(u => u.scope === 'GLOBAL').length,
-          banned: db.users.filter(u => u.banned).length,
-          chats: db.chats.length,
-          liveChats: db.chats.filter(c => c.active).length,
-          endedChats: db.chats.filter(c => !c.active).length,
-          hiddenChats: db.chats.filter(c => c.hidden).length,
-          publicChats: db.chats.filter(c => !c.hidden).length,
-          totalMessages: db.chats.reduce((sum, c) => sum + c.messages.length, 0),
-          totalChatMinutes: round1(totalChatSeconds / 60),
-          averageChatMinutes: db.chats.length ? round1(totalChatSeconds / 60 / db.chats.length) : 0,
-          pitches: db.pitches.length,
-          reports: db.reports.length,
-          reportsOpen: db.reports.filter(r => r.status === 'open').length,
-          contactMessages: db.contact.length,
-          waitlist: (db.waitlist || []).length,
-          aiConfigured: !!process.env.AI_API_KEY, categories: db.categories.length,
-          smtpConfigured: smtpConfig().configured,
-          pendingVerification: db.users.filter(u => isUnverified(u)).length,
-          visits: (db.visits || []).length,
-          visitsToday: todayRow.visits || 0,
-          newUsersToday: todayRow.users || 0,
-          chatsToday: todayRow.chats || 0,
-          messagesToday: todayRow.messages || 0,
-          series14, activitySeries: series14, trafficSources: trafficSources(),
-          maleUsers: db.users.filter(u=>cleanGender(u.gender)==='male').length,
-          femaleUsers: db.users.filter(u=>cleanGender(u.gender)==='female').length,
-          otherGenderUsers: db.users.filter(u=>cleanGender(u.gender)==='other').length,
-          genderNotSet: db.users.filter(u=>!cleanGender(u.gender)).length,
-          audioCalls: (db.calls||[]).filter(c=>c.type==='audio').length,
-          videoCalls: (db.calls||[]).filter(c=>c.type==='video').length,
-          callMinutes: round1((db.calls||[]).reduce((n,c)=>n+(c.durationSeconds||0),0)/60),
-          topTopics: topics, topCategories: topics, countryViews:countryViews(), payments:{pending:db.payments.filter(x=>x.status==='pending').length,revenue:db.payments.filter(x=>x.status==='approved').reduce((n,x)=>n+(Number(x.amount)||0),0)},members:{premium:db.users.filter(u=>membershipOf(u).premium).length,free:db.users.filter(u=>!u.guest&&!membershipOf(u).premium).length},store:{products:(db.adminModules.store||[]).length,outOfStock:(db.adminModules.stock||[]).filter(x=>!(x.qty>0)).length},
-          seekers:db.users.filter(u=>!u.guest&&u.accountType==='seeker').length,providers:db.users.filter(u=>!u.guest&&u.accountType==='provider').length,
-          both:db.users.filter(u=>u.intent==='both').length,companies:db.companies.length,verifiedProviders:db.users.filter(u=>u.accountType==='provider'&&u.verifications&&(u.verifications.credential||u.verifications.business)).length,
-          ordersToday:db.orders.filter(o=>dayKey(o.at)===dayKey(now())).length,gmv:financeSummary().gmv,commission:financeSummary().commission,revenue:financeSummary().revenue,
-          sessionsBooked:db.sessions.reduce((n,x)=>n+(x.bookings||[]).length,0),sessionsCompleted:db.sessions.reduce((n,x)=>n+(x.bookings||[]).filter(b=>b.status==='completed').length,0),
-          pendingPayouts:financeSummary().pendingPayouts,pendingPayoutAmount:financeSummary().pendingPayoutAmount,
-          actionCenter:actionCenter(),health:platformHealth(),finance:financeSummary(),
-          funnel:{searches:(db.visits||[]).length,requests:db.matchRequests.length,accepted:db.matchRequests.filter(x=>x.status==='connected'||x.status==='accepted').length,connected:db.chats.length,transactions:db.orders.filter(o=>o.status==='confirmed').length+db.payments.filter(x=>x.type==='session'&&x.status==='approved').length},
-          liveActivity:db.chats.slice(-10).reverse().map(c=>({text:(byId(c.a)||{}).name+' ↔ '+(byId(c.b)||{}).name+' · '+categoryName(c.category),at:c.createdAt,active:c.active})),
-          recentReviews:db.reviews.slice(0,10),recentUsers:db.users.slice(-10).reverse().map(u=>adminUserView(u)),
-          topProviders:db.users.filter(u=>u.accountType==='provider').sort((a,b)=>(b.points||0)-(a.points||0)).slice(0,10).map(u=>adminUserView(u)),
-          rangeNote:'Counts are all-time unless labelled today; demo content is labelled DEMO in lists.',
-        });
-      }
+      if (p === '/api/admin/overview') return send(res,200,adminOverviewData());
       if (p === '/api/admin/analytics') {
         const cid = url.searchParams.get('category') || 'all';
         return send(res, 200, { selected: categoryAnalytics(cid),
