@@ -6,7 +6,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://meet-the-people.onrender.com/"><meta property="og:image" content="https://meet-the-people.onrender.com/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Meet the People"><meta name="twitter:description" content="Meet the right people for your purpose — business, startup, product idea, education, adda."><meta name="twitter:image" content="https://meet-the-people.onrender.com/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;600;700&family=Red+Hat+Mono&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="image" href="/logo.png"><link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;600;700&family=Red+Hat+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--plum:#2D0E5D;--coral:#E85D4A;--red:#AC3224;--bg:#FBF9F6;--card:#fff;--ink:#241433;--mut:#7a6f86;--line:#eadff2;--ok:#1d9e75}
 *{box-sizing:border-box}body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
@@ -51,7 +51,6 @@ h2{font-family:Alata;color:var(--plum)} .mono{font-family:'Red Hat Mono',monospa
 .splash{text-align:center;padding:70px 10px}.splash .logo2{font-family:Alata;font-size:34px;color:var(--plum)}.splash .logo2 b{color:var(--coral)}
 .spin{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--coral);border-radius:50%;margin:22px auto;animation:sp 0.8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-.skel{background:linear-gradient(90deg,#f3eafd,#fff,#f3eafd);border-radius:14px;min-height:110px}
 .chatrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .verifybar{background:#fff4e5;border-bottom:1px solid #ffd9a0;padding:9px 16px;text-align:center;font-size:14px}
 .topicbar{height:10px;background:#f3eafd;border-radius:99px;overflow:hidden;min-width:90px}.topicbar i{display:block;height:100%;background:linear-gradient(90deg,var(--plum),var(--coral));border-radius:99px}
@@ -115,7 +114,6 @@ table{background:#1e293b;color:#e2e8f0}td,th{border-bottom-color:#2a3348}
 .modalwrap{background:#020617b3;z-index:200}.modal{background:#1e293b;color:#e2e8f0;box-shadow:0 25px 70px #000a}
 .splash .logo2{color:#f1f5f9}.splash .logoimg{background:#fff;border-radius:18px;padding:12px 20px}
 .spin{border-color:#2a3348;border-top-color:#E85D4A}
-.skel{background:linear-gradient(90deg,#1e293b,#273449,#1e293b)}
 a{color:#7aa7ff}
 /* Admin in same Phoenix dark scheme */
 .adminshell{background:#0f172a}.adminside{background:#141824;border-right:1px solid #2a3348}
@@ -295,9 +293,7 @@ body:not(.adminmode) .warn{background:#FFEDEA;border-color:#f3c6bd;color:#7c2418
 body:not(.adminmode) .verifybar{background:#FFEDEA;border-bottom:1px solid #f3c6bd;color:#7c2418}
 body:not(.adminmode) .modal{background:#fff;color:#241433;border-radius:22px}
 body:not(.adminmode) table{background:#fff;color:#241433}body:not(.adminmode) td,body:not(.adminmode) th{border-bottom-color:#EBDDFF}
-body:not(.adminmode) .skel{background:linear-gradient(90deg,#F7EDFF,#fff,#F7EDFF);background-size:200% 100%;animation:skelpulse 1.2s ease-in-out infinite}
-@keyframes skelpulse{0%{background-position:100% 0}100%{background-position:-100% 0}}
-.skelgrid{padding:26px 4px}
+body:not(.adminmode) 100%{background-position:-100% 0}}
 body:not(.adminmode) .splash .logoimg{background:transparent;padding:0}
 body:not(.adminmode) .avatarimg{background:#F7EDFF}
 body:not(.adminmode) .partners{max-width:1220px}
@@ -343,32 +339,255 @@ body:not(.adminmode) .copyrightbar b{color:#fff}
  .footgrid{grid-template-columns:1fr!important}
  body:not(.adminmode) .form{padding:20px}
 }
+
+/* ===== 25 Dec header/footer/category/register fixes ===== */
+.samplelabel{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;color:#AC3224;background:#FFEDEA;border:1px solid #f3c6bd;border-radius:99px;padding:1px 7px;vertical-align:middle}
+.cardimg{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#F7EDFF}
+.catimg{width:100%;height:104px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#F7EDFF}
+.hsearch{flex:1 1 260px;max-width:460px;display:flex;align-items:center;gap:6px;background:#FBF9F6;border:1.5px solid #EBDDFF;border-radius:99px;padding:4px 6px 4px 16px}
+.hsearch:focus-within{border-color:#E85D4A;box-shadow:0 0 0 3px #E85D4A22}
+.hsearch input{flex:1;border:0!important;background:transparent!important;padding:7px 2px;font-size:14px;min-width:0}
+.hsearch input:focus{outline:0!important}
+.hsearch button{border:0;background:#E85D4A;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px;flex:none}
+.iconwrap{position:relative;flex:none}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1.5px solid #EBDDFF;background:#F7EDFF;color:#2D0E5D;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.iconbtn:hover{background:#EBDDFF}
+.icondrop{position:absolute;top:calc(100% + 8px);right:0;min-width:230px;background:#fff;border:1px solid #EBDDFF;border-radius:16px;box-shadow:0 22px 50px rgba(45,14,93,.18);padding:8px;display:none;z-index:80;max-height:70vh;overflow:auto}
+.iconwrap:hover .icondrop,.iconwrap:focus-within .icondrop,.iconwrap.open .icondrop{display:block}
+.icondrop a,.icondrop button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:9px 11px;border-radius:10px;color:#241433;font-size:14px;background:none;border:0;cursor:pointer;font-family:inherit}
+.icondrop a:hover,.icondrop button:hover{background:#F7EDFF}
+.icondrop h5{margin:8px 11px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#AC3224}
+.icondrop .on{font-weight:800;color:#2D0E5D}
+.worldlabel{font-size:12px;font-weight:750;color:#432874;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dropdown.mega{min-width:min(880px,94vw);left:50%;transform:translateX(-50%)}
+.megagrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 18px}
+.megagrid h5{margin:10px 10px 4px}
+.navitem{padding-bottom:6px;margin-bottom:-6px}
+.regcat{border:1.5px solid #EBDDFF;border-radius:12px;background:#fff}
+.regcat>button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:13px 14px;font-size:14.5px;color:#241433;cursor:pointer;font-family:inherit}
+.regcatpanel{display:none;border-top:1px solid #F1E6FF;padding:10px 14px;max-height:320px;overflow:auto}
+.regcat.open .regcatpanel{display:block}
+.regcatpanel h5{margin:12px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#AC3224}
+.regcatpanel label{display:inline-flex;gap:6px;align-items:center;background:#FBF9F6;border:1px solid #EBDDFF;border-radius:99px;padding:6px 11px;margin:0 6px 8px 0;font-size:13.5px;cursor:pointer}
+.forgotlink{font-size:13px;margin-left:10px;color:#AC3224;font-weight:650}
+.orgfields{display:none}.orgfields.show{display:block}
+@media(max-width:900px){.megagrid{grid-template-columns:repeat(2,1fr)}.dropdown.mega{left:0;transform:none}}
+@media(max-width:760px){
+ .htop{display:grid;grid-template-columns:auto 1fr auto auto;grid-template-areas:"logo search icons burger";row-gap:7px;column-gap:7px;align-items:center}
+ .hsearch{grid-area:search;max-width:none;padding-left:12px}
+ .hsearch input{font-size:13px}.hsearch button{width:30px;height:30px}
+ .worldlabel{display:none}
+ .iconbtn{width:34px;height:34px;font-size:15px}
+ .icondrop{position:fixed;left:12px;right:12px;top:118px;min-width:0}
+ .megagrid{grid-template-columns:1fr}
+ body:not(.adminmode) .dropdown{position:static;box-shadow:none;border:0;background:#FBF9F6;min-width:0;transform:none}
+}
+
 body.adminmode .partners{display:none}
 body:not(.adminmode) .toast{background:#2D0E5D}
+
+/* ===== Dark premium plum/coral public theme (25 Dec 2026) — same design/layout, admin Phoenix untouched ===== */
+body:not(.adminmode){color-scheme:dark;--plum:#C9A8FF;--plum2:#A87FE8;--coral:#FF7A66;--red:#FF9A8A;--bg:#12081F;--card:#1E1233;--card2:#2A1A47;--ink:#F5EFFC;--mut:#BCA9D6;--line:#3B2763;--ok:#4ADE80;background:radial-gradient(1100px 520px at 85% -120px,rgba(232,93,74,.16),transparent 60%),radial-gradient(900px 560px at -160px 180px,rgba(124,77,219,.22),transparent 60%),#12081F;color:#F5EFFC}
+body:not(.adminmode) a{color:#C9A8FF}body:not(.adminmode) a:hover{color:#FF9A8A}
+body:not(.adminmode) h1,body:not(.adminmode) h2,body:not(.adminmode) h3,body:not(.adminmode) h4,body:not(.adminmode) h5,body:not(.adminmode) h6{color:#F5EFFC}
+body:not(.adminmode) .mut{color:#BCA9D6}
+body:not(.adminmode) ::selection{background:#E85D4A;color:#fff}
+/* Header / menus */
+body:not(.adminmode) header{background:rgba(26,15,46,.94);color:#F5EFFC;border-color:#3B2763;box-shadow:0 14px 38px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+body:not(.adminmode) .logo{background:#fff;border-radius:12px;padding:4px 10px}
+body:not(.adminmode) .logo img{height:34px}
+body:not(.adminmode) .hmenu{border-top-color:#3B2763}
+body:not(.adminmode) nav>a,body:not(.adminmode) .navbtn{color:#EDE4FB}
+body:not(.adminmode) nav>a:hover,body:not(.adminmode) nav>a.on,body:not(.adminmode) .navbtn:hover{background:#2A1A47;color:#fff}
+body:not(.adminmode) nav>a.on{box-shadow:inset 0 -3px 0 #FF7A66}
+body:not(.adminmode) .dropdown{background:#1E1233;border-color:#3B2763;box-shadow:0 24px 54px rgba(0,0,0,.55)}
+body:not(.adminmode) .dropdown a{color:#EDE4FB}
+body:not(.adminmode) .dropdown a:hover{background:#2A1A47;color:#fff}
+body:not(.adminmode) .dropdown h5,body:not(.adminmode) .icondrop h5,body:not(.adminmode) .regcatpanel h5{color:#FF9A8A}
+body:not(.adminmode) .hicons a{background:#2A1A47;color:#F5EFFC}
+body:not(.adminmode) .hicons a:hover{background:#3B2763}
+body:not(.adminmode) .hicons #ncount{color:#FF9A8A}
+body:not(.adminmode) .iconbtn{background:#2A1A47;border-color:#3B2763;color:#F5EFFC}
+body:not(.adminmode) .iconbtn:hover{background:#3B2763}
+body:not(.adminmode) .icondrop{background:#1E1233;border-color:#3B2763;box-shadow:0 24px 54px rgba(0,0,0,.55)}
+body:not(.adminmode) .icondrop a,body:not(.adminmode) .icondrop button{color:#EDE4FB}
+body:not(.adminmode) .icondrop a:hover,body:not(.adminmode) .icondrop button:hover{background:#2A1A47;color:#fff}
+body:not(.adminmode) .icondrop .on{color:#FF9A8A}
+body:not(.adminmode) .worldlabel{color:#C9A8FF}
+body:not(.adminmode) .hsearch{background:#150B28;border-color:#3B2763}
+body:not(.adminmode) .hsearch:focus-within{border-color:#FF7A66;box-shadow:0 0 0 3px rgba(255,122,102,.22)}
+body:not(.adminmode) .hsearch input{color:#F5EFFC}
+body:not(.adminmode) .hsearch input::placeholder{color:#9B87BC}
+body:not(.adminmode) .hsearch button{background:#E85D4A}
+body:not(.adminmode) .scope{background:#150B28;border-color:#3B2763}
+body:not(.adminmode) .scope button{color:#C9A8FF}
+body:not(.adminmode) .scope button.on{background:#5B2EA6;color:#fff}
+/* Buttons */
+body:not(.adminmode) .btn{background:#E85D4A;color:#fff;box-shadow:0 8px 22px rgba(232,93,74,.35)}
+body:not(.adminmode) .btn:hover{filter:brightness(1.1)}
+body:not(.adminmode) .btn.alt{background:#5B2EA6;box-shadow:0 8px 22px rgba(91,46,166,.45)}
+body:not(.adminmode) .btn.ghost{background:#1E1233;color:#EDE4FB;border-color:#3B2763}
+body:not(.adminmode) .btn.ghost:hover{background:#2A1A47;border-color:#FF7A66}
+/* Hero */
+body:not(.adminmode) .hero2 .pill{background:rgba(232,93,74,.16);color:#FFB3A6;border:1px solid rgba(255,122,102,.4)}
+body:not(.adminmode) .hero2 h1,body:not(.adminmode) .hero h1{color:#F5EFFC}
+body:not(.adminmode) .hero2 h1 span,body:not(.adminmode) .hero h1 span{color:#FF7A66}
+body:not(.adminmode) .hero2 p,body:not(.adminmode) .hero p{color:#CDBCE8}
+body:not(.adminmode) .onlineline{color:#4ADE80}
+body:not(.adminmode) .herocard{background:linear-gradient(150deg,#432874,#2D0E5D 55%,#AC3224);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+body:not(.adminmode) .herocard .cap{background:rgba(26,15,46,.94);color:#F5EFFC;border:1px solid #3B2763}
+body:not(.adminmode) .herocard .cap b{color:#fff}
+body:not(.adminmode) .herocard .cap small{color:#BCA9D6}
+body:not(.adminmode) .freechip{background:rgba(74,222,128,.16);color:#4ADE80}
+/* Cards / content */
+body:not(.adminmode) .card{background:#1E1233;border-color:#3B2763;box-shadow:0 8px 26px rgba(0,0,0,.35);color:#F5EFFC}
+body:not(.adminmode) .card.big{border-color:#E85D4A;background:linear-gradient(135deg,#2A1A47,#241233 60%,#33182B)}
+body:not(.adminmode) .clickable:hover{border-color:#FF7A66;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+body:not(.adminmode) .tag{background:#2A1A47;color:#C9A8FF}
+body:not(.adminmode) .demo,body:not(.adminmode) .samplelabel{color:#FFB3A6;border-color:rgba(255,122,102,.55);background:rgba(232,93,74,.14)}
+body:not(.adminmode) .badge{background:#2A1A47;color:#C9A8FF}
+body:not(.adminmode) .badge.green{background:rgba(74,222,128,.15);color:#4ADE80}
+body:not(.adminmode) .badge.coral{background:rgba(232,93,74,.16);color:#FFB3A6}
+body:not(.adminmode) .badge.grey{background:#2A1A47;color:#CDBCE8}
+body:not(.adminmode) .badge.amber{background:rgba(245,158,11,.16);color:#FCD34D}
+body:not(.adminmode) .cardimg,body:not(.adminmode) .catimg,body:not(.adminmode) .avatarimg{background:#2A1A47}
+body:not(.adminmode) .panel,body:not(.adminmode) .kpi{background:#1E1233;border-color:#3B2763;box-shadow:0 8px 26px rgba(0,0,0,.35);color:#F5EFFC}
+body:not(.adminmode) .kpi .ic{background:#2A1A47}
+body:not(.adminmode) .kpi b{color:#F5EFFC}
+body:not(.adminmode) .topicbar{background:#2A1A47}
+body:not(.adminmode) .topicbar i{background:linear-gradient(90deg,#7C4DDB,#FF7A66)}
+body:not(.adminmode) .dot{background:#5B4A7A}body:not(.adminmode) .dot.on{background:#4ADE80}
+body:not(.adminmode) .artwrap{background:#2A1A47}
+/* Forms */
+body:not(.adminmode) input,body:not(.adminmode) select,body:not(.adminmode) textarea{background:#150B28;color:#F5EFFC;border-color:#3B2763}
+body:not(.adminmode) input::placeholder,body:not(.adminmode) textarea::placeholder{color:#9B87BC}
+body:not(.adminmode) input:focus,body:not(.adminmode) select:focus,body:not(.adminmode) textarea:focus{outline:2px solid rgba(255,122,102,.35);border-color:#FF7A66}
+body:not(.adminmode) input[type=checkbox],body:not(.adminmode) input[type=radio]{accent-color:#E85D4A}
+body:not(.adminmode) .form{background:#1E1233;border-color:#3B2763;box-shadow:0 18px 48px rgba(0,0,0,.45);color:#F5EFFC}
+body:not(.adminmode) .checkgrid label{background:#150B28;border-color:#3B2763;color:#EDE4FB}
+body:not(.adminmode) .regcat{background:#150B28;border-color:#3B2763}
+body:not(.adminmode) .regcat>button{color:#F5EFFC}
+body:not(.adminmode) .regcatpanel{border-top-color:#3B2763}
+body:not(.adminmode) .regcatpanel label{background:#1E1233;border-color:#3B2763;color:#EDE4FB}
+body:not(.adminmode) .forgotlink{color:#FF9A8A}
+body:not(.adminmode) .filters select,body:not(.adminmode) .filters input{background:#150B28;color:#F5EFFC;border-color:#3B2763}
+/* Chat */
+body:not(.adminmode) .chatbox{background:#170D2B;border-color:#3B2763;box-shadow:0 14px 38px rgba(0,0,0,.45)}
+body:not(.adminmode) .m{background:#2A1A47;color:#F5EFFC}
+body:not(.adminmode) .m.me{background:#5B2EA6;color:#fff}
+body:not(.adminmode) .composer,body:not(.adminmode) .quick{background:#1E1233;border-top-color:#3B2763}
+body:not(.adminmode) .tabs button{background:#1E1233;color:#C9A8FF;border-color:#3B2763}
+body:not(.adminmode) .tabs button:hover{background:#2A1A47;color:#fff}
+body:not(.adminmode) .tabs button.on{background:#5B2EA6;color:#fff;border-color:#5B2EA6}
+/* Notices / modal / table / misc */
+body:not(.adminmode) .warn{background:rgba(245,158,11,.13);border-color:rgba(245,158,11,.5);color:#FDE68A}
+body:not(.adminmode) .verifybar{background:rgba(232,93,74,.15);border-bottom-color:rgba(255,122,102,.45);color:#FFD9D2}
+body:not(.adminmode) .modalwrap{background:rgba(6,2,14,.72)}
+body:not(.adminmode) .modal{background:#1E1233;color:#F5EFFC;border:1px solid #3B2763;box-shadow:0 26px 70px rgba(0,0,0,.6)}
+body:not(.adminmode) .drawer{background:#1E1233;color:#F5EFFC}
+body:not(.adminmode) .kv dt{color:#BCA9D6}
+body:not(.adminmode) table{background:#1E1233;color:#F5EFFC}
+body:not(.adminmode) td,body:not(.adminmode) th{border-bottom-color:#3B2763}
+body:not(.adminmode) tr:hover td{background:#241743}
+body:not(.adminmode) .toast{background:#5B2EA6;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+body:not(.adminmode) body:not(.adminmode) .spin{border-color:#3B2763;border-top-color:#FF7A66}
+body:not(.adminmode) .splash .logo2{color:#F5EFFC}
+body:not(.adminmode) .splash .logoimg{background:#fff;border-radius:18px;padding:12px 20px}
+/* Partners + footer */
+body:not(.adminmode) .partnerbox{background:#1E1233;border-color:#3B2763;box-shadow:0 10px 32px rgba(0,0,0,.4)}
+body:not(.adminmode) .partnerlogo{color:#F5EFFC}
+body:not(.adminmode) .partnerdots button{background:#3B2763}
+body:not(.adminmode) .partnerdots button.on{background:#FF7A66}
+body:not(.adminmode) footer{background:#170D2B;color:#CDBCE8;border-top:4px solid #E85D4A}
+body:not(.adminmode) footer .flinks a{color:#CDBCE8}
+body:not(.adminmode) footer .flinks a:hover{color:#fff}
+body:not(.adminmode) footer p{color:#CDBCE8}
+body:not(.adminmode) .soc a{border-color:#3B2763;background:#2A1A47;color:#fff}
+body:not(.adminmode) .soc a:hover{background:#E85D4A;border-color:#E85D4A}
+body:not(.adminmode) .footabout{border-top-color:#3B2763}
+body:not(.adminmode) .footabout a{color:#CDBCE8}
+body:not(.adminmode) .copyrightbar{background:#0D0519}
+body:not(.adminmode) .copyrightbar .inner{color:#A98FD0}
+@media(max-width:760px){
+ body:not(.adminmode) .dropdown{background:#150B28}
+ body:not(.adminmode) .logo img{height:28px}
+}
+
+/* No placeholder flash + no phone horizontal scroll (25 Dec 2026) */
+html,body{overflow-x:clip;max-width:100%}
+img,video,canvas,svg{max-width:100%}
+.grid>*,.hero2>*,.footgrid>*,.htop>*{min-width:0}
+.card,.panel{overflow-wrap:break-word}
+pre{overflow-x:auto;max-width:100%}
+html[data-route]:not([data-route="home"]) #statichome{display:none}
+body.adminmode .partners{display:none}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ body:not(.adminmode) header{max-width:100vw}
+ .htop{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo icons burger" "search search search"}
+ .hicons{justify-self:end}
+ .hsearch{width:100%;max-width:none;min-width:0}
+ body:not(.adminmode) main{padding-left:14px;padding-right:14px}
+ .heroctas .btn{max-width:100%;white-space:normal}
+ .dropdown.mega{min-width:0;width:100%}
+ table{display:block;overflow-x:auto;max-width:100%}
+ .kv{grid-template-columns:110px minmax(0,1fr)}
+ .phx-status{flex-wrap:wrap}
+ .partnerlogo img{max-width:100%}
+ .copyrightbar{margin:0 -22px}
+}
 </style></head><body>
+<script>(function(){var h=(location.hash||'').replace(/^#\//,'').split('?')[0];document.documentElement.dataset.route=h||'home';if(h==='admin')document.body.classList.add('adminmode')})();</script>
 <header>
   <div class="htop">
     <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
-    <div class="scope"><button id="scBD" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button id="scGL" onclick="setScope('GLOBAL')">🌍 Global</button></div>
-    <div class="hicons"><a href="#/chats" title="My Chats" aria-label="My Chats">💬</a><a href="#/favorites" title="Favorites" aria-label="Favorites">❤️</a><a href="#/notifications" title="Notifications" aria-label="Notifications">🔔<span id="ncount"></span></a></div>
-    <a class="htalk" href="#/live"><button class="btn sm">⚡ Talk Now</button></a>
-    <span id="authbtns"></span>
+    <form class="hsearch" role="search" onsubmit="return doSearch(event)"><input id="hsearchq" type="search" placeholder="Search people, categories, products…" aria-label="Search people, categories and products"><button type="submit" aria-label="Search">🔍</button></form>
+    <div class="hicons">
+      <div class="iconwrap" id="worldwrap"><button class="iconbtn" type="button" aria-label="Choose country" title="Bangladesh / Global / other countries" onclick="this.parentElement.classList.toggle('open')">🌍</button><span class="worldlabel" id="worldlabel"></span>
+        <div class="icondrop" id="worlddrop"></div></div>
+      <a href="#/chats" title="My Chats" aria-label="My Chats">💬</a>
+      <a href="#/notifications" title="Notifications" aria-label="Notifications">🔔<span id="ncount"></span></a>
+      <div class="iconwrap" id="authwrap"><button class="iconbtn" type="button" aria-label="Login or register" title="Login / Register" onclick="this.parentElement.classList.toggle('open')">👤</button>
+        <div class="icondrop" id="authdrop"></div></div>
+    </div>
     <button class="btn sm ghost burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
   </div>
   <div class="hmenu"><nav id="mainnav">
-    <a class="phoneonly" href="#/live">⚡ Talk Now</a>
     <a href="#/" data-nav="home">Home</a>
+    <div class="navitem"><button class="navbtn" onclick="this.parentElement.classList.toggle('open')">Business ▾</button>
+      <div class="dropdown" id="bizmenu"></div></div>
+    <div class="navitem"><button class="navbtn" onclick="this.parentElement.classList.toggle('open')">Education ▾</button>
+      <div class="dropdown" id="edumenu"></div></div>
+    <div class="navitem"><button class="navbtn" onclick="this.parentElement.classList.toggle('open')">Services ▾</button>
+      <div class="dropdown" id="servmenu"></div></div>
     <div class="navitem"><button class="navbtn" onclick="this.parentElement.classList.toggle('open')">Categories ▾</button>
-      <div class="dropdown wide" id="catmenu"><h5>Focus</h5><a href="#/business">💼 Business / Startup / Product Idea</a><a href="#/categories">All categories →</a></div></div>
+      <div class="dropdown mega" id="catmenu"></div></div>
     <div class="navitem"><button class="navbtn" onclick="this.parentElement.classList.toggle('open')">People ▾</button>
-      <div class="dropdown"><a href="#/people">All People</a><a href="#/people?type=seeker">🔎 Seekers</a><a href="#/people?type=provider">🎁 Providers</a><a href="#/district">📍 District-wise Meet</a><a href="#/cofounder">🤝 Co-founder Matching</a><a href="#/skill-exchange">🔁 Skill Exchange</a><a href="#/leaderboard">🏆 Top Contributors</a></div></div>
+      <div class="dropdown"><a href="#/people">All People</a><a href="#/people?type=seeker">🔎 Seekers</a><a href="#/people?type=provider">🎁 Providers</a><a href="#/people?type=organization">🏢 Organizations</a><a href="#/district">📍 District-wise Meet</a><a href="#/cofounder">🤝 Co-founder Matching</a><a href="#/skill-exchange">🔁 Skill Exchange</a><a href="#/leaderboard">🏆 Top Contributors</a></div></div>
     <div class="navitem"><button class="navbtn" onclick="this.parentElement.classList.toggle('open')">Discover ▾</button>
       <div class="dropdown"><a href="#/discover">🧭 Discover</a><a href="#/live">⚡ Live Chat</a><a href="#/pitches">💡 Pitch Cards</a><a href="#/sessions">📅 Sessions & Events</a><a href="#/marketplace">🛒 Marketplace</a><a href="#/courses">🎓 Courses</a><a href="#/articles">📰 Articles</a><a href="#/stories">🌟 Success Stories</a><a href="#/collaborate">🤝 Company Collaboration</a></div></div>
     <a href="#/marketplace">Marketplace</a>
     <a href="#/ai">AI Consultant</a>
   </nav></div>
 </header>
-<div id="verifybar"></div><main id="app"><div class="grid skelgrid" aria-hidden="true"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></main><div id="modalroot"></div>
+<div id="verifybar"></div><main id="app"><div id="statichome"><section class="hero2"><div>
+    <span class="pill">Free first • Purpose-driven conversations</span>
+    <h1>Meet people<br>by <span>purpose</span></h1>
+    <p>Main target: <b>Business, Startup &amp; Product Ideas</b>. Validate your idea, find a co-founder, get honest feedback from real people — plus education help, adda and more. Public identity by default, hidden mode when you need it.</p>
+    <div class="heroctas"><a href="#/live"><button class="btn">⚡ Talk Now — Free</button></a>
+    <a href="#/business"><button class="btn alt">Explore Business &amp; Startup</button></a>
+    <a href="#/register"><button class="btn ghost">Register Account</button></a></div>
+    <p class="onlineline">🟢 Bangladesh / Global scope · Hidden-mode supported · Login required for chat</p></div>
+    <div class="herocard"><div class="scene">🤝💡</div>
+    <div class="cap"><div><b>Live Startup &amp; Idea Rooms</b><small>Match by topic · Business first, then Education &amp; Adda</small></div><span class="freechip">Free Access</span></div></div></section>
+    <h2>Choose your purpose</h2><div class="grid">
+      <div class="card big clickable" onclick="location.hash='#/business'"><div class="ico">🚀</div><h3>Business, Startup &amp; Product Ideas</h3><p class="mut">Validate ideas, find co-founders, get product feedback.</p></div>
+      <div class="card clickable" onclick="location.hash='#/categories'"><div class="ico">🎓</div><h3>Education</h3><p class="mut">Learn, teach and find guidance.</p></div>
+      <div class="card clickable" onclick="location.hash='#/categories'"><div class="ico">☕</div><h3>Adda &amp; Friends</h3><p class="mut">Friendly conversation with new people.</p></div></div>
+    <h2>How it works</h2><div class="grid">
+      <div class="card"><div class="ico">🎯</div><h3>1. Pick a purpose</h3><p class="mut">Business idea, education, adda — unlimited categories.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>2. Meet a person</h3><p class="mut">Talk Now random match, or browse people and request.</p></div>
+      <div class="card"><div class="ico">🕶</div><h3>3. Public or hidden</h3><p class="mut">Public by default. Hidden alias for sensitive topics, with consent.</p></div></div></div></main><div id="modalroot"></div>
 <section class="partners" aria-label="Collaborating companies">
 <p class="mut" style="margin:0 0 6px">🤝 Collaborating companies</p>
 <h2 style="margin:0 0 14px">People hunt · Skill hunt · Skill sharing</h2>
@@ -379,21 +598,23 @@ body:not(.adminmode) .toast{background:#2D0E5D}
 <div><a class="flogo" href="#/"><img src="/logo.png" alt="Meet the People"></a>
 <p>Meet the right people for your purpose — business, startup and product ideas first, plus education, consultancy, adda and more. Public identity by default, hidden mode when you need it.</p>
 <div class="soc"><a href="#" title="Facebook" aria-label="Facebook">f</a><a href="#" title="YouTube" aria-label="YouTube">▶</a><a href="#" title="TikTok" aria-label="TikTok">♪</a><a href="#" title="X" aria-label="X">𝕏</a><a href="#" title="Instagram" aria-label="Instagram">◎</a></div></div>
-<div><h4>Recent Articles</h4><div class="flinks">
-<a href="#/article/demo-validate-idea">Demo: How to validate a startup idea <span class="demo">DEMO</span></a>
-<a href="#/article/demo-cofounder">Demo: Finding a co-founder safely <span class="demo">DEMO</span></a>
-<a href="#/article/demo-pitch">Demo: Write a 1-minute pitch <span class="demo">DEMO</span></a>
-<a href="#/articles">All articles →</a></div></div>
+<div><h4>About</h4><div class="flinks">
+<a href="#/about">About Us</a>
+<a href="#/company">About Company</a>
+<a href="#/stories">About Our People</a>
+<a href="#/faq">FAQ</a>
+<a href="#/safety">Safety Guide</a>
+<a href="#/guidelines">Guidelines</a>
+<a href="#/contact">Contact</a></div></div>
 <div><h4>Our Stories</h4><div class="flinks"><a href="#/stories">Success Stories</a><a href="#/discover">Live Activity</a><a href="#/leaderboard">Top Contributors</a><a href="#/battles">Idea Battle</a><a href="#/sessions">Sessions & Events</a></div></div>
 <div><h4>Useful Links</h4><div class="flinks"><a href="#/categories">All Categories</a><a href="#/live">Live Chat</a><a href="#/people">People</a><a href="#/pitches">Pitch Cards</a><a href="#/request-category">Request a Category</a><a href="#/invite">Invite Friends</a><a href="#/collaborate">Company Collaboration</a></div></div>
 </div>
-<div class="footabout"><b style="color:#fff">About</b><span>·</span><a href="#/about">About Us</a><span>·</span><a href="#/company">About Company</a><span>·</span><a href="#/stories">About Our People</a><span>·</span><a href="#/faq">FAQ</a><span>·</span><a href="#/safety">Safety</a><span>·</span><a href="#/guidelines">Guidelines</a><span>·</span><a href="#/contact">Contact</a></div>
 <div class="copyrightbar"><div class="inner"><span>© <b>Meet the People</b> <span id="autoyear"></span> · All rights reserved · Created by <b>Meet the People Studio</b></span><span><a href="#/terms" style="color:#a98fd0">Terms</a> · <a href="#/privacy" style="color:#a98fd0">Privacy</a> · 18+ · Free to start</span></div></div>
 <script>document.getElementById('autoyear').textContent=new Date().getFullYear();</script></footer>
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
-let token=localStorage.getItem('mtp_token')||'', me=null, cats=[];
+let token=localStorage.getItem('mtp_token')||'', me=null, cats=[];try{cats=JSON.parse(localStorage.getItem('mtp_cats')||'[]')}catch{cats=[]}
 let scope=localStorage.getItem('mtp_scope')||((Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka')?'BD':'GLOBAL');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showModal(html){$('#modalroot').innerHTML=`<div class="modalwrap" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`}
@@ -405,15 +626,30 @@ async function api(path,body,method){
   if(!r.ok) throw new Error(j.error||'Something went wrong');
   return j;
 }
-function setScope(s){scope=s;localStorage.setItem('mtp_scope',s);paintScope();route()}
-function paintCatMenu(){const el=$('#catmenu');if(!el||!cats.length)return;const groups={};cats.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c)});
- el.innerHTML='<h5>Focus categories</h5><div class="dropgrid">'+cats.filter(c=>c.focus).map(c=>`<a href="#/category/${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')+'</div>'
- +Object.entries(groups).map(([g,list])=>`<h5>${esc(g)}</h5><div class="dropgrid">${list.slice(0,8).map(c=>`<a href="#/category/${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')}</div>`).join('')
+const COUNTRIES=['Bangladesh','India','Pakistan','Nepal','Sri Lanka','UAE','Saudi Arabia','Qatar','Kuwait','Oman','Malaysia','Singapore','Indonesia','Thailand','China','Japan','South Korea','United Kingdom','USA','Canada','Australia','Germany','France','Italy','Spain','Netherlands','Sweden','Turkey','Egypt','South Africa','Brazil','Other'];
+function scopeLabel(){return scope==='BD'?'🇧🇩 Bangladesh':scope==='GLOBAL'?'🌍 Global':'🌍 '+scope}
+function setScope(s){scope=s;localStorage.setItem('mtp_scope',s);paintScope();const w=$('#worldwrap');if(w)w.classList.remove('open');route()}
+function doSearch(e){e.preventDefault();const q=$('#hsearchq').value.trim();location.hash='#/search?q='+encodeURIComponent(q);if(location.hash==='#/search?q='+encodeURIComponent(q))route();return false}
+function paintCatMenu(){if(!cats.length)return;const groups={};cats.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c)});
+ const fill=(id,group,extra)=>{const el=$(id);if(el)el.innerHTML=(groups[group]||[]).map(c=>`<a href="#/category/${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')+(extra||'')};
+ fill('#bizmenu','Work & Business','<a href="#/pitches">💡 Pitch Cards</a><a href="#/marketplace">🛒 Marketplace</a>');
+ fill('#edumenu','Education','<a href="#/courses">🎓 Courses</a>');
+ fill('#servmenu','Services','<a href="#/collaborate">🤝 Company Collaboration</a>');
+ const el=$('#catmenu');if(!el)return;
+ el.innerHTML='<div class="megagrid">'+Object.entries(groups).map(([g,list])=>`<div><h5>${esc(g)}</h5>${list.map(c=>`<a href="#/category/${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')}</div>`).join('')+'</div>'
  +'<a href="#/categories"><b>All categories →</b></a><a href="#/request-category">➕ Request a category</a>'}
-function paintScope(){$('#scBD').className=scope==='BD'?'on':'';$('#scGL').className=scope==='GLOBAL'?'on':''}
+function paintScope(){const lab=$('#worldlabel');if(lab)lab.textContent=scope==='BD'?'Bangladesh':scope==='GLOBAL'?'Global':scope;
+ const d=$('#worlddrop');if(!d)return;
+ d.innerHTML='<h5>Choose country</h5>'
+ +`<button class="${scope==='BD'?'on':''}" onclick="setScope('BD')"><span>🇧🇩 Bangladesh</span>${scope==='BD'?'<span>✓</span>':''}</button>`
+ +`<button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')"><span>🌍 Global</span>${scope==='GLOBAL'?'<span>✓</span>':''}</button>`
+ +'<h5>Other countries</h5>'
+ +COUNTRIES.filter(c=>c!=='Bangladesh').map(c=>`<button class="${scope===c?'on':''}" onclick="setScope('${c}')"><span>${esc(c)}</span>${scope===c?'<span>✓</span>':''}</button>`).join('')}
 function paintAuth(){
-  $('#authbtns').innerHTML=me?`<a href="#/account"><button class="btn sm ghost">👤 ${esc(me.name)}</button></a> <button class="btn sm alt" onclick="logout()">Logout</button>`
-    :`<a href="#/login"><button class="btn sm ghost">Login</button></a> <a href="#/register"><button class="btn sm alt">Register</button></a>`;
+  const d=$('#authdrop');
+  if(d)d.innerHTML=(me&&!me.guest)
+    ?`<h5>${esc(me.name)}</h5><a href="#/profile">👤 My Profile</a><a href="#/account">🧾 My Account</a><a href="#/chats">💬 My Chats</a><a href="#/settings">⚙️ Settings</a><button onclick="logout()">↩ Logout</button>`
+    :`<a href="#/login">🔑 Login</a><a href="#/register">✍️ Register</a><a href="#/register">🏢 Register Organization</a>`;
   const vb=$('#verifybar');
   if(vb)vb.innerHTML=(me&&!me.guest&&me.emailVerified===false)
     ?`<div class="verifybar">✉️ Please verify your email to Talk Now / chat. <a href="#/verify"><b>Verify now</b></a> · <a href="#" onclick="resendVerify();return false"><b>Resend email</b></a></div>`:'';
@@ -429,10 +665,13 @@ function sourceInfo(){try{const saved=JSON.parse(localStorage.getItem('mtp_sourc
   localStorage.setItem('mtp_source',JSON.stringify(info));return info}catch{return{referrer:document.referrer||''}}}
 async function ensureGuest(){ if(me) return me; const j=await api('/api/guest',{scope,sourceInfo:sourceInfo()}); token=j.token;localStorage.setItem('mtp_token',token); await loadMe(); return me; }
 const catName=id=>{const c=cats.find(x=>x.id===id);return c?c.icon+' '+c.name:id};
+const sampleTag=x=>(x&&(x.sample||x.demo))?'<span class="samplelabel">Sample</span>':'';
+const sampleImg=(kind,n)=>'https://placehold.co/800x520/432874/FFFFFF/png?text='+encodeURIComponent('Meet+the+People+'+kind+' '+(n||'')); // placeholder: parent swaps licensed free stock
 function personCard(u){
-  return `<div class="card"><div class="row">${u.photo?`<img class="avatarimg" src="${u.photo}" alt="">`:''}<span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${u.demo?'<span class="demo">DEMO</span>':''}${u.badge?`<span class="tag">🏆 ${esc(u.badge)}</span>`:''}<span class="tag">${u.accountType==='provider'?'Provider':'Seeker'}</span><span class="tag">${u.intent==='teach'?'Teaches':u.intent==='both'?'Learn + Teach':'Learns'}</span></div>
+  return `<div class="card">${u.image||u.photo?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(u.image||u.photo)}" alt="">`:''}<div class="row">${u.photo?`<img loading="lazy" decoding="async" class="avatarimg" src="${u.photo}" alt="">`:''}<span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${sampleTag(u)}${u.badge?`<span class="tag">🏆 ${esc(u.badge)}</span>`:''}<span class="tag">${u.accountType==='organization'?'🏢 Organization':u.accountType==='provider'?'Provider':'Seeker'}</span><span class="tag">${u.intent==='teach'?'Teaches':u.intent==='both'?'Learn + Teach':'Learns'}</span></div>
+  ${u.organization?`<p class="mut">🏢 ${esc(u.organization.name)} · ${esc(u.organization.type||'')}${u.organization.industry?' · '+esc(u.organization.industry):''}${u.organization.website?' · <a href="'+esc(u.organization.website)+'" target="_blank" rel="noopener">Website</a>':''}</p>`:''}
   <p class="mut">${esc(u.district||'')} ${u.points?'· ⭐ '+u.points+' pts':''} ${u.streak?'· 🔥 '+u.streak+' day streak':''}</p>
-  <p class="mut">${esc(u.role||'')}${u.rating?' · ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
+  <p class="mut">${esc(u.role||'')}${u.rating?' · ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.country?esc(u.country):u.scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
   <p>${esc(u.bio||'')}</p><div>${(u.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
   <div class="row" style="margin-top:10px"><button class="btn sm" onclick="requestTalk('${u.id}')">Request to Talk</button>
   <button class="btn sm ghost" onclick="requestTalk('${u.id}',true)">🕶 Hidden talk</button>
@@ -463,7 +702,7 @@ async function talkNow(category,hidden,avoid){
       $('#disc_yes').onclick=()=>{closeModal();res(true)};$('#disc_no').onclick=()=>{closeModal();res(false)};});
     if(!go)return;
   }
-  app.innerHTML=`<div class="hero"><h1>Finding your person…</h1><div class="spin"></div><p>${catName(category)} · ${scope==='BD'?'Bangladesh':'Global'}${hidden?' · 🕶 hidden mode':''}</p><p class="mut" id="talkwait">Waiting…</p><button class="btn ghost" onclick="cancelTalk()">Cancel</button></div>`;
+  app.innerHTML=`<div class="hero"><h1>Finding your person…</h1><div class="spin"></div><p>${catName(category)} · ${scopeLabel()}${hidden?' · 🕶 hidden mode':''}</p><p class="mut" id="talkwait">Waiting…</p><button class="btn ghost" onclick="cancelTalk()">Cancel</button></div>`;
   for(let i=0;i<12;i++){
     const w=$('#talkwait'); if(w)w.textContent='Waiting… '+(i*2)+'s (we stop after about 24s if no one is online)';
     try{const j=await api('/api/talk-now',{category,scope,hidden:!!hidden,avoid:avoid||''});
@@ -474,7 +713,7 @@ async function talkNow(category,hidden,avoid){
   }
   try{await api('/api/talk-cancel',{})}catch{}
   app.innerHTML=`<div class="hero"><h1>No one online right now</h1>
-  <p>No one is available in ${catName(category)} (${scope==='BD'?'Bangladesh':'Global'}) at this moment. We never use fake profiles.</p>
+  <p>No one is available in ${catName(category)} (${scopeLabel()}) at this moment. We never use fake profiles.</p>
   <p>${scope==='BD'?`<button class="btn" onclick="setScope('GLOBAL');location.hash='#/talk';talkNow('${category}',${!!hidden})">🌍 Switch to Global & try</button>`:''}
   <button class="btn alt" onclick="location.hash='#/talk';talkNow('${category}',${!!hidden})">Keep waiting</button>
   <button class="btn ghost" onclick="notifyWhen('${category}')">🔔 Notify me when someone joins</button></p>
@@ -494,11 +733,17 @@ safety:['Safety','<div class="warn">If you feel you may harm yourself, please co
 guidelines:['Community Guidelines','<p>Be kind. No harassment, hate, sexual pressure, spam, MLM, fake experts or money requests. Give honest feedback on ideas. Respect hidden mode — never pressure anyone to reveal identity.</p>'],
 premium:['Premium','<p>Meet the People is <b>free</b> now. Premium (priority matching, more pitch cards, co-founder filters, paid mentor sessions) may come later. No payment is taken today.</p>'],
 };
-async function route(){
+async function route(keep){
   stopPoll(); paintScope();
   const h=location.hash.replace(/^#\//,'').split('?')[0]||''; const parts=h.split('/');
   document.body.classList.toggle('adminmode',h==='admin');
-  if(h!=='talk')app.innerHTML='<div class="grid skelgrid" aria-hidden="true"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+  document.documentElement.dataset.route=h||'home';
+  if(h==='admin'&&!adminToken){adminPage();return}
+  if(h==='admin'&&adminToken&&!adminData&&document.querySelector('#statichome'))app.innerHTML='<div class="adminlogin"><div class="box"><img src="/logo.png" alt="Meet the People"><h2>Meet the People Dashboard</h2><p class="mut">Loading your dashboard…</p></div></div>';
+  if(h!==''&&h!=='home'&&h!=='admin'&&document.querySelector('#statichome')){
+    const titles={people:'People',categories:'Categories',business:'Business, Startup & Product Ideas',marketplace:'Marketplace',discover:'Discover',login:'Login',register:'Create Account',chats:'My Chats',notifications:'Notifications',search:'Search',pitches:'Pitch Cards',sessions:'Sessions & Events',courses:'Courses',articles:'Articles',stories:'Success Stories',collaborate:'Company Collaboration',ai:'AI Consultant',live:'Live Chat',profile:'My Profile',account:'My Account',settings:'Settings'};
+    app.innerHTML='<h2>'+esc(titles[parts[0]]||'Meet the People')+'</h2><p class="mut">Loading…</p>';
+  }
   try{
   if(h===''||h==='home'){
     const focus=cats.filter(c=>c.focus), rest=cats.filter(c=>!c.focus).slice(0,9);
@@ -509,18 +754,33 @@ async function route(){
     <div class="heroctas"><a href="#/live"><button class="btn">⚡ Talk Now — Free</button></a>
     <a href="#/business"><button class="btn alt">Explore Business & Startup</button></a>
     <a href="#/register"><button class="btn ghost">Register Account</button></a></div>
-    <p class="onlineline">🟢 ${scope==='BD'?'Bangladesh':'Global'} scope · Hidden-mode supported · Login required for chat</p></div>
+    <p class="onlineline">🟢 ${scopeLabel()} scope · Hidden-mode supported · Login required for chat</p></div>
     <div class="herocard"><div class="scene">🤝💡</div>
     <div class="cap"><div><b>Live Startup & Idea Rooms</b><small>Match by topic · Business first, then Education & Adda</small></div><span class="freechip">Free Access</span></div></div></section>
-    <h2>Choose your purpose</h2><div class="grid">${focus.map(c=>catCard(c,true)).join('')}</div>
+    <h2>Choose your purpose</h2><div class="grid" id="homefocus">${focus.map(c=>catCard(c,true)).join('')||'<div class="card big clickable" onclick="location.hash=\'#/business\'"><div class="ico">🚀</div><h3>Business, Startup & Product Ideas</h3><p class="mut">Validate ideas, find co-founders, get product feedback.</p></div><div class="card clickable" onclick="location.hash=\'#/categories\'"><div class="ico">🎓</div><h3>Education</h3><p class="mut">Learn, teach and find guidance.</p></div><div class="card clickable" onclick="location.hash=\'#/categories\'"><div class="ico">☕</div><h3>Adda & Friends</h3><p class="mut">Friendly conversation with new people.</p></div>'}</div>
     <h2>How it works</h2><div class="grid">
       <div class="card"><div class="ico">🎯</div><h3>1. Pick a purpose</h3><p class="mut">Business idea, education, adda — unlimited categories.</p></div>
       <div class="card"><div class="ico">🤝</div><h3>2. Meet a person</h3><p class="mut">Talk Now random match, or browse people and request.</p></div>
       <div class="card"><div class="ico">🕶</div><h3>3. Public or hidden</h3><p class="mut">Public by default. Hidden alias for sensitive topics, with consent.</p></div></div>
     <div class="card big" style="margin-top:18px"><h3>🤖 AI Consultant</h3><p class="mut">Clearly labelled AI guidance while real people join — pick a topic and ask.</p><a href="#/ai"><button class="btn alt">Ask AI Consultant</button></a></div>
-    <div id="homefeed"><div class="skel"></div></div>
-    <h2>More categories</h2><div class="grid">${rest.map(c=>catCard(c)).join('')}</div>
-    <p style="text-align:center"><a href="#/categories"><button class="btn ghost">See all ${cats.length} categories →</button></a></p>`; loadDiscover('#homefeed');
+    <div id="homefeed"><h2>Live activity</h2><div class="card"><p class="mut">See who is online, trending topics and top contributors.</p></div></div>
+    <h2>More categories</h2><div class="grid" id="homerest">${rest.map(c=>catCard(c)).join('')}</div>
+    <p style="text-align:center"><a href="#/categories"><button class="btn ghost">See all <span id="catcount">${cats.length}</span> categories →</button></a></p>`; loadDiscover('#homefeed');
+  }
+  else if(h==='search'){
+    const q=new URLSearchParams(location.hash.split('?')[1]||'').get('q')||'';
+    const j=await api('/api/search?q='+encodeURIComponent(q)+'&scope='+encodeURIComponent(scope));
+    const sec=(title,html)=>html?`<h3>${title}</h3>${html}`:'';
+    app.innerHTML=`<h2>🔍 Search${q?' — “'+esc(q)+'”':''}</h2><p class="mut">${j.total} result(s) · ${scopeLabel()}</p>`
+    +sec('People & Organizations',j.people.length?`<div class="grid">${j.people.map(personCard).join('')}</div>`:'')
+    +sec('Categories',j.categories.length?`<div class="grid">${j.categories.map(c=>catCard(c)).join('')}</div>`:'')
+    +sec('Marketplace',j.products.length?`<div class="grid">${j.products.map(productCard).join('')}</div>`:'')
+    +sec('Pitch Cards',j.pitches.length?j.pitches.map(p=>pitchCard(p,true)).join(''):'')
+    +sec('Sessions & Events',j.sessions.length?`<div class="grid">${j.sessions.map(sessionCard).join('')}</div>`:'')
+    +sec('Success Stories',j.stories.length?`<div class="grid">${j.stories.map(storyCard).join('')}</div>`:'')
+    +sec('Courses',j.courses.length?`<div class="grid">${j.courses.map(c=>`<div class="card">${c.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(c.image)}" alt="">`:''}<h3>${esc(c.title)} ${sampleTag(c)}</h3><p>${esc(c.providerName||'')} · ${c.lessons||0} lessons</p><p><b>${c.price?c.price+' BDT':'Free'}</b></p></div>`).join('')}</div>`:'')
+    +sec('Articles',j.articles.length?`<div class="grid">${j.articles.map(a=>`<div class="card clickable" onclick="location.hash='#/article/${a.slug||a.id}'">${a.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(a.image)}" alt="">`:''}<h3>${esc(a.title)} ${sampleTag(a)}</h3><p class="mut">${esc(a.author||'')}</p></div>`).join('')}</div>`:'')
+    +(j.total?'':'<div class="card">No results. Try a person, skill, category or product name.</div>');
   }
   else if(h==='categories'){
     const groups={}; cats.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c)});
@@ -531,27 +791,30 @@ async function route(){
     const cid=h==='business'?'business':parts[1]; const c=cats.find(x=>x.id===cid)||cats[0];
     sessionStorage.setItem('mtp_cat',c.id);
     const subs=cats.filter(x=>x.parent===c.id||(x.group===c.group&&x.id!==c.id&&!x.parent)); const disc=await api('/api/discover').catch(()=>({sessions:[],bestPitch:null}));
-    const people=(await api('/api/people?category='+c.id+'&scope='+scope)).people.filter(u=>!me||u.id!==me.id);
-    app.innerHTML=`<div class="hero" style="padding-top:16px"><div class="ico">${c.icon}</div><h1>${esc(c.name)}</h1>
-    <p>${c.id==='business'?'Validate your startup idea, find a co-founder, get product feedback from real people.':'Meet people for '+esc(c.name)+'.'} · ${scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}</p>
-    <button class="btn" onclick="location.hash='#/talk';talkNow('${c.id}',document.querySelector('#intent_hidden')?.checked)">⚡ Talk Now</button>
-    <button class="btn alt" onclick="location.hash='#/talk';talkNow('${c.id}',true)">🕶 Hidden Talk</button>
-    <label style="display:block;margin-top:10px"><input type="checkbox" id="intent_hidden" style="width:auto"> 🕶 Talk hidden (alias) — partner must accept hidden requests</label>
+    const people=(await api('/api/people?category='+c.id+'&scope='+encodeURIComponent(scope))).people.filter(u=>!me||u.id!==me.id);
+    const allPitches=(await api('/api/pitches').catch(()=>({pitches:[]}))).pitches;
+    const catPitches=allPitches.filter(p=>p.subcategory===c.id||(c.group==='Work & Business'&&cats.find(x=>x.id===p.subcategory)?.group==='Work & Business')).slice(0,6);
+    const catProducts=(await api('/api/products').catch(()=>({products:[]}))).products.filter(p=>p.category===c.id||(c.id==='business'&&p.category)).slice(0,6);
+    app.innerHTML=`<div class="hero" style="padding-top:16px"><img loading="lazy" decoding="async" class="cardimg" data-sample-image style="height:190px" src="${sampleImg('category',c.id)}" alt=""><div class="ico">${c.icon}</div><h1>${esc(c.name)}</h1>
+    <p>${c.id==='business'?'Validate your startup idea, find a co-founder, get product feedback from real people.':'Meet people for '+esc(c.name)+'.'} · ${scopeLabel()}</p>
+    <p class="mut">Choose a person below and request to talk — public, or hidden if they accept hidden requests.</p>
     ${c.group==='Work & Business'?'<a href="#/pitch-new"><button class="btn ghost">💡 Create Pitch Card</button></a>':''}</div>
     ${c.disclaimer?'<div class="warn">⚠️ People here are peers, not verified professionals. This is not medical, legal or financial advice. Never send money to strangers. Fake investor asking a fee first = scam.</div>':''}
     ${c.id==='business'?'<div class="warn">💡 Idea safety: hidden mode is not an NDA. Share the main idea, keep your secret formula with yourself.</div>':''}
-    <div class="card"><h3>About this category</h3><p>${esc(c.description||'Meet seekers and providers for '+c.name)}</p><p class="mut">🟢 ${c.online||0} online · ⚡ ${c.liveChats||0} live chats · ${c.members||0} members</p></div>
+    <h3>People in this category (${scopeLabel()})</h3>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No one listed here yet in this scope. Be the first — register and add this category to your profile. <a href="#/register">Create account</a></div>'}
     <h3>Subcategories</h3><div class="grid">${subs.map(s=>catCard(s)).join('')||'<div class="card">No subcategory yet. <a href="#/request-category">Request one</a></div>'}</div>
-    <h3>Sessions in this area</h3><div class="grid">${(disc.sessions||[]).filter(x=>x.category===c.id||x.category===c.parent).map(sessionCard).join('')||'<div class="card">No session yet — see <a href="#/sessions">all sessions</a>.</div>'}</div>
-    <h3>People in this category (${scope})</h3>${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No one listed here yet in this scope. Be the first — register, add this category to your profile, or Talk Now and wait in queue. <a href="#/register">Create account</a></div>'}`;
+    ${catPitches.length?`<h3>Idea Pitch Cards</h3>${catPitches.map(p=>pitchCard(p,true)).join('')}`:''}
+    <h3>Sessions in this area</h3><div class="grid">${(disc.sessions||[]).filter(x=>x.category===c.id||x.category===c.parent||(c.id==='business'&&cats.find(y=>y.id===x.category)?.group==='Work & Business')).map(sessionCard).join('')||'<div class="card">No session yet — see <a href="#/sessions">all sessions</a>.</div>'}</div>
+    ${catProducts.length?`<h3>Marketplace in this area</h3><div class="grid">${catProducts.map(productCard).join('')}</div>`:''}
+    <div class="card" style="margin-top:26px"><h3>About this category</h3><p>${esc(c.description||'Meet seekers and providers for '+c.name)}</p><p class="mut">🟢 ${c.online||0} online · ⚡ ${c.liveChats||0} live chats · ${c.members||0} members</p></div>`;
   }
   else if(h==='people'){
     const q=new URLSearchParams(location.hash.split('?')[1]||'');
-    const people=(await api('/api/people?scope='+scope+'&type='+(q.get('type')||'')+'&district='+encodeURIComponent(q.get('district')||'')+'&skill='+encodeURIComponent(q.get('skill')||''))).people.filter(u=>!me||u.id!==me.id);
-    app.innerHTML=`<h2>People · ${scope==='BD'?'Bangladesh':'Global'}</h2>
-    <div class="row"><a href="#/people"><button class="btn sm ghost">All</button></a><a href="#/people?type=seeker"><button class="btn sm ghost">Seekers</button></a><a href="#/people?type=provider"><button class="btn sm ghost">Providers</button></a>
+    const people=(await api('/api/people?scope='+encodeURIComponent(scope)+'&type='+(q.get('type')||'')+'&district='+encodeURIComponent(q.get('district')||'')+'&skill='+encodeURIComponent(q.get('skill')||''))).people.filter(u=>!me||u.id!==me.id);
+    app.innerHTML=`<h2>People · ${scopeLabel()}</h2>
+    <div class="row"><a href="#/people"><button class="btn sm ghost">All</button></a><a href="#/people?type=seeker"><button class="btn sm ghost">Seekers</button></a><a href="#/people?type=provider"><button class="btn sm ghost">Providers</button></a><a href="#/people?type=organization"><button class="btn sm ghost">🏢 Organizations</button></a>
     <input id="districtq" placeholder="District e.g. Dhaka" style="width:190px;margin:0"><button class="btn sm" onclick="location.hash='#/people?district='+encodeURIComponent(document.querySelector('#districtq').value)">District-wise meet</button></div>
-    <p class="mut">Demo profiles are clearly labelled DEMO and cannot be chatted with.</p>
+    <p class="mut">Sample profiles carry a small Sample label and cannot be chatted with.</p>
     ${people.length?`<div class="grid">${people.map(personCard).join('')}</div>`:'<div class="card">No people yet in this scope.</div>'}`;
   }
   else if(parts[0]==='user'){
@@ -563,8 +826,15 @@ async function route(){
   else if(h==='register'){
     const settings=(await api('/api/settings').catch(()=>({settings:{photoUpload:true}}))).settings;window._regFields=settings.registrationFields||[];window._showField=f=>!window._regFields.length||window._regFields.includes(f);
     app.innerHTML=`<div class="form"><h2>Create account</h2><p class="mut">Name is public. Phone & email are admin-only. <b>Login + email verification required for chat.</b></p>
-    <label>I am a</label><div class="row"><label><input type="radio" name="r_type" value="seeker" checked style="width:auto"> 🔎 Seeker — I am looking for co-founder / course / mentor / help</label>
-    <label><input type="radio" name="r_type" value="provider" style="width:auto"> 🎁 Provider — I give knowledge / skill / mentoring</label></div>
+    <label>I am a</label><div class="row"><label><input type="radio" name="r_type" value="seeker" checked style="width:auto" onchange="toggleOrg()"> 🔎 Seeker — I am looking for co-founder / course / mentor / help</label>
+    <label><input type="radio" name="r_type" value="provider" style="width:auto" onchange="toggleOrg()"> 🎁 Provider — I give knowledge / skill / mentoring</label>
+    <label><input type="radio" name="r_type" value="organization" style="width:auto" onchange="toggleOrg()"> 🏢 Organization — company / institute / community</label></div>
+    <div class="orgfields" id="orgfields"><label>Organization name *</label><input id="r_orgname" placeholder="e.g. Dhaka Startup Circle">
+    <label>Organization type</label><select id="r_orgtype"><option>Company</option><option>Startup</option><option>Education Institute</option><option>Community</option><option>NGO</option><option>Agency</option><option>Other</option></select>
+    <label>Website</label><input id="r_orgwebsite" placeholder="https://">
+    <label>Industry</label><input id="r_orgindustry" placeholder="e.g. Education, Technology, Food">
+    <label>Team size</label><select id="r_orgsize"><option>1-10</option><option>11-50</option><option>51-200</option><option>200+</option></select>
+    <label>About the organization</label><textarea id="r_orgabout"></textarea></div>
     <label>I want to</label><select id="r_intent"><option value="learn">Learn / receive</option><option value="teach">Teach / provide</option><option value="both">Both</option></select>
     <label>District</label><input id="r_district" placeholder="e.g. Dhaka">
     ${settings.photoUpload?'<label>Photo (optional)</label><input id="r_photo" type="file" accept="image/*"><img id="r_preview" class="avatarimg" style="display:none">':''}
@@ -572,8 +842,11 @@ async function route(){
     <label>Full name</label><input id="r_name"><label>Phone</label><input id="r_phone"><label>Email</label><input id="r_email" type="email">
     <label>Password (6+)</label><input id="r_pw" type="password"><label>Gender (optional)</label><select id="r_gender"><option value="">Prefer not to say</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select><label>Role (e.g. Idea Giver, Mentor, Student)</label><input id="r_role">
     <label>Skills (comma separated)</label><input id="r_skills"><label>Bio</label><textarea id="r_bio"></textarea>
-    <label>Main categories — select one, many, or all</label><div class="row"><button class="btn sm ghost" onclick="document.querySelectorAll('.r_cat').forEach(x=>x.checked=true)">Select all</button><button class="btn sm ghost" onclick="document.querySelectorAll('.r_cat').forEach(x=>x.checked=false)">Clear</button></div>
-    <div class="checkgrid">${cats.map(c=>`<label><input type="checkbox" class="r_cat" value="${c.id}" style="width:auto"> ${c.icon} ${esc(c.name)}</label>`).join('')}</div>
+    <label>Main categories — select one, many, or all</label>
+    <div class="regcat" id="regcat"><button type="button" onclick="document.querySelector('#regcat').classList.toggle('open')"><span id="regcatlabel">Select categories ▾</span><span class="mut" id="regcatcount">0 selected</span></button>
+    <div class="regcatpanel"><div class="row"><button type="button" class="btn sm ghost" onclick="regCatAll(true)">Select all</button><button type="button" class="btn sm ghost" onclick="regCatAll(false)">Clear</button></div>
+    ${Object.entries(cats.reduce((g,c)=>{(g[c.group]=g[c.group]||[]).push(c);return g},{})).map(([g,list])=>`<h5>${esc(g)}</h5>${list.map(c=>`<label><input type="checkbox" class="r_cat" value="${c.id}" style="width:auto" onchange="regCatCount()"> ${c.icon} ${esc(c.name)}</label>`).join('')}`).join('')}
+    </div></div>
     <label><input type="checkbox" id="r_helper" style="width:auto"> I want to help others (helper)</label><br>
     <label><input type="checkbox" id="r_hidden" checked style="width:auto"> I accept hidden/anonymous requests</label><br>
     <label><input type="checkbox" id="r_age" style="width:auto"> I am 18+ and agree to Terms</label>
@@ -581,9 +854,10 @@ async function route(){
   }
   else if(h==='login'){
     app.innerHTML=`<div class="form"><h2>Login</h2><label>Email / phone / name</label><input id="l_who"><label>Password</label><input id="l_pw" type="password">
-    <p><button class="btn" onclick="doLogin()">Login</button> <button class="btn ghost" onclick="guestIn()">Browse as guest (no chat)</button></p>
-    <h3>Forgot password</h3><label>Email</label><input id="f_email"><label>Registered phone</label><input id="f_phone"><label>New password</label><input id="f_pw" type="password">
-    <p><button class="btn alt" onclick="doForgot()">Reset password</button></p></div>`;
+    <p><button class="btn" onclick="doLogin()">Login</button><a href="#" class="forgotlink" onclick="document.querySelector('#forgotbox').style.display='block';return false">Forgot password?</a></p>
+    <p><button class="btn ghost" onclick="guestIn()">Browse as guest (no chat)</button> <a href="#/register"><button class="btn ghost">Create account</button></a></p>
+    <div id="forgotbox" style="display:none"><h3>Reset password</h3><label>Email</label><input id="f_email"><label>Registered phone</label><input id="f_phone"><label>New password</label><input id="f_pw" type="password">
+    <p><button class="btn alt" onclick="doForgot()">Reset password</button></p></div></div>`;
   }
   else if(h==='profile'){
     if(!me){location.hash='#/login';return}
@@ -591,10 +865,11 @@ async function route(){
     <label>Name (public)</label><input id="p_name" value="${esc(me.name)}"><label>Gender (optional)</label><select id="p_gender"><option value="" ${!me.gender?'selected':''}>Prefer not to say</option><option value="male" ${me.gender==='male'?'selected':''}>Male</option><option value="female" ${me.gender==='female'?'selected':''}>Female</option><option value="other" ${me.gender==='other'?'selected':''}>Other</option></select><label>Role</label><input id="p_role" value="${esc(me.role||'')}">
     <label>Skills (comma)</label><input id="p_skills" value="${esc((me.skills||[]).join(', '))}"><label>Bio</label><textarea id="p_bio">${esc(me.bio||'')}</textarea>
     <p class="mut">⭐ ${me.points||0} points · 🔥 ${me.streak||0} day streak · Referral: <b>${esc(me.referralCode||'')}</b></p>
-    <label>Account type</label><select id="p_type"><option value="seeker" ${me.accountType!=='provider'?'selected':''}>Seeker</option><option value="provider" ${me.accountType==='provider'?'selected':''}>Provider</option></select>
+    <label>Account type</label><select id="p_type"><option value="seeker" ${me.accountType==='seeker'?'selected':''}>Seeker</option><option value="provider" ${me.accountType==='provider'?'selected':''}>Provider</option><option value="organization" ${me.accountType==='organization'?'selected':''}>🏢 Organization</option></select>
+    <label>Organization name</label><input id="p_orgname" value="${esc(me.organization?.name||'')}"><label>Organization type</label><input id="p_orgtype" value="${esc(me.organization?.type||'')}"><label>Organization website</label><input id="p_orgwebsite" value="${esc(me.organization?.website||'')}"><label>Industry</label><input id="p_orgindustry" value="${esc(me.organization?.industry||'')}">
     <label>I want to</label><select id="p_intent"><option value="learn" ${me.intent==='learn'?'selected':''}>Learn</option><option value="teach" ${me.intent==='teach'?'selected':''}>Teach</option><option value="both" ${me.intent==='both'?'selected':''}>Both</option></select>
     <label>District</label><input id="p_district" value="${esc(me.district||'')}">
-    <label>Photo (optional)</label><input id="p_photo" type="file" accept="image/*">${me.photo?`<img class="avatarimg" src="${me.photo}">`:''}<img id="p_preview" class="avatarimg" style="display:none">
+    <label>Photo (optional)</label><input id="p_photo" type="file" accept="image/*">${me.photo?`<img loading="lazy" decoding="async" class="avatarimg" src="${me.photo}">`:''}<img id="p_preview" class="avatarimg" style="display:none">
     <label>Quick questions (one per line, max 4)</label><textarea id="p_quick">${esc((me.quickQuestions||[]).join('\n'))}</textarea>
     <label>Categories</label><select id="p_cats" multiple size="6">${cats.map(c=>`<option value="${c.id}" ${me.categories.includes(c.id)?'selected':''}>${c.icon} ${esc(c.name)}</option>`).join('')}</select>
     <label><input type="checkbox" id="p_helper" ${me.helper?'checked':''} style="width:auto"> Helper</label><br>
@@ -663,18 +938,14 @@ async function route(){
     ${j.payments.map(x=>`<div class="card" style="margin:8px 0">${esc(x.title)} · ${x.amount} ${esc(x.currency)} · <b>${esc(x.status)}</b> <span class="mut">manual payment record</span></div>`).join('')}
     <h3>Ledger</h3>${w.entries.map(e=>`<div class="card" style="margin:8px 0">${esc(e.type)} · ${e.amount} BDT · ${esc(e.detail)}</div>`).join('')||'<p class="mut">No ledger entries yet.</p>'}
     <p><a href="#/profile"><button class="btn ghost">Profile</button></a> <a href="#/my-pitches"><button class="btn ghost">My Pitch Cards</button></a> <a href="#/favorites"><button class="btn ghost">Favorites</button></a> <a href="#/invite"><button class="btn ghost">Invite</button></a></p>`;}
-  else if(h==='courses'){const j=await api('/api/courses');app.innerHTML=`<h2>🎓 Courses & Learning</h2><div class="grid">${j.courses.map(c=>`<div class="card"><h3>${esc(c.title)} ${c.demo?'<span class="demo">DEMO</span>':''}</h3><p>${esc(c.providerName||'')} · ${c.lessons||0} lessons</p><p><b>${c.price?c.price+' BDT':'Free'}</b></p><button class="btn sm" onclick="enrollCourse('${c.id}',${c.price})">Enroll</button></div>`).join('')||'<div class="card">No courses yet</div>'}</div>`;}
+  else if(h==='courses'){const j=await api('/api/courses');app.innerHTML=`<h2>🎓 Courses & Learning</h2><div class="grid">${j.courses.map(c=>`<div class="card">${c.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(c.image)}" alt="">`:''}<h3>${esc(c.title)} ${sampleTag(c)}</h3><p>${esc(c.providerName||'')} · ${c.lessons||0} lessons</p><p><b>${c.price?c.price+' BDT':'Free'}</b></p><button class="btn sm" onclick="enrollCourse('${c.id}',${c.price})">Enroll</button></div>`).join('')||'<div class="card">No courses yet</div>'}</div>`;}
   else if(h==='membership'){const j=await api('/api/membership-plans');const mine=me?await api('/api/my-payments').catch(()=>null):null;
     app.innerHTML=`<h2>👑 Member Account</h2><p class="mut">Free now, Premium when you want priority matching and paid-session benefits. ${mine?'Your plan: <b>'+esc(mine.membership.plan)+'</b>'+(mine.membership.expiresAt?' until '+new Date(mine.membership.expiresAt).toLocaleDateString():''):''}</p><div class="grid">${j.plans.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><p><b>${p.price?p.price+' '+p.currency:'Free'}</b>${p.days?' / '+p.days+' days':''}</p><p>${esc(p.features)}</p><button class="btn sm" onclick="buyMembership('${p.id}',${p.price})">${p.price?'Buy membership':'Stay free'}</button></div>`).join('')}</div>
     ${mine&&mine.payments.length?'<h3>My payments</h3>'+mine.payments.map(p=>`<div class="card">${esc(p.title)} · ${p.amount} ${esc(p.currency)} · <b>${esc(p.status)}</b></div>`).join(''):''}`;}
   else if(h==='marketplace'||h==='store'){const j=await api('/api/products');
     app.innerHTML=`<h2>🛒 Marketplace</h2><p class="mut">Buy services/products from providers and companies. Platform commission is shown to sellers; payment approval confirms orders.</p>
     <p class="mut">Retail single-unit buying and Alibaba-style wholesale: MOQ, tiered quantity pricing, sample orders, lead time and Trade Assurance escrow-style protection. Seller identity/contact is never shown — contact is platform-mediated through Meet the People.</p>
-    <div class="grid">${j.products.map(p=>`<div class="card"><h3>${esc(p.title)} ${p.demo?'<span class="demo">DEMO</span>':''}</h3><p>${esc(p.detail)}</p>
-    <p><b>Retail: ${p.retailPrice??p.price} BDT</b> · Stock ${p.stock} · ${esc(p.sellerLabel||'Seller via Meet the People')}</p>
-    ${p.saleMode!=='retail'?`<p><b>Wholesale</b> · MOQ ${p.moq} pcs · Lead time ${p.leadTimeDays} days ${p.tradeAssurance?'· 🛡️ Trade Assurance':''}<br>${(p.tiers||[]).map(t=>`${t.minQty}+ pcs: <b>${t.unitPrice} BDT/pc</b>`).join(' · ')}</p>
-    <button class="btn sm ghost" onclick="bulkInquiry('${p.id}',${p.moq||1})">Bulk inquiry / quote</button> ${p.sampleAvailable?`<button class="btn sm ghost" onclick="buyProduct('${p.id}',${p.samplePrice},true)">Order sample ${p.samplePrice} BDT</button>`:''}`:''}
-    <p><button class="btn sm" onclick="buyProduct('${p.id}',${p.retailPrice??p.price})">Buy retail now</button></p></div>`).join('')||'<div class="card">No products yet</div>'}</div>
+    <div class="grid">${j.products.map(productCard).join('')||'<div class="card">No products yet</div>'}</div>
     <div class="form"><h3>Sell on Meet the People</h3><label>Product / service title</label><input id="mp_title"><label>Detail</label><textarea id="mp_detail"></textarea><label>Price BDT</label><input id="mp_price" type="number"><label>Type</label><select id="mp_type"><option value="service">Service</option><option value="product">Product</option></select><label>Category</label><select id="mp_cat">${cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>Stock</label><input id="mp_stock" type="number" value="10"><label>SKU / variants / delivery</label><input id="mp_sku" placeholder="SKU"><input id="mp_var" placeholder="Variants or packages"><label>Sale mode</label><select id="mp_mode"><option value="retail">Retail only</option><option value="wholesale">Wholesale only</option><option value="both" selected>Retail + Wholesale</option></select>
     <label>MOQ (minimum order quantity)</label><input id="mp_moq" type="number" value="20">
     <label>Wholesale tiers (qty:price, comma separated)</label><input id="mp_tiers" placeholder="20:720, 50:650, 100:590">
@@ -683,7 +954,7 @@ async function route(){
     <p><button class="btn" onclick="sellProduct()">Submit for admin approval</button></p></div>`;}
   else if(h==='sessions'||h==='events'){
     const j=await api('/api/sessions');
-    app.innerHTML=`<h2>Sessions & Events</h2><p class="mut">Daily pitch night, mentor office hour and meetups. Demo events are labelled. Every card shows date, time, topic, mentor and venue/Virtual.</p><div class="grid">${j.sessions.map(sessionCard).join('')}</div>
+    app.innerHTML=`<h2>Sessions & Events</h2><p class="mut">Daily pitch night, mentor office hour and meetups. Sample events carry a small Sample label. Every card shows date, time, topic, mentor and venue/Virtual.</p><div class="grid">${j.sessions.map(sessionCard).join('')}</div>
     <div class="form"><h3>Provider: publish a paid/free session</h3><label>Title</label><input id="av_title"><label>Topic</label><input id="av_topic"><label>Date</label><input id="av_date" type="date"><label>Time</label><input id="av_time" placeholder="21:00"><label>Price BDT (0 free)</label><input id="av_price" type="number" value="0"><label>Mode</label><select id="av_mode"><option value="virtual">Virtual</option><option value="physical">Physical</option></select><label>Venue</label><input id="av_venue"><p><button class="btn" onclick="publishSession()">Publish session</button></p></div>`;
   }
   else if(h==='ai'){
@@ -695,7 +966,7 @@ async function route(){
     <p><a href="#/categories"><button class="btn alt">Meet a real person instead</button></a></p>`;
   }
 
-  else if(parts[0]==='article'){try{const aj=await api('/api/article?id='+encodeURIComponent(parts[1]));const a=aj.article;app.innerHTML=`<span class="demo">${a.demo?'DEMO ARTICLE':'ARTICLE'}</span><h2>${esc(a.title)}</h2><p class="mut">${esc(a.author||'')} · ${new Date(a.at).toLocaleDateString()}</p><div class="card"><p>${esc(a.body)}</p><p><a href="#/articles">← All articles</a></p></div>`}catch(e){app.innerHTML=`<span class="demo">DEMO ARTICLE</span><h2>${esc(parts[1].replace(/-/g,' '))}</h2><div class="card"><p>Demo article content for owner testing. Real articles will be published here with date, author and category.</p><p>Start with a clear problem, talk to real people, validate before building, and keep your secret formula safe — hidden mode is not an NDA.</p><p><a href="#/articles">← All articles</a> · <a href="#/business">Business / Startup</a></p></div>`}}
+  else if(parts[0]==='article'){try{const aj=await api('/api/article?id='+encodeURIComponent(parts[1]));const a=aj.article;app.innerHTML=`${a.sample||a.demo?'<span class="samplelabel">Sample article</span>':'<span class="tag">Article</span>'}<h2>${esc(a.title)}</h2><p class="mut">${esc(a.author||'')} · ${new Date(a.at).toLocaleDateString()}</p><div class="card"><p>${esc(a.body)}</p><p><a href="#/articles">← All articles</a></p></div>`}catch(e){app.innerHTML=`<span class="samplelabel">Sample article</span><h2>${esc(parts[1].replace(/-/g,' '))}</h2><div class="card"><p>Sample article content. Real articles will be published here with date, author and category.</p><p>Start with a clear problem, talk to real people, validate before building, and keep your secret formula safe — hidden mode is not an NDA.</p><p><a href="#/articles">← All articles</a> · <a href="#/business">Business / Startup</a></p></div>`}}
   else if(['discover' ,'live','leaderboard','stories','battles','challenge','anonymous-test','district','cofounder','skill-exchange','invite','request-category','services','articles','company','collaborate'].includes(h)){
     await extraPage(h);
   }
@@ -711,12 +982,17 @@ async function route(){
   }catch(e){ app.innerHTML=`<div class="card"><h3>Error</h3><p>${esc(e.message)}</p><button class="btn" onclick="route()">Retry</button></div>`; }
   window.scrollTo(0,0);
 }
-function catCard(c,big){return `<div class="card clickable ${big?'big':''}" onclick="location.hash='#/category/${c.id}'"><div class="ico">${c.icon}</div><h3>${esc(c.name)}</h3>
+function productCard(p){return `<div class="card">${p.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(p.image)}" alt="">`:''}<h3>${esc(p.title)} ${sampleTag(p)}</h3><p>${esc(p.detail)}</p>
+    <p><b>Retail: ${p.retailPrice??p.price} BDT</b> · Stock ${p.stock} · ${esc(p.sellerLabel||'Seller via Meet the People')}</p>
+    ${p.saleMode!=='retail'?`<p><b>Wholesale</b> · MOQ ${p.moq} pcs · Lead time ${p.leadTimeDays} days ${p.tradeAssurance?'· 🛡️ Trade Assurance':''}<br>${(p.tiers||[]).map(t=>`${t.minQty}+ pcs: <b>${t.unitPrice} BDT/pc</b>`).join(' · ')}</p>
+    <button class="btn sm ghost" onclick="bulkInquiry('${p.id}',${p.moq||1})">Bulk inquiry / quote</button> ${p.sampleAvailable?`<button class="btn sm ghost" onclick="buyProduct('${p.id}',${p.samplePrice},true)">Order sample ${p.samplePrice} BDT</button>`:''}`:''}
+    <p><button class="btn sm" onclick="buyProduct('${p.id}',${p.retailPrice??p.price})">Buy retail now</button></p></div>`}
+function storyCard(x){return `<div class="card">${x.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(x.image)}" alt="">`:''}<h3>${esc(x.title)} ${sampleTag(x)}</h3><p><b>${esc(x.name)}</b></p><p>${esc(x.text)}</p></div>`}
+function catCard(c,big){return `<div class="card clickable ${big?'big':''}" onclick="location.hash='#/category/${c.id}'"><img loading="lazy" decoding="async" class="catimg" data-sample-image src="${sampleImg('category',c.id)}" alt=""><div class="ico">${c.icon}</div><h3>${esc(c.name)}</h3>
 <p class="mut"><span class="dot ${c.online?'on':''}"></span> ${c.online||0} online · ⚡ ${c.liveChats||0} live · ${c.members||0} members · ${esc(c.group)}${c.focus?' · Focus':''}</p>
-<div class="row"><button class="btn sm ${big?'':'alt'}">Open</button>
-<button class="btn sm ghost" onclick="event.stopPropagation();location.hash='#/talk';talkNow('${c.id}')">⚡ Talk Now</button></div></div>`}
+<div class="row"><button class="btn sm ${big?'':'alt'}">Open</button></div></div>`}
 function filterCats(q){q=q.toLowerCase();$('#catlist').innerHTML='<div class="grid">'+cats.filter(c=>c.name.toLowerCase().includes(q)).map(c=>catCard(c)).join('')+'</div>'}
-function pitchCard(p,withOwner){return `<div class="card" style="margin:10px 0"><h3>💡 ${esc(p.title)} ${p.demo?'<span class="demo">DEMO</span>':''} ${p.anonymous?'<span class="tag">🕶 Anonymous idea test</span>':''} ${p.challenge?'<span class="tag">⏱️ 1-min challenge</span>':''}</h3>
+function pitchCard(p,withOwner){return `<div class="card" style="margin:10px 0">${p.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(p.image)}" alt="">`:''}<h3>💡 ${esc(p.title)} ${sampleTag(p)} ${p.anonymous?'<span class="tag">🕶 Anonymous idea test</span>':''} ${p.challenge?'<span class="tag">⏱️ 1-min challenge</span>':''}</h3>
 <p class="mut">Published pitch card · Not an NDA <a href="#" onclick="pitchDetails();return false"><b>More details</b></a></p>
 ${withOwner&&p.owner?`<p class="mut">by <a href="#/user/${p.owner.id}">${esc(p.owner.name)}</a> · ${esc(p.subcategory||'')}</p>`:''}
 <p><b>Problem:</b> ${esc(p.problem)}</p><p><b>Solution:</b> ${esc(p.solution)}</p>
@@ -752,11 +1028,14 @@ async function doVerifyCode(){
   }catch(e){toast(e.message)}
 }
 async function guestIn(){await ensureGuest();toast('Guest entry done');location.hash='#/categories'}
+function toggleOrg(){const t=document.querySelector('input[name=r_type]:checked')?.value;const f=$('#orgfields');if(f)f.classList.toggle('show',t==='organization')}
+function regCatCount(){const n=document.querySelectorAll('.r_cat:checked').length;const e=$('#regcatcount');if(e)e.textContent=n+' selected'}
+function regCatAll(v){document.querySelectorAll('.r_cat').forEach(x=>x.checked=v);regCatCount()}
 async function doRegister(){
   if(!$('#r_age').checked)return toast('Please confirm 18+ and Terms');
   try{const j=await api('/api/register',{name:$('#r_name').value,phone:$('#r_phone').value,email:$('#r_email').value,password:$('#r_pw').value,
     role:$('#r_role').value,gender:$('#r_gender').value,skills:$('#r_skills').value.split(',').map(s=>s.trim()).filter(Boolean),bio:$('#r_bio').value,
-    categories:[...document.querySelectorAll('.r_cat:checked')].map(o=>o.value),accountType:document.querySelector('input[name=r_type]:checked')?.value,intent:$('#r_intent').value,district:$('#r_district').value,photo:window._photoData||'',referral:$('#r_ref').value,helper:$('#r_helper').checked,acceptHidden:$('#r_hidden').checked,scope,sourceInfo:sourceInfo()});
+    categories:[...document.querySelectorAll('.r_cat:checked')].map(o=>o.value),accountType:document.querySelector('input[name=r_type]:checked')?.value,organization:{name:$('#r_orgname')?.value||'',type:$('#r_orgtype')?.value||'',website:$('#r_orgwebsite')?.value||'',industry:$('#r_orgindustry')?.value||'',size:$('#r_orgsize')?.value||'',about:$('#r_orgabout')?.value||''},intent:$('#r_intent').value,district:$('#r_district').value,photo:window._photoData||'',referral:$('#r_ref').value,helper:$('#r_helper').checked,acceptHidden:$('#r_hidden').checked,scope,sourceInfo:sourceInfo()});
     token=j.token;localStorage.setItem('mtp_token',token);await loadMe();
     sessionStorage.setItem('mtp_verify_msg',j.verification?j.verification.message:'');
     toast('Account created — verify your email');location.hash='#/verify';
@@ -768,7 +1047,7 @@ async function doLogin(){try{const j=await api('/api/login',{who:$('#l_who').val
 async function doForgot(){try{await api('/api/forgot',{email:$('#f_email').value,phone:$('#f_phone').value,password:$('#f_pw').value});toast('Password reset done. Login now.')}catch(e){toast(e.message)}}
 async function saveProfile(){try{await api('/api/profile',{name:$('#p_name').value,gender:$('#p_gender').value,role:$('#p_role').value,bio:$('#p_bio').value,
   skills:$('#p_skills').value.split(',').map(s=>s.trim()).filter(Boolean),categories:[...$('#p_cats').selectedOptions].map(o=>o.value),
-  helper:$('#p_helper').checked,acceptHidden:$('#p_hidden').checked,callOn:$('#p_call').checked,accountType:$('#p_type').value,intent:$('#p_intent').value,district:$('#p_district').value,photo:window._photoData!==undefined?window._photoData:me.photo,quickQuestions:$('#p_quick').value.split('\n'),scope});await loadMe();toast('Profile saved')}catch(e){toast(e.message)}}
+  helper:$('#p_helper').checked,acceptHidden:$('#p_hidden').checked,callOn:$('#p_call').checked,accountType:$('#p_type').value,organization:{name:$('#p_orgname')?.value||'',type:$('#p_orgtype')?.value||'',website:$('#p_orgwebsite')?.value||'',industry:$('#p_orgindustry')?.value||'',size:me.organization?.size||'',about:me.organization?.about||''},intent:$('#p_intent').value,district:$('#p_district').value,photo:window._photoData!==undefined?window._photoData:me.photo,quickQuestions:$('#p_quick').value.split('\n'),scope});await loadMe();toast('Profile saved')}catch(e){toast(e.message)}}
 async function createPitch(){if(!requireLogin())return;try{await api('/api/pitch',{title:$('#pc_title').value,subcategory:$('#pc_sub').value,
   problem:$('#pc_problem').value,solution:$('#pc_solution').value,market:$('#pc_market').value,revenue:$('#pc_revenue').value,need:$('#pc_need').value,anonymous:$('#pc_anon').checked,challenge:$('#pc_challenge').checked});
   toast('Pitch published');location.hash='#/pitches'}catch(e){toast(e.message)}}
@@ -904,7 +1183,7 @@ function readPhoto(input,sel){const f=input.files[0];if(!f)return;const r=new Fi
 function shareProfile(id){const url=location.origin+location.pathname+'#/user/'+id;if(navigator.share)navigator.share({title:'Meet the People profile',url});else{navigator.clipboard?.writeText(url);toast('Profile link copied')}}
 function pitchDetails(){showModal(`<h3>What is a Pitch Card?</h3><p>A Pitch Card is a short public card for your business/product idea: <b>Problem → Solution → Market → Revenue → Need</b>.</p><p>People can vote, give feedback, request to talk, or become co-founder/mentor.</p><p><b>Not an NDA:</b> hidden/anonymous mode hides identity, but it is not a legal secrecy agreement. Share the main idea, keep your secret formula with yourself.</p><p><button class="btn" onclick="closeModal()">Got it</button></p>`)}
 async function votePitch(id){if(!requireLogin())return;try{const j=await api('/api/pitch-vote',{id});toast('Vote counted: '+j.votes);route()}catch(e){toast(e.message)}}
-function sessionCard(x){return `<div class="card"><h3>${esc(x.title)} ${x.demo?'<span class="demo">DEMO</span>':''}</h3>
+function sessionCard(x){return `<div class="card">${x.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(x.image)}" alt="">`:''}<h3>${esc(x.title)} ${sampleTag(x)}</h3>
 <p>📅 ${esc(x.date)} · 🕘 ${esc(x.time)}<br>🎯 Topic: ${esc(x.topic)}<br>🌱 Mentor: <b>${esc(x.mentor)}</b><br>${x.mode==='physical'?'📍 Venue: '+esc(x.venue):'💻 Virtual'}</p>
 <p class="mut">${(x.joined||[]).length} joined · ${x.price?'💳 Paid: '+x.price+' '+(x.currency||'BDT'):'Free'}</p><button class="btn sm" onclick="${x.price?`bookPaidSession('${x.id}',${x.price})`:`joinSession('${x.id}')`}">${x.price?'Book paid session':'Join session'}</button></div>`}
 function bookPaidSession(id,price){if(!requireLogin())return;showModal(`<h3>Book paid session</h3><p>Price: <b>${price} BDT</b>. Pay by bKash/Nagad/bank, then submit transaction ID. Admin approval confirms your seat.</p><label>Payment method</label><select id="pay_method"><option>bKash</option><option>Nagad</option><option>Bank</option><option>Card</option></select><label>Transaction ID</label><input id="pay_txn" placeholder="Transaction ID"><p><button class="btn" onclick="submitPaidSession('${id}')">Submit payment</button> <button class="btn ghost" onclick="closeModal()">Cancel</button></p>`)}
@@ -930,12 +1209,17 @@ async function submitDispute(type,id){try{const j=await api('/api/dispute',{targ
 async function enrollCourse(id,price){if(!requireLogin())return;try{const j=await api('/api/course-enroll',{courseId:id,method:'manual',transactionId:price?prompt('Payment transaction ID')||'':''});toast(j.message);route()}catch(e){toast(e.message)}}
 async function publishSession(){if(!requireLogin())return;try{await api('/api/session-availability',{title:$('#av_title').value,topic:$('#av_topic').value,date:$('#av_date').value,time:$('#av_time').value,price:Number($('#av_price').value),mode:$('#av_mode').value,venue:$('#av_venue').value});toast('Session published');route()}catch(e){toast(e.message)}}
 async function loadDiscover(sel){try{const d=await api('/api/discover');const el=$(sel);if(!el)return;
- el.innerHTML=`<h2>Live activity</h2><div class="grid"><div class="card"><h3>⚡ Now</h3><p>${d.live.online} online · ${d.live.liveChats} live chats</p>${d.activity.map(a=>`<p>${a.demo?'<span class="demo">DEMO</span> ':''}${esc(a.text)}<br><small class="mut">${new Date(a.at).toLocaleString()}</small></p>`).join('')}</div>
- <div class="card"><h3>🔥 Trending topics</h3>${d.trending.map(t=>`<p><a href="#/category/${t.categoryId}">${esc(t.category)}</a> <span class="mut">${t.chats} chats</span></p>`).join('')||'<p class="mut">Demo trending will grow with real talks.</p>'}</div>
- <div class="card"><h3>🏆 Top contributors</h3>${d.leaderboard.slice(0,5).map((u,i)=>`<p>${i+1}. ${esc(u.name)} ${u.demo?'<span class="demo">DEMO</span>':''} · ⭐ ${u.points||0}</p>`).join('')}</div></div>
+ el.innerHTML=`<h2>Live activity</h2><div class="grid"><div class="card"><h3>⚡ Now</h3><p>${d.live.online} online · ${d.live.liveChats} live chats</p>${d.activity.map(a=>`<p>${a.sample||a.demo?'<span class="samplelabel">Sample</span> ':''}${esc(a.text)}<br><small class="mut">${new Date(a.at).toLocaleString()}</small></p>`).join('')}</div>
+ <div class="card"><h3>🔥 Trending topics</h3>${d.trending.map(t=>`<p><a href="#/category/${t.categoryId}">${esc(t.category)}</a> <span class="mut">${t.chats} chats</span></p>`).join('')||'<p class="mut">Trending topics grow with real talks.</p>'}</div>
+ <div class="card"><h3>🏆 Top contributors</h3>${d.leaderboard.slice(0,5).map((u,i)=>`<p>${i+1}. ${esc(u.name)} ${sampleTag(u)} · ⭐ ${u.points||0}</p>`).join('')}</div></div>
  ${d.bestPitch?`<h2>Today's best pitch</h2>${pitchCard(d.bestPitch,true)}`:''}`}catch{}}
 async function extraPage(h){
- if(h==='discover'){app.innerHTML=`<h2>Discover</h2><div id="disc"></div><div class="grid">
+ if(h==='discover'){const dp=(await api('/api/people?scope='+encodeURIComponent(scope)).catch(()=>({people:[]}))).people.slice(0,6);const dprod=(await api('/api/products').catch(()=>({products:[]}))).products.slice(0,6);const dstory=(await api('/api/discover').catch(()=>({stories:[]}))).stories.slice(0,4);
+  app.innerHTML=`<h2>Discover</h2><div id="disc"></div>
+  <h3>People & organizations to meet</h3><div class="grid">${dp.map(personCard).join('')}</div>
+  <h3>Marketplace picks</h3><div class="grid">${dprod.map(productCard).join('')}</div>
+  <h3>Success stories</h3><div class="grid">${dstory.map(storyCard).join('')}</div>
+  <h3>Explore</h3><div class="grid">
   ${[['live','⚡ Live Chat'],['leaderboard','🏆 Weekly Leaderboard'],['stories','🌟 Success Stories'],['battles','⚔️ Idea Battle'],['challenge','⏱️ 1-Minute Pitch Challenge'],['anonymous-test','🕶 Anonymous Idea Test'],['district','📍 District-wise Meet'],['cofounder','🤝 Co-founder Matching'],['skill-exchange','🔁 Skill Exchange'],['invite','🎁 Invite & Referral'],['request-category','➕ Request Category'],['collaborate','🤝 Company Collaboration'],['services','🧭 All Services']].map(x=>`<div class="card clickable" onclick="location.hash='#/${x[0]}'"><h3>${x[1]}</h3></div>`).join('')}</div>`;loadDiscover('#disc');return}
  if(h==='live'){app.innerHTML=`<div class="hero"><h1>⚡ Live Chat</h1><p>BD Stranger-style live matching inside Meet the People. <b>Login required. No games.</b> Matching, Next, favorites, calls ON/OFF, Art beside emoji, quick questions, report/block and notifications are included.</p>
   <label>Category</label><select id="live_cat">${cats.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
@@ -958,34 +1242,34 @@ async function extraPage(h){
   <label>Collaboration detail * (40+ characters)</label><textarea id="co_detail" rows="6" placeholder="Who are you looking for? Which skills? How will you share skills / run sessions?"></textarea>
   <p><button class="btn" onclick="submitCollaboration()">Send for admin approval</button></p></div>`;return}
  const d=await api('/api/discover');
- if(h==='leaderboard')app.innerHTML=`<h2>🏆 Weekly Leaderboard</h2><div class="grid">${d.leaderboard.map((u,i)=>`<div class="card"><h3>#${i+1} ${esc(u.name)} ${u.demo?'<span class="demo">DEMO</span>':''}</h3><p>⭐ ${u.points||0} points · 🔥 ${u.streak||0} streak</p>${u.badge?'<span class="tag">🏆 Top Contributor</span>':''}</div>`).join('')}</div>`;
- else if(h==='stories')app.innerHTML=`<h2>🌟 Success Stories</h2>${d.stories.map(x=>`<div class="card"><h3>${esc(x.title)} ${x.demo?'<span class="demo">DEMO</span>':''}</h3><p><b>${esc(x.name)}</b></p><p>${esc(x.text)}</p></div>`).join('')}`;
- else if(h==='battles')app.innerHTML=`<h2>⚔️ Idea Battle</h2>${d.battles.map(x=>`<div class="card"><h3>${esc(x.title)} ${x.demo?'<span class="demo">DEMO</span>':''}</h3><div class="grid"><div class="card"><h3>${esc(x.a)}</h3><p>${x.votesA} votes</p><button class="btn" onclick="battleVote('${x.id}','a')">Vote A</button></div><div class="card"><h3>${esc(x.b)}</h3><p>${x.votesB} votes</p><button class="btn alt" onclick="battleVote('${x.id}','b')">Vote B</button></div></div></div>`).join('')}`;
+ if(h==='leaderboard')app.innerHTML=`<h2>🏆 Weekly Leaderboard</h2><div class="grid">${d.leaderboard.map((u,i)=>`<div class="card"><h3>#${i+1} ${esc(u.name)} ${sampleTag(u)}</h3><p>⭐ ${u.points||0} points · 🔥 ${u.streak||0} streak</p>${u.badge?'<span class="tag">🏆 Top Contributor</span>':''}</div>`).join('')}</div>`;
+ else if(h==='stories')app.innerHTML=`<h2>🌟 Success Stories</h2><p class="mut">Sample stories carry a small Sample label until real member stories are published.</p><div class="grid">${d.stories.map(storyCard).join('')}</div>`;
+ else if(h==='battles')app.innerHTML=`<h2>⚔️ Idea Battle</h2>${d.battles.map(x=>`<div class="card"><h3>${esc(x.title)} ${sampleTag(x)}</h3><div class="grid"><div class="card"><h3>${esc(x.a)}</h3><p>${x.votesA} votes</p><button class="btn" onclick="battleVote('${x.id}','a')">Vote A</button></div><div class="card"><h3>${esc(x.b)}</h3><p>${x.votesB} votes</p><button class="btn alt" onclick="battleVote('${x.id}','b')">Vote B</button></div></div></div>`).join('')}`;
  else if(h==='challenge'||h==='anonymous-test'){const j=await api('/api/pitches');const list=j.pitches.filter(p=>h==='challenge'?p.challenge:p.anonymous);
-  app.innerHTML=`<h2>${h==='challenge'?'⏱️ 1-Minute Pitch Challenge':'🕶 Anonymous Idea Test'}</h2><p><a href="#/pitch-new"><button class="btn">Create pitch</button></a></p>${list.map(p=>pitchCard(p,true)).join('')||'<div class="card">Demo pitches appear here after seeding.</div>'}`}
+  app.innerHTML=`<h2>${h==='challenge'?'⏱️ 1-Minute Pitch Challenge':'🕶 Anonymous Idea Test'}</h2><p><a href="#/pitch-new"><button class="btn">Create pitch</button></a></p>${list.map(p=>pitchCard(p,true)).join('')||'<div class="card">Sample pitches appear here.</div>'}`}
  else if(h==='district')app.innerHTML=`<h2>📍 District-wise Meet</h2><div class="grid">${['Dhaka','Chattogram','Sylhet','Khulna','Rajshahi','Barishal','Rangpur','Mymensingh'].map(x=>`<div class="card clickable" onclick="location.hash='#/people?district=${x}'"><h3>${x}</h3><p class="mut">Meet people in ${x}</p></div>`).join('')}</div>`;
  else if(h==='cofounder'||h==='skill-exchange'){const j=await api('/api/suggestions?type='+(h==='cofounder'?'cofounder':'skill'));
-  app.innerHTML=`<h2>${h==='cofounder'?'🤝 Co-founder Matching':'🔁 Skill Exchange'}</h2><p class="mut">Demo profiles labelled. Login required to talk.</p><div class="grid">${j.people.map(personCard).join('')}</div>`}
+  app.innerHTML=`<h2>${h==='cofounder'?'🤝 Co-founder Matching':'🔁 Skill Exchange'}</h2><p class="mut">Sample profiles carry a small Sample label. Login required to talk.</p><div class="grid">${j.people.map(personCard).join('')}</div>`}
  else if(h==='invite'){const code=me&&me.referralCode?me.referralCode:'LOGIN';const link=location.origin+location.pathname+'#/register?ref='+code;
   app.innerHTML=`<div class="form"><h2>🎁 Invite Friends & Referral Reward</h2><p>Invite a friend. When they register with your code, you get <b>+50 points</b>, they get <b>+30 points</b>.</p><label>Your invite link</label><input value="${esc(link)}" readonly><p><button class="btn" onclick="navigator.clipboard?.writeText('${link}');toast('Invite link copied')">Copy invite link</button></p></div>`}
  else if(h==='request-category')app.innerHTML=`<div class="form"><h2>➕ Request / Open New Category</h2><p class="mut">Add your skill, write the category in detail, then admin approval is required.</p>
   <label>Category name</label><input id="cr_name"><label>Your skill</label><input id="cr_skill"><label>Group</label><input id="cr_group" placeholder="Work & Business / Education / Life...">
   <label>Category in detail (minimum 80 characters)</label><textarea id="cr_detail" rows="7" placeholder="Who is it for? What will people talk about? Seeker/provider examples? Safety notes?"></textarea>
   <p><button class="btn" onclick="requestCategory()">Send for admin approval</button></p></div>`;
- else if(h==='articles')app.innerHTML=`<h2>Recent Articles</h2><div class="grid">
- ${[['demo-validate-idea','Demo: How to validate a startup idea'],['demo-cofounder','Demo: Finding a co-founder safely'],['demo-pitch','Demo: Write a 1-minute pitch']].map(a=>`<div class="card clickable" onclick="location.hash='#/article/${a[0]}'"><span class="demo">DEMO</span><h3>${a[1]}</h3><p class="mut">Demo article for owner testing.</p></div>`).join('')}</div>`;
+ else if(h==='articles')app.innerHTML=`<h2>Articles</h2><div class="grid">
+ ${[['validate-startup-idea','How to validate a startup idea'],['find-cofounder','Finding a co-founder safely'],['mentor-session-guide','Get the best from a mentor session']].map((a,i)=>`<div class="card clickable" onclick="location.hash='#/article/${a[0]}'"><img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${sampleImg('business',i+21)}" alt=""><span class="samplelabel">Sample</span><h3>${a[1]}</h3><p class="mut">Practical guidance from Meet the People Studio.</p></div>`).join('')}</div>`;
  else if(h==='company')app.innerHTML=`<h2>About Company</h2><div class="card"><p><b>Meet the People Studio</b> builds Meet the People — a purpose-based platform to meet seekers and providers for business, startup, product ideas, education, consultancy and more.</p><p>Public identity by default, hidden mode with consent, login required for chat, no games.</p></div>`;
  else if(h==='services')app.innerHTML=`<h2>All Services</h2><div class="grid">${cats.filter(c=>c.group==='Services').map(c=>catCard(c)).join('')}</div><h2>Every menu</h2><div class="grid">${[['discover','Discover'],['categories','Categories'],['people','People'],['live','Live Chat'],['pitches','Pitch Cards'],['sessions','Sessions & Events'],['ai','AI Consultant'],['chats','My Chats'],['favorites','Favorites'],['notifications','Notifications']].map(x=>`<div class="card clickable" onclick="location.hash='#/${x[0]}'"><h3>${x[1]}</h3></div>`).join('')}</div>`;
 }
 async function submitCollaboration(){try{const j=await api('/api/collaboration',{company:$('#co_company').value,contactName:$('#co_contact').value,email:$('#co_email').value,phone:$('#co_phone').value,type:$('#co_type').value,website:$('#co_website').value,logoUrl:$('#co_logo').value,detail:$('#co_detail').value});toast(j.message);location.hash='#/'}catch(e){toast(e.message)}}
 let partnerPause=false,partnerIdx=0,partnerList=[
- {company:'DemoTech BD',type:'Skill Hunt',demo:true,mark:'◆'},
- {company:'Demo Startup Hub',type:'People Hunt',demo:true,mark:'▲'},
- {company:'Demo Skill School',type:'Skill Sharing',demo:true,mark:'●'},
- {company:'Demo Agro Foods',type:'People Hunt',demo:true,mark:'■'}];
+ {company:'Tech BD',type:'Skill Hunt',demo:true,sample:true,mark:'◆'},
+ {company:'Startup Hub',type:'People Hunt',demo:true,sample:true,mark:'▲'},
+ {company:'Skill School',type:'Skill Sharing',demo:true,sample:true,mark:'●'},
+ {company:'Agro Foods',type:'People Hunt',demo:true,sample:true,mark:'■'}];
 function renderPartner(){const box=$('#partnerbox'),dots=$('#partnerdots');if(!box)return;const x=partnerList[partnerIdx%partnerList.length];
  box.innerHTML=`<div><div class="partnerlogo">${x.logoUrl?`<img src="${esc(x.logoUrl)}" alt="${esc(x.company)} logo">`:esc(x.mark||'🤝')+' '+esc(x.company)}</div>
- <p>${esc(x.type||'Collaboration')} ${x.demo?'<span class="demo">DEMO LOGO</span>':''}</p>
+ <p>${esc(x.type||'Collaboration')} ${x.demo?'<span class="samplelabel">Sample</span>':''}</p>
  ${x.website?`<p><a href="${esc(x.website)}" target="_blank" rel="noopener">Visit company</a></p>`:''}
  <p><button class="btn sm ghost" onclick="partnerStep(-1)">← Prev</button> <button class="btn sm ghost" onclick="partnerStep(1)">Next →</button></p></div>`;
  dots.innerHTML=partnerList.map((_,i)=>`<button aria-label="Partner ${i+1}" class="${i===partnerIdx%partnerList.length?'on':''}" onclick="partnerIdx=${i};renderPartner()"></button>`).join('')}
@@ -994,7 +1278,7 @@ async function loadPartners(){renderPartner();try{const j=await api('/api/collab
  const real=(j.partners||[]).map(x=>({...x,type:{'people-hunt':'People Hunt','skill-hunt':'Skill Hunt','skill-sharing':'Skill Sharing'}[x.type]||'Collaboration'}));
  if(real.length){partnerList=[...real,...partnerList];partnerIdx=0;renderPartner()}}catch{}}
 setInterval(()=>{if(!partnerPause){partnerIdx=(partnerIdx+1)%partnerList.length;renderPartner()}},2600);
-loadPartners();
+renderPartner();if(window.requestIdleCallback)requestIdleCallback(()=>loadPartners(),{timeout:3000});else setTimeout(loadPartners,1500);
 async function battleVote(id,side){if(!requireLogin())return;await api('/api/battle-vote',{id,side});toast('Vote counted');route()}
 async function requestCategory(){if(!requireLogin())return;try{const j=await api('/api/category-request',{name:$('#cr_name').value,skill:$('#cr_skill').value,group:$('#cr_group').value,detail:$('#cr_detail').value});toast(j.message);location.hash='#/categories'}catch(e){toast(e.message)}}
 let adminToken=sessionStorage.getItem('mtp_admin')||'';
@@ -1671,6 +1955,17 @@ async function adminResend(uid){
   const j=await r.json();if(!r.ok)return toast(j.error);
   toast(j.sent?'Verification email resent':'New code/link ready below (SMTP off)');route()}
 window.addEventListener('hashchange',route);
-(async()=>{paintScope();cats=(await api('/api/categories')).categories;paintCatMenu();await loadMe();route();try{if(!sessionStorage.getItem('mtp_visit')){sessionStorage.setItem('mtp_visit','1');api('/api/visit',{path:location.hash||'#/',scope,sourceInfo:sourceInfo()}).catch(()=>{})}}catch{}})();
+function fillHomeCats(){const f=$('#homefocus'),r=$('#homerest'),n=$('#catcount');if(f)f.innerHTML=cats.filter(c=>c.focus).map(c=>catCard(c,true)).join('');if(r)r.innerHTML=cats.filter(c=>!c.focus).slice(0,9).map(c=>catCard(c)).join('');if(n)n.textContent=cats.length}
+(async()=>{paintScope();paintAuth();paintCatMenu();route(true);
+ const hadCats=cats.length>0, startHash=location.hash;
+ loadMe().catch(()=>{});
+ try{const fresh=(await api('/api/categories')).categories;const changed=JSON.stringify(fresh)!==JSON.stringify(cats);cats=fresh;try{localStorage.setItem('mtp_cats',JSON.stringify(cats))}catch{}paintCatMenu();fillHomeCats();
+  const h=location.hash.replace(/^#\//,'').split('?')[0];
+  if(changed&&!hadCats&&location.hash===startHash&&['categories','business','register'].includes(h||'home')===false&&h.startsWith('category')&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))route(true);
+  else if(changed&&!hadCats&&location.hash===startHash&&['categories','business','register'].includes(h)&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))route(true);
+ }catch{}
+ const visit=()=>{try{if(!sessionStorage.getItem('mtp_visit')){sessionStorage.setItem('mtp_visit','1');api('/api/visit',{path:location.hash||'#/',scope,sourceInfo:sourceInfo()}).catch(()=>{})}}catch{}};
+ if(window.requestIdleCallback)requestIdleCallback(visit,{timeout:3000});else setTimeout(visit,2000);
+})();
 </script>
 </body></html>
