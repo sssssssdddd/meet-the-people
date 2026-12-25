@@ -712,18 +712,43 @@ body:not(.adminmode) .hero2,body:not(.adminmode) .purpose-feature,body:not(.admi
 body:not(.adminmode) .hero2{padding:32px 0}body:not(.adminmode) .hero2 h1{font-size:32px;line-height:38px}
 body:not(.adminmode) .purpose-grid,body:not(.adminmode) .steps3,body:not(.adminmode) .grid{grid-template-columns:minmax(0,1fr)}
 body:not(.adminmode) .infostats{grid-template-columns:1fr 1fr}body:not(.adminmode) .herocard .heroimg{height:240px}}
+
+/* Categories mega-menu compact + pro top icons (25 Dec) */
+.dropdown.mega{width:min(920px,94vw);min-width:0;max-height:min(68vh,540px);overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 10px;scrollbar-width:thin}
+.megagrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;align-items:start}
+.megacol{min-width:0}
+.megagrid h5{margin:8px 8px 3px;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.megacol h5:first-child{margin-top:0}
+.dropdown.mega a{display:block;padding:5px 8px;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px}
+.megafoot{display:flex;gap:8px;border-top:1px solid #3B2763;margin-top:10px;padding-top:8px}
+.megafoot a{font-weight:700}
+body:not(.adminmode) .dropdown:not(.mega) a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.worldlabel{display:none!important}
+.hicons{gap:8px}
+.hicons a,.iconbtn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;position:relative;flex:none}
+body:not(.adminmode) .hicons a,body:not(.adminmode) .iconbtn{background:#2A1A47;border:1px solid #3B2763;color:#EDE4FB}
+body:not(.adminmode) .hicons a:hover,body:not(.adminmode) .iconbtn:hover{background:#3B2763;color:#fff;border-color:#5B2EA6}
+.hicons svg,.hsearch button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.hsearch button{display:grid;place-items:center;color:#fff}
+.hsearch button svg{width:17px;height:17px;stroke-width:2}
+.worldbadge{position:absolute;right:-5px;bottom:-5px;font-size:13px;line-height:1;background:#1E1233;border:1px solid #3B2763;border-radius:50%;width:19px;height:19px;display:grid;place-items:center;pointer-events:none}
+.hicons #ncount{position:absolute;top:-6px;right:-6px;background:#E85D4A;color:#fff;border-radius:99px;padding:1px 5px;font-size:10px;line-height:1.3}
+.hicons #ncount:empty{display:none}
+@media(max-width:900px){.megagrid{grid-template-columns:repeat(2,minmax(0,1fr))}.dropdown.mega{left:50%;transform:translateX(-50%)}}
+@media(max-width:760px){.dropdown.mega{width:100%;max-height:60vh;left:0;transform:none}.megagrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.hicons a,.iconbtn{width:34px;height:34px;border-radius:10px}.hicons svg{width:17px;height:17px}}
+@media(max-width:420px){.megagrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dropdown.mega a{font-size:12.5px;padding:5px 6px}}
 </style></head><body>
 <script>(function(){var h=(location.hash||'').replace(/^#\//,'').split('?')[0];document.documentElement.dataset.route=h||'home';if(h==='admin')document.body.classList.add('adminmode')})();</script>
 <header>
   <div class="htop">
     <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
-    <form class="hsearch" role="search" onsubmit="return doSearch(event)"><input id="hsearchq" type="search" placeholder="Search people, categories, products…" aria-label="Search people, categories and products"><button type="submit" aria-label="Search">🔍</button></form>
+    <form class="hsearch" role="search" onsubmit="return doSearch(event)"><input id="hsearchq" type="search" placeholder="Search people, categories, products…" aria-label="Search people, categories and products"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></form>
     <div class="hicons">
-      <div class="iconwrap" id="worldwrap"><button class="iconbtn" type="button" aria-label="Choose country" title="Bangladesh / Global / other countries" onclick="toggleDrop(this.parentElement)">🌍</button><span class="worldlabel" id="worldlabel"></span>
+      <div class="iconwrap" id="worldwrap"><button class="iconbtn" type="button" aria-label="Choose country" title="Bangladesh / Global / other countries" onclick="toggleDrop(this.parentElement)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span class="worldbadge" id="worldbadge" aria-hidden="true">🇧🇩</span></button>
         <div class="icondrop" id="worlddrop"></div></div>
-      <a href="#/chats" title="My Chats" aria-label="My Chats">💬</a>
-      <a href="#/notifications" title="Notifications" aria-label="Notifications">🔔<span id="ncount"></span></a>
-      <div class="iconwrap" id="authwrap"><button class="iconbtn" type="button" aria-label="Login or register" title="Login / Register" onclick="toggleDrop(this.parentElement)">👤</button>
+      <a href="#/chats" title="My Chats" aria-label="My Chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></a>
+      <a href="#/notifications" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span id="ncount"></span></a>
+      <div class="iconwrap" id="authwrap"><button class="iconbtn" type="button" aria-label="Login or register" title="Login / Register" onclick="toggleDrop(this.parentElement)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></button>
         <div class="icondrop" id="authdrop"></div></div>
     </div>
     <button class="btn sm ghost burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
@@ -817,15 +842,21 @@ const COUNTRIES=['Bangladesh','India','Pakistan','Nepal','Sri Lanka','UAE','Saud
 function scopeLabel(){return scope==='BD'?'🇧🇩 Bangladesh':scope==='GLOBAL'?'🌍 Global':'🌍 '+scope}
 function setScope(s){scope=s;localStorage.setItem('mtp_scope',s);paintScope();const w=$('#worldwrap');if(w)w.classList.remove('open');route()}
 function doSearch(e){e.preventDefault();const q=$('#hsearchq').value.trim();location.hash='#/search?q='+encodeURIComponent(q);if(location.hash==='#/search?q='+encodeURIComponent(q))route();return false}
+const MENU_SHORT={business:'Business / Startup','startup-validation':'Idea Validation',cofounder:'Co-founder','product-feedback':'Product Feedback','business-planning':'Business Planning',marketing:'Marketing & Sales',funding:'Funding / Investor',freelancing:'Freelancer / Agency',ecommerce:'E-commerce','import-export':'Import / Export','local-business':'Local Business','job-career':'Job / Career',education:'Education',admission:'Admission',bcs:'BCS / Govt Job',english:'English Speaking',coding:'Coding / IT','study-abroad':'Study Abroad',thesis:'Thesis / Research',health:'Health',mind:'Mental Support',fitness:'Fitness',nutrition:'Nutrition',grief:'Grief / Loss',friends:'Friends',adda:'Lonely / Adda',family:'Marriage / Family',parenting:'Parenting','women-only':'Women Only',probashi:'Probashi Life',music:'Music',film:'Film / Drama',books:'Books',cricket:'Sports / Cricket',travel:'Travel',gaming:'Gaming',cooking:'Cooking',consultancy:'Consultancy',mentorship:'Mentorship',legal:'Legal Help',finance:'Finance / Tax',visa:'Visa / Immigration',flatmate:'House Rent / Flatmate'};
+function menuLabel(c){return MENU_SHORT[c.id]||String(c.name||'').split('/')[0].trim()}
+function menuLink(c){return `<a href="#/category/${c.id}" title="${esc(c.name)}">${c.icon} ${esc(menuLabel(c))}</a>`}
 function paintCatMenu(){if(!cats.length)return;const groups={};cats.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c)});
- const fill=(id,group,extra)=>{const el=$(id);if(el)el.innerHTML=(groups[group]||[]).map(c=>`<a href="#/category/${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')+(extra||'')};
+ const fill=(id,group,extra)=>{const el=$(id);if(el)el.innerHTML=(groups[group]||[]).map(menuLink).join('')+(extra||'')};
  fill('#bizmenu','Work & Business','<a href="#/pitches">💡 Pitch Cards</a><a href="#/marketplace">🛒 Marketplace</a>');
  fill('#edumenu','Education','<a href="#/courses">🎓 Courses</a>');
  fill('#servmenu','Services','<a href="#/collaborate">🤝 Company Collaboration</a>');
  const el=$('#catmenu');if(!el)return;
- el.innerHTML='<div class="megagrid">'+Object.entries(groups).map(([g,list])=>`<div><h5>${esc(g)}</h5>${list.map(c=>`<a href="#/category/${c.id}">${c.icon} ${esc(c.name)}</a>`).join('')}</div>`).join('')+'</div>'
- +'<a href="#/categories"><b>All categories →</b></a><a href="#/request-category">➕ Request a category</a>'}
-function paintScope(){const lab=$('#worldlabel');if(lab)lab.textContent=scope==='BD'?'Bangladesh':scope==='GLOBAL'?'Global':scope;
+ const flat=[];Object.entries(groups).forEach(([g,list])=>list.forEach(c=>flat.push({g,c})));
+ const cols=[[],[],[],[]],per=Math.ceil(flat.length/4);
+ flat.forEach((x,i)=>cols[Math.min(3,Math.floor(i/per))].push(x));
+ el.innerHTML='<div class="megagrid">'+cols.map(col=>{let last='',h='';col.forEach(({g,c})=>{if(g!==last){h+=`<h5>${esc(g)}</h5>`;last=g}h+=menuLink(c)});return `<div class="megacol">${h}</div>`}).join('')+'</div>'
+ +'<div class="megafoot"><a href="#/categories">All categories →</a><a href="#/request-category">➕ Request a category</a></div>'}
+function paintScope(){const b=$('#worldbadge');if(b)b.textContent=scope==='BD'?'🇧🇩':scope==='GLOBAL'?'🌐':({Bangladesh:'🇧🇩',India:'🇮🇳',Pakistan:'🇵🇰',Nepal:'🇳🇵','Sri Lanka':'🇱🇰',UAE:'🇦🇪','Saudi Arabia':'🇸🇦',Qatar:'🇶🇦',Kuwait:'🇰🇼',Oman:'🇴🇲',Malaysia:'🇲🇾',Singapore:'🇸🇬',Indonesia:'🇮🇩',Thailand:'🇹🇭',China:'🇨🇳',Japan:'🇯🇵','South Korea':'🇰🇷','United Kingdom':'🇬🇧',USA:'🇺🇸',Canada:'🇨🇦',Australia:'🇦🇺',Germany:'🇩🇪',France:'🇫🇷',Italy:'🇮🇹',Spain:'🇪🇸',Netherlands:'🇳🇱',Sweden:'🇸🇪',Turkey:'🇹🇷',Egypt:'🇪🇬','South Africa':'🇿🇦',Brazil:'🇧🇷'}[scope]||'🌐');const wb=$('#worldwrap button');if(wb)wb.title='Country: '+(scope==='BD'?'Bangladesh':scope==='GLOBAL'?'Global':scope);
  const d=$('#worlddrop');if(!d)return;
  d.innerHTML='<h5>Choose country</h5>'
  +`<button class="${scope==='BD'?'on':''}" onclick="setScope('BD')"><span>🇧🇩 Bangladesh</span>${scope==='BD'?'<span>✓</span>':''}</button>`
