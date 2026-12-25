@@ -9,6 +9,7 @@ const tls = require('tls');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 const PORT = process.env.PORT || 3000;
 const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'data.json');
@@ -62,6 +63,12 @@ const CATEGORY_SEED = [
   ['flatmate','House Rent / Flatmate','🔑','Services',0,0],
 ];
 
+const COUNTRIES=['Bangladesh','India','Pakistan','Nepal','Sri Lanka','UAE','Saudi Arabia','Qatar','Kuwait','Oman','Malaysia','Singapore','Indonesia','Thailand','China','Japan','South Korea','United Kingdom','USA','Canada','Australia','Germany','France','Italy','Spain','Netherlands','Sweden','Turkey','Egypt','South Africa','Brazil','Other'];
+// Scope: 'BD' = Bangladesh, 'GLOBAL' = everywhere, otherwise a country name from COUNTRIES.
+function normScope(v){const x=String(v||'').trim();if(!x||x==='BD'||x.toLowerCase()==='bangladesh')return 'BD';if(x==='GLOBAL'||x.toLowerCase()==='global')return 'GLOBAL';const c=COUNTRIES.find(k=>k.toLowerCase()===x.toLowerCase());return c||'GLOBAL'}
+function scopeMatch(u,scope){const sc=normScope(scope);if(sc==='GLOBAL')return true;if(sc==='BD')return u.scope==='BD'||u.country==='Bangladesh';return u.country===sc||u.scope===sc}
+// SAMPLE_IMAGE placeholder structure — parent replaces these URLs with licensed free-stock images.
+function sampleImg(kind,n){const hues={people:'432874',business:'2D0E5D',product:'AC3224',session:'523884',story:'E85D4A',category:'432874'};return 'https://placehold.co/800x520/'+(hues[kind]||'432874')+'/FFFFFF/png?text='+encodeURIComponent('Meet+the+People+'+kind+' '+(n||''))}
 const DEFAULT_EMAIL_TEMPLATES = {
   verification: {
     subject: 'Verify your email — Meet the People',
@@ -200,7 +207,7 @@ function load() {
   if(!db.settings)db.settings={}; const _ds={commissionPercent:10,sessionCommissionPercent:10,photoUpload:true,registrationFields:['name','phone','email','password','accountType','intent','categories','photo','district','gender','role','skills','bio'],loginFields:['who','password'],siteName:'Meet the People',defaultScope:'BD',language:'English',timezone:'Asia/Dhaka',currency:'BDT',maintenance:false,announcement:'',hiddenMode:true,chatLoginRequired:true,emailVerifiedForChat:true,callDefaultOff:true,listingApproval:true,sellerVerificationThreshold:10000,couponsEnabled:true,minPayout:500,payoutSchedule:'weekly',referralInviterPoints:50,referralInviteePoints:30,matchingWeights:{skills:30,relevance:20,budget:15,location:10,availability:10,rating:10,verification:5},trustText:'No MLM/crypto, no advance-fee, no fake investor/expert claims. Hidden mode is not an NDA.',seoTitle:'Meet the People — Business, Startup & Product Idea People',seoDescription:'Meet people by purpose. Business, startup, product ideas, education and adda.',demoData:true}; for(const k in _ds)if(db.settings[k]===undefined)db.settings[k]=_ds[k];
   // Legacy registered users (created before email verification existed) stay verified.
   db.users.forEach(u => { if (!u.guest && u.emailVerified === undefined) u.emailVerified = true; });
-  seedCategories(); seedDemo(); seedAdminData();
+  seedCategories(); seedDemo(); seedSampleRich(); seedAdminData();
 }
 let saveTimer = null;
 function save() {
@@ -219,7 +226,7 @@ function makeUser(fields) {
     favorites: [], blocked: [], notifications: [], lastSeen: now(), createdAt: now(),
     callOn: false, gender: '', emailVerified: false, verifyCode: '', verifyToken: '', verifyExpires: 0, verifySentAt: 0,
     alias: 'Person#' + Math.floor(1000 + Math.random() * 9000),
-    source: 'Direct', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '', accountType:'seeker', intent:'learn', suspended:false, archived:false, adminNotes:'', verifications:{email:false,phone:false,identity:false,business:false,credential:false,address:false}, featured:false, photo:'', district:'', points:0, streak:0, lastActiveDay:'', referralCode:'MTP'+Math.random().toString(36).slice(2,8).toUpperCase(), referredBy:'', quickQuestions:['What are you working on?','How can I help you?','What is your biggest challenge?'], demo:false,
+    source: 'Direct', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '', accountType:'seeker', intent:'learn', suspended:false, archived:false, adminNotes:'', verifications:{email:false,phone:false,identity:false,business:false,credential:false,address:false}, featured:false, photo:'', district:'', points:0, streak:0, lastActiveDay:'', referralCode:'MTP'+Math.random().toString(36).slice(2,8).toUpperCase(), referredBy:'', quickQuestions:['What are you working on?','How can I help you?','What is your biggest challenge?'], demo:false, sample:false, image:'', organization:null, country:'',
   }, fields);
 }
 const byId = uid => db.users.find(u => u.id === uid);
@@ -229,7 +236,7 @@ function publicUser(u, viewer) {
   return { id: u.id, name: u.guest ? 'Guest' : u.name, guest: u.guest, bio: u.bio, role: u.role,
     skills: u.skills, categories: u.categories, scope: u.scope, helper: u.helper, badge: u.badge,
     acceptHidden: u.acceptHidden, online: online(u), emailVerified: u.guest ? true : !!u.emailVerified,
-    accountType:u.accountType||'seeker', intent:u.intent||'learn', photo:u.photo||'', district:u.district||'', points:u.points||0, streak:u.streak||0, demo:!!u.demo, callOn:!!u.callOn,
+    accountType:u.accountType||'seeker', intent:u.intent||'learn', photo:u.photo||'', image:u.image||u.photo||'', sample:!!(u.sample||u.demo), organization:u.organization||null, district:u.district||'', points:u.points||0, streak:u.streak||0, demo:!!u.demo, callOn:!!u.callOn,
     membership:membershipOf(u),country:u.country||'',verifications:u.verifications||{},featured:!!u.featured,suspended:!!u.suspended,rating: u.ratingCount ? Math.round(u.ratingSum / u.ratingCount * 10) / 10 : null, ratingCount: u.ratingCount,
     favorite: viewer ? viewer.favorites.includes(u.id) : false };
 }
@@ -598,6 +605,78 @@ function seedDemo(){
  db.stories.push({id:'demo_st1',title:'Demo Success Story: First 100 customers',name:'Demo — Tanvir Hasan',text:'Demo story for testing: validated a tiffin idea, found a mentor, reached first customers.',demo:true,at:now()});
  db.battles.push({id:'demo_b1',title:'Demo Idea Battle',a:'Village Fresh Box',b:'Office Tiffin',votesA:14,votesB:11,voters:{},demo:true,at:now()});
 }
+
+// Rich sample interiors (25 Dec 2026): clearly sample-labelled in UI (sample:true),
+// placeholder images via sampleImg() for parent to swap with licensed free stock.
+function seedSampleRich(){
+  const strip=v=>String(v||'').replace(/^Demo\s*[—:-]\s*/i,'').replace(/^Demo\s+/i,'');
+  // Normalise legacy demo rows: no "Demo" wording in visible titles/names, small Sample label instead.
+  db.users.forEach((u,i)=>{if(u.demo){u.sample=true;u.name=strip(u.name);u.bio=strip(u.bio);if(!u.image)u.image=sampleImg('people',i+1);if(!u.country)u.country='Bangladesh'}});
+  const fix=(rows,kind)=>rows.forEach((x,i)=>{if(x.demo){x.sample=true;if(x.title)x.title=strip(x.title);if(x.name)x.name=strip(x.name);if(x.mentor)x.mentor=strip(x.mentor);if(x.providerName)x.providerName=strip(x.providerName);if(x.detail)x.detail=strip(x.detail);if(x.body)x.body=strip(x.body);if(x.text)x.text=strip(x.text);if(x.venue)x.venue=strip(x.venue);if(!x.image)x.image=sampleImg(kind,i+1)}});
+  fix(db.products,'product');fix(db.pitches,'business');fix(db.sessions,'session');fix(db.stories,'story');fix(db.courses,'session');fix(db.articles,'business');fix(db.battles,'business');
+  const P=[
+   ['sample_p1','Ayesha Siddiqua','provider','teach','F-commerce Coach',['ecommerce','marketing'],['Facebook Ads','Live Selling'],'Dhaka','Bangladesh','BD',390,'Helps small sellers set up f-commerce pages, pricing and live-selling routines.'],
+   ['sample_p2','Imran Chowdhury','seeker','learn','Agro Startup Founder',['startup-validation','local-business'],['Agro','Supply Chain'],'Rangpur','Bangladesh','BD',240,'Building a farmer-to-city fresh box; looking for a logistics co-founder.'],
+   ['sample_p3','Priya Nair','provider','teach','Product Manager',['product-feedback','business-planning'],['Roadmaps','User Research'],'Bengaluru','India','GLOBAL',410,'Gives structured product feedback and MVP scope reviews for early founders.'],
+   ['sample_p4','Sarah Mitchell','provider','both','Pitch Coach',['startup-validation','funding'],['Pitch Deck','Storytelling'],'London','United Kingdom','GLOBAL',365,'Coaches founders on clear 1-minute pitches and investor-readiness basics.'],
+   ['sample_p5','Khalid Al Mansoori','provider','teach','Import/Export Advisor',['import-export','business'],['Sourcing','Logistics'],'Dubai','UAE','GLOBAL',330,'Advises on Gulf import routes, documentation and wholesale sourcing.'],
+   ['sample_p6','Mehedi Hasan','seeker','learn','BCS Aspirant',['bcs','education'],['Bangla','General Knowledge'],'Barishal','Bangladesh','BD',150,'Preparing for BCS written; wants a study partner for daily answer practice.'],
+   ['sample_p7','Tania Rahman','provider','teach','English Speaking Trainer',['english','education'],['Spoken English','IELTS'],'Dhaka','Bangladesh','BD',355,'Runs friendly spoken-English practice for job seekers and students.'],
+   ['sample_p8','Arman Hossain','seeker','both','Full-stack Developer',['coding','cofounder'],['JavaScript','Node.js'],'Chattogram','Bangladesh','BD',285,'Developer looking for a business-minded co-founder for a services marketplace.'],
+   ['sample_p9','Farida Yasmin','provider','teach','Nutrition Coach',['nutrition','health'],['Meal Planning'],'Sylhet','Bangladesh','BD',260,'Shares practical Bangladeshi meal-planning habits; peer support, not medical advice.'],
+   ['sample_p10','Daniel Osei','seeker','learn','EdTech Founder',['education','product-feedback'],['EdTech'],'Accra','Other','GLOBAL',205,'Testing an affordable tutoring idea; wants feedback from teachers and parents.'],
+   ['sample_p11','Ruma Akter','provider','both','Handicraft Seller',['local-business','ecommerce'],['Nakshi Kantha','Wholesale'],'Jashore','Bangladesh','BD',230,'Sells handmade nakshi products retail and wholesale; open to reseller partners.'],
+   ['sample_p12','Vikram Singh','provider','teach','Finance Mentor',['finance','consultancy'],['Bookkeeping','Tax Basics'],'Mumbai','India','GLOBAL',345,'Explains small-business bookkeeping and cash-flow basics in plain language.']];
+  P.forEach(([id,name,accountType,intent,role,categories,skills,district,country,scope,points,bio],i)=>{
+    if(!db.users.find(u=>u.id===id))db.users.push(makeUser({id,name,accountType,intent,role,categories,skills,district,country,scope,points,bio,helper:accountType==='provider',badge:points>350?'Top Contributor':'',demo:true,sample:true,image:sampleImg('people',i+7),emailVerified:true,lastSeen:now()-(i+1)*900000,ratingSum:44,ratingCount:10,referralCode:'SAMPLE'+(i+1)}));});
+  const ORGS=[
+   ['sample_org1','Dhaka Startup Circle','organization','both','Startup Community',['business','cofounder','startup-validation'],['Community','Events'],'Dhaka','Bangladesh','BD',480,'A founder community running pitch nights, co-founder matching and mentor office hours.',{name:'Dhaka Startup Circle',type:'Community',website:'https://example.org/dhaka-startup-circle',industry:'Startup & Entrepreneurship',size:'11-50',about:'Founder community for pitch nights, co-founder matching and mentor sessions.'}],
+   ['sample_org2','SkillBridge Institute','organization','both','Training Institute',['education','coding','english'],['Courses','Mentoring'],'Dhaka','Bangladesh','BD',440,'Practical skill courses and mentoring for students and job seekers.',{name:'SkillBridge Institute',type:'Education Institute',website:'https://example.org/skillbridge',industry:'Education',size:'11-50',about:'Practical courses in coding, English and career skills with mentor support.'}]];
+  ORGS.forEach(([id,name,accountType,intent,role,categories,skills,district,country,scope,points,bio,organization],i)=>{
+    if(!db.users.find(u=>u.id===id))db.users.push(makeUser({id,name,accountType,intent,role,categories,skills,district,country,scope,points,bio,organization,helper:true,badge:'Top Contributor',demo:true,sample:true,image:sampleImg('business',i+3),emailVerified:true,lastSeen:now()-(i+2)*1200000,ratingSum:46,ratingCount:10,referralCode:'SAMPLEORG'+(i+1)}));});
+  const PROD=[
+   ['sample_prod1','Startup Pitch Deck Review','A structured review of your pitch deck: story, market, numbers and the ask. Written feedback plus a 30-minute call.',1200,'service','business'],
+   ['sample_prod2','F-commerce Page Setup Package','Page setup, product catalogue, pricing sheet and first live-selling plan for small sellers.',2500,'service','ecommerce'],
+   ['sample_prod3','Organic Honey 500g — Retail & Wholesale','Raw honey in 500g jars. Retail single jar or wholesale cartons for resellers.',650,'product','local-business'],
+   ['sample_prod4','Nakshi Kantha Cushion Cover','Hand-stitched cushion cover by rural artisans. Retail and wholesale available.',900,'product','local-business'],
+   ['sample_prod5','Spoken English Practice — 8 Sessions','Eight friendly speaking-practice sessions with feedback notes after each class.',1800,'service','english'],
+   ['sample_prod6','Business Plan Writing Support','Turn your idea into a simple business plan: market, costs, revenue and first 90 days.',3500,'service','business-planning'],
+   ['sample_prod7','Dry Dates 1kg — Retail & Wholesale','Premium dry dates, 1kg pack. Wholesale tiers for shops and online sellers.',780,'product','import-export'],
+   ['sample_prod8','Logo & Brand Starter Kit','Logo options, colour palette and social-media templates for a new small business.',2200,'service','marketing']];
+  PROD.forEach(([id,title,detail,price,type,category],i)=>{
+    if(!db.products.find(x=>x.id===id))db.products.push({id,sellerId:'sample_seller_'+(i+1),sellerName:'Sample Seller (admin only)',sellerContact:'sample-seller@example.com',title,detail,price,retailPrice:price,saleMode:type==='product'?'both':'retail',moq:type==='product'?20:0,tiers:type==='product'?[{minQty:20,unitPrice:Math.round(price*.85)},{minQty:50,unitPrice:Math.round(price*.75)},{minQty:100,unitPrice:Math.round(price*.68)}]:[],sampleAvailable:type==='product',samplePrice:type==='product'?Math.round(price*.3):0,leadTimeDays:4,tradeAssurance:true,stock:120,type,category,sku:'SAMPLE-'+id.toUpperCase(),variants:'Standard',delivery:'Dhaka 2 days, nationwide courier',status:'approved',demo:true,sample:true,image:sampleImg('product',i+4),at:now()-i*3600000});});
+  const PITCH=[
+   ['sample_pitch1','sample_p2','Farmer Fresh Box for City Families','startup-validation','City families distrust vegetable quality and prices change daily.','Weekly subscription box sourced from verified village farmers with fixed pricing.','Urban families in Dhaka','Monthly subscription margin','Logistics co-founder + first 50 subscribers',26],
+   ['sample_pitch2','sample_p8','Home Services Marketplace','product-feedback','Finding a trusted electrician or plumber takes many phone calls.','Book verified local service providers with fixed price ranges and reviews.','Urban households','Commission per completed job','Business co-founder and provider onboarding help',21],
+   ['sample_pitch3','sample_p10','Affordable Tutor Matching','education','Parents cannot judge tutor quality before paying.','Trial class first, then match by subject, budget and student feedback.','School students and parents','Monthly matching fee','Teacher feedback and pilot families',17],
+   ['sample_pitch4','sample_p11','Artisan Wholesale Network','local-business','Rural artisans sell cheaply to middlemen and cannot reach city shops.','Collective wholesale catalogue with fair artisan pricing and courier delivery.','Gift shops and online sellers','Wholesale margin','Reseller partners',19],
+   ['sample_pitch5','sample_p1','Live Selling for Small Brands','ecommerce','Small sellers fear going live and waste ad budget.','Weekly live-selling slots with a trained host and ready product scripts.','F-commerce sellers','Per-session fee plus sales commission','First 10 seller brands',15],
+   ['sample_pitch6','sample_p3','Idea Validation Sprint','startup-validation','Founders build for months before talking to customers.','A 7-day sprint: 20 customer interviews, landing page test and a clear go/no-go report.','Early-stage founders','Fixed sprint fee','Pilot founders',23]];
+  PITCH.forEach(([id,uid,title,subcategory,problem,solution,market,revenue,need,votes],i)=>{
+    if(!db.pitches.find(x=>x.id===id))db.pitches.push({id,uid,title,subcategory,problem,solution,market,revenue,need,public:true,at:now()-i*7200000,demo:true,sample:true,image:sampleImg('business',i+5),votes,voters:[],anonymous:false,challenge:i%2===0});});
+  const base=now(),day=86400000;
+  const SESS=[
+   ['sample_s1','Co-founder Matching Evening','Meet potential co-founders by skill and idea stage','Dhaka Startup Circle',1,'20:00','virtual','','cofounder',0],
+   ['sample_s2','Pitch Feedback Circle','Bring a 1-minute pitch, get kind and honest feedback','Sarah Mitchell',2,'21:00','virtual','','startup-validation',0],
+   ['sample_s3','F-commerce Sales Clinic','Page, pricing and live-selling questions answered live','Ayesha Siddiqua',3,'20:30','virtual','','ecommerce',300],
+   ['sample_s4','English Speaking Adda','Relaxed speaking practice for learners of every level','Tania Rahman',4,'19:00','virtual','','english',0],
+   ['sample_s5','Dhaka Founders Breakfast','In-person founder meetup and idea sharing','Dhaka Startup Circle',6,'09:00','physical','Dhanmondi, Dhaka','business',0],
+   ['sample_s6','Small Business Money Basics','Bookkeeping, cash flow and pricing without jargon','Vikram Singh',7,'20:00','virtual','','finance',400]];
+  SESS.forEach(([id,title,topic,mentor,d,time,mode,venue,category,price],i)=>{
+    if(!db.sessions.find(x=>x.id===id))db.sessions.push({id,title,topic,mentor,date:new Date(base+d*day).toISOString().slice(0,10),time,mode,venue,category,price,currency:'BDT',capacity:50,joined:[],bookings:[],status:'scheduled',demo:true,sample:true,image:sampleImg('session',i+4)});});
+  const STORY=[
+   ['sample_st1','From idea card to first co-founder','Imran Chowdhury','A sample story: an agro idea was pitched, feedback sharpened the pricing, and a logistics partner joined for a pilot.'],
+   ['sample_st2','English practice that built confidence','Mehedi Hasan','A sample story: weekly speaking adda turned hesitant English into confident job-interview answers.'],
+   ['sample_st3','A small page that learned to sell live','Ruma Akter','A sample story: product photos, fixed prices and a weekly live slot grew repeat orders for handmade goods.'],
+   ['sample_st4','Validation before building','Arman Hossain','A sample story: twenty customer interviews killed two weak features and saved months of building.']];
+  STORY.forEach(([id,title,name,text],i)=>{if(!db.stories.find(x=>x.id===id))db.stories.push({id,title,name,text,demo:true,sample:true,image:sampleImg('story',i+2),at:now()-i*86400000});});
+  const COURSE=[
+   ['sample_course1','Startup Validation Basics','Dhaka Startup Circle','business',999,10],
+   ['sample_course2','Spoken English Foundation','SkillBridge Institute','english',1499,16],
+   ['sample_course3','F-commerce Selling Start','Ayesha Siddiqua','ecommerce',799,8]];
+  COURSE.forEach(([id,title,providerName,category,price,lessons],i)=>{if(!db.courses.find(x=>x.id===id))db.courses.push({id,title,providerId:'sample_org1',providerName,category,price,currency:'BDT',lessons,status:'published',demo:true,sample:true,image:sampleImg('session',i+11),at:now()});});
+}
+
 const queue = []; // {uid, category, scope, hidden, at}
 function tryMatch(me, category, scope, hidden, avoid) {
   for (let i = 0; i < queue.length; i++) {
@@ -632,8 +711,29 @@ function auth(req) {
 }
 function send(res, code, obj) {
   const body = JSON.stringify(obj);
-  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-  res.end(body);
+  const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
+  if (body.length > 1024 && /gzip/.test(res._acceptEncoding || '')) {
+    headers['Content-Encoding'] = 'gzip'; headers['Vary'] = 'Accept-Encoding';
+    res.writeHead(code, headers); return res.end(zlib.gzipSync(body));
+  }
+  res.writeHead(code, headers); res.end(body);
+}
+const staticCache = new Map();
+function serveStatic(req, res, fp, ct) {
+  const st = fs.statSync(fp);
+  const etag = '"' + st.size + '-' + Math.floor(st.mtimeMs) + '"';
+  const maxAge = ct === 'text/html' ? 60 : ct.startsWith('image/') ? 86400 : 3600;
+  const headers = { 'Content-Type': ct.startsWith('image/') ? ct : ct + '; charset=utf-8',
+    'Cache-Control': 'public, max-age=' + maxAge + ', stale-while-revalidate=600', ETag: etag };
+  if (req.headers['if-none-match'] === etag) { res.writeHead(304, headers); return res.end(); }
+  let entry = staticCache.get(fp);
+  if (!entry || entry.mtimeMs !== st.mtimeMs) { entry = { mtimeMs: st.mtimeMs, buf: fs.readFileSync(fp), gz: null }; staticCache.set(fp, entry); }
+  if ((ct === 'text/html' || ct === 'text/plain' || ct === 'application/xml') && /gzip/.test(req.headers['accept-encoding'] || '')) {
+    if (!entry.gz) entry.gz = zlib.gzipSync(entry.buf, { level: 9 });
+    headers['Content-Encoding'] = 'gzip'; headers['Vary'] = 'Accept-Encoding';
+    res.writeHead(200, headers); return res.end(entry.gz);
+  }
+  res.writeHead(200, headers); res.end(entry.buf);
 }
 function readBody(req) {
   return new Promise(resolve => {
@@ -761,6 +861,7 @@ function dashboardData(me){const has=perm=>me.permissions&&me.permissions.includ
  return out}
 
 const server = http.createServer(async (req, res) => {
+  res._acceptEncoding = req.headers['accept-encoding'] || '';
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   try {
@@ -771,11 +872,9 @@ const server = http.createServer(async (req, res) => {
       if (file && !file.includes('..') && fs.existsSync(fp) && fs.statSync(fp).isFile()) {
         const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.txt': 'text/plain', '.xml': 'application/xml' };
         const ct = types[path.extname(fp)] || 'application/octet-stream';
-        res.writeHead(200, { 'Content-Type': ct.startsWith('image/') ? ct : ct + '; charset=utf-8' });
-        return res.end(fs.readFileSync(fp));
+        return serveStatic(req, res, fp, ct);
       }
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(fs.readFileSync(path.join(__dirname, 'public', 'index.html')));
+      return serveStatic(req, res, path.join(__dirname, 'public', 'index.html'), 'text/html');
     }
 
     const body = req.method === 'POST' ? await readBody(req) : {};
@@ -792,7 +891,7 @@ const server = http.createServer(async (req, res) => {
       if (!visitPath.includes('admin')) {
         const sf = sourceFields(body);
         db.visits.push({ id: id('v'), at: now(), path: visitPath,
-          scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
+          scope: normScope(body.scope),
           ...sf, country:countryFrom(body,req), uid: me && !me.admin ? me.id : '',
           guest: !!(me && me.guest) });
         if(me&&!me.admin&&!me.country)me.country=countryFrom(body,req); if (me && !me.admin && (!me.source || me.source === 'Direct') && sf.source !== 'Direct') Object.assign(me, sf);
@@ -812,10 +911,14 @@ const server = http.createServer(async (req, res) => {
       if (!name || !phone || !email || pw.length < 6) return send(res, 400, { error: 'Name, phone, email and a 6+ character password are required.' });
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(res, 400, { error: 'Invalid email.' });
       if (db.users.find(u => !u.guest && (u.email === email || u.phone === phone))) return send(res, 409, { error: 'Phone or email already registered.' });
-      const u = makeUser({ name, phone, email, scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
-        categories: Array.isArray(body.categories) ? body.categories.slice(0, 50) : [], accountType:body.accountType==='provider'?'provider':'seeker', intent:['learn','teach','both'].includes(body.intent)?body.intent:'learn', district:clean(body.district,60), photo:(db.settings&&db.settings.photoUpload&&typeof body.photo==='string'&&body.photo.startsWith('data:image/')&&body.photo.length<1500000)?body.photo:'',
-        role: clean(body.role, 60), skills: Array.isArray(body.skills) ? body.skills.slice(0, 10).map(s => clean(s, 30)) : [],
-        bio: clean(body.bio, 300), helper: !!body.helper, acceptHidden: body.acceptHidden !== false, gender: cleanGender(body.gender), country:countryFrom(body,req), ...sourceFields(body) });
+      const accountType=['provider','organization'].includes(body.accountType)?body.accountType:'seeker';
+      const orgIn=(body.organization&&typeof body.organization==='object')?body.organization:{};
+      const organization=accountType==='organization'?{name:clean(orgIn.name||body.orgName,100),type:clean(orgIn.type||body.orgType,60)||'Company',website:clean(orgIn.website||body.orgWebsite,200),industry:clean(orgIn.industry||body.orgIndustry,80),size:clean(orgIn.size||body.orgSize,40),about:clean(orgIn.about||body.orgAbout,500)}:null;
+      if(accountType==='organization'&&!organization.name)return send(res,400,{error:'Organization name is required for an organization account.'});
+      const u = makeUser({ name, phone, email, scope: normScope(body.scope),
+        categories: Array.isArray(body.categories) ? body.categories.slice(0, 50) : [], accountType, organization, intent:['learn','teach','both'].includes(body.intent)?body.intent:(accountType==='organization'?'both':'learn'), district:clean(body.district,60), photo:(db.settings&&db.settings.photoUpload&&typeof body.photo==='string'&&body.photo.startsWith('data:image/')&&body.photo.length<1500000)?body.photo:'',
+        role: clean(body.role, 60)||(organization?organization.type:''), skills: Array.isArray(body.skills) ? body.skills.slice(0, 10).map(s => clean(s, 30)) : [],
+        bio: clean(body.bio, 300)||(organization?organization.about.slice(0,300):''), helper: !!body.helper||accountType==='organization', acceptHidden: body.acceptHidden !== false, gender: cleanGender(body.gender), country:countryFrom(body,req), ...sourceFields(body) });
       u.passHash = hash(pw, u.salt); award(u,20);
       const ref=db.users.find(x=>x.referralCode&&x.referralCode===clean(body.referral,20).toUpperCase());
       if(ref&&ref.id!==u.id){u.referredBy=ref.id;award(ref,50);award(u,30);notify(ref,'Referral reward: +50 points','reward')}
@@ -862,7 +965,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { token: t, me: publicUser(u, u), emailVerified: !!u.emailVerified });
     }
     if (p === '/api/guest' && req.method === 'POST') {
-      const u = makeUser({ guest: true, emailVerified: true, name: 'Guest', scope: body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD',
+      const u = makeUser({ guest: true, emailVerified: true, name: 'Guest', scope: normScope(body.scope),
         categories: Array.isArray(body.categories) ? body.categories.slice(0, 5) : [], gender: cleanGender(body.gender), country:countryFrom(body,req), ...sourceFields(body) });
       db.users.push(u); save();
       const t = id('t'); tokens.set(t, u.id);
@@ -876,7 +979,7 @@ const server = http.createServer(async (req, res) => {
       sendTemplatedEmail('passwordReset', u, { link: appBase(req) + '/#/login' }).catch(() => {});
       return send(res, 200, { ok: true });
     }
-    if (p === '/api/me') { if (need()) return; return send(res, 200, { me: { ...publicUser(me, me), email: me.guest ? '' : me.email, emailVerified: me.guest ? true : !!me.emailVerified, favorites: me.favorites, acceptHidden: me.acceptHidden, callOn: me.callOn, gender: me.gender || '', notifications: me.notifications, blocked: me.blocked, accountType:me.accountType,intent:me.intent,photo:me.photo,district:me.district,points:me.points,streak:me.streak,referralCode:me.referralCode,quickQuestions:me.quickQuestions||[] } }); }
+    if (p === '/api/me') { if (need()) return; return send(res, 200, { me: { ...publicUser(me, me), email: me.guest ? '' : me.email, emailVerified: me.guest ? true : !!me.emailVerified, favorites: me.favorites, acceptHidden: me.acceptHidden, callOn: me.callOn, gender: me.gender || '', notifications: me.notifications, blocked: me.blocked, accountType:me.accountType,organization:me.organization||null,intent:me.intent,photo:me.photo,district:me.district,points:me.points,streak:me.streak,referralCode:me.referralCode,quickQuestions:me.quickQuestions||[] } }); }
     if (p === '/api/profile' && req.method === 'POST') {
       if (need()) return;
       if (body.name !== undefined && !me.guest) me.name = clean(body.name, 60) || me.name;
@@ -884,9 +987,10 @@ const server = http.createServer(async (req, res) => {
       me.skills = Array.isArray(body.skills) ? body.skills.slice(0, 10).map(s => clean(s, 30)) : me.skills;
       me.categories = Array.isArray(body.categories) ? body.categories.slice(0, 50) : me.categories;
       me.helper = !!body.helper; me.acceptHidden = body.acceptHidden !== false;
-      me.scope = body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD'; me.callOn = !!body.callOn;
+      me.scope = normScope(body.scope); me.callOn = !!body.callOn;
       if (body.gender !== undefined) me.gender = cleanGender(body.gender);
-      if(body.accountType)me.accountType=body.accountType==='provider'?'provider':'seeker';
+      if(body.accountType)me.accountType=['provider','organization'].includes(body.accountType)?body.accountType:'seeker';
+      if(body.organization&&typeof body.organization==='object')me.organization={name:clean(body.organization.name,100),type:clean(body.organization.type,60),website:clean(body.organization.website,200),industry:clean(body.organization.industry,80),size:clean(body.organization.size,40),about:clean(body.organization.about,500)};
       if(body.intent)me.intent=['learn','teach','both'].includes(body.intent)?body.intent:me.intent;
       if(body.district!==undefined)me.district=clean(body.district,60);
       if(body.photo!==undefined&&db.settings.photoUpload)me.photo=(typeof body.photo==='string'&&body.photo.startsWith('data:image/')&&body.photo.length<1500000)?body.photo:'';
@@ -897,20 +1001,36 @@ const server = http.createServer(async (req, res) => {
       if (need()) return;
       if (body.acceptHidden !== undefined) me.acceptHidden = !!body.acceptHidden;
       if (body.callOn !== undefined) me.callOn = !!body.callOn;
-      if (body.scope !== undefined) me.scope = body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD';
+      if (body.scope !== undefined) me.scope = normScope(body.scope);
       save(); return send(res, 200, { me: { ...publicUser(me, me), favorites: me.favorites } });
     }
     if (p === '/api/notify-when' && req.method === 'POST') {
       if (needVerified()) return;
-      const category = clean(body.category, 40) || 'business', scope = body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD';
+      const category = clean(body.category, 40) || 'business', scope = normScope(body.scope);
       if (!db.waitlist.find(w => w.uid === me.id && w.category === category && w.scope === scope))
         db.waitlist.push({ uid: me.id, category, scope, at: now() });
       save(); return send(res, 200, { ok: true, message: 'We will notify you here when someone joins this category.' });
     }
+    if (p === '/api/countries') return send(res,200,{countries:COUNTRIES,scopes:['BD','GLOBAL',...COUNTRIES.filter(c=>c!=='Bangladesh')]});
+    if (p === '/api/search') {
+      const q=(url.searchParams.get('q')||'').trim().toLowerCase(), scope=url.searchParams.get('scope')||'GLOBAL';
+      const hit=(...vals)=>!q||vals.join(' ').toLowerCase().includes(q);
+      const people=db.users.filter(u=>!u.banned&&!u.guest&&scopeMatch(u,scope)&&hit(u.name,u.role,u.bio,(u.skills||[]).join(' '),u.district,u.country,u.accountType,u.organization?u.organization.name+' '+u.organization.type+' '+u.organization.industry:'',(u.categories||[]).map(categoryName).join(' ')))
+        .sort((a,b)=>(online(b)-online(a))||((b.points||0)-(a.points||0))).slice(0,30).map(u=>publicUser(u,me&&!me.admin?me:null));
+      const categories=db.categories.filter(c=>!c.hidden&&hit(c.name,c.group,c.description)).slice(0,30);
+      const products=db.products.filter(x=>x.status==='approved'&&hit(x.title,x.detail,x.category,x.type,x.sku)).slice(0,30).map(publicProduct);
+      const pitches=db.pitches.filter(x=>x.public&&hit(x.title,x.problem,x.solution,x.market,x.need,x.subcategory)).slice(0,20).map(x=>({...x,owner:x.anonymous?{name:'Anonymous'}:publicUser(byId(x.uid),null)}));
+      const sessions=db.sessions.filter(x=>hit(x.title,x.topic,x.mentor,x.category,x.venue)).slice(0,20);
+      const stories=db.stories.filter(x=>hit(x.title,x.name,x.text)).slice(0,20);
+      const courses=db.courses.filter(x=>x.status==='published'&&hit(x.title,x.providerName,x.category)).slice(0,20);
+      const articles=db.articles.filter(x=>x.status==='published'&&hit(x.title,x.body,x.category,x.author)).slice(0,20);
+      return send(res,200,{q,scope:normScope(scope),people,categories,products,pitches,sessions,stories,courses,articles,
+        total:people.length+categories.length+products.length+pitches.length+sessions.length+stories.length+courses.length+articles.length});
+    }
     if (p === '/api/people') {
       const cat = url.searchParams.get('category') || '', scope = url.searchParams.get('scope') || '';
-      const type=url.searchParams.get('type')||'', district=(url.searchParams.get('district')||'').toLowerCase(), skill=(url.searchParams.get('skill')||'').toLowerCase();
-      let list = db.users.filter(u => !u.banned && !u.guest && (!cat || u.categories.includes(cat)) && (!scope || u.scope === scope) && (!type||u.accountType===type) && (!district||(u.district||'').toLowerCase().includes(district)) && (!skill||(u.skills||[]).join(' ').toLowerCase().includes(skill)));
+      const type=url.searchParams.get('type')||'', district=(url.searchParams.get('district')||'').toLowerCase(), skill=(url.searchParams.get('skill')||'').toLowerCase(), country=url.searchParams.get('country')||'';
+      let list = db.users.filter(u => !u.banned && !u.guest && (!cat || u.categories.includes(cat)) && (!scope || scopeMatch(u,scope)) && (!country||u.country===country) && (!type||u.accountType===type) && (!district||(u.district||'').toLowerCase().includes(district)) && (!skill||(u.skills||[]).join(' ').toLowerCase().includes(skill)));
       list.sort((a, b) => (online(b) - online(a)) || (b.helper - a.helper));
       return send(res, 200, { people: list.slice(0, 100).map(u => publicUser(u, me && !me.admin ? me : null)) });
     }
@@ -922,7 +1042,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/talk-now' && req.method === 'POST') {
       if (needVerified()) return;
-      const category = clean(body.category, 40) || 'business', scope = body.scope === 'GLOBAL' ? 'GLOBAL' : 'BD';
+      const category = clean(body.category, 40) || 'business', scope = normScope(body.scope);
       const existing = db.chats.find(c => c.active && (c.a === me.id || c.b === me.id) && c.category === category);
       if (existing) return send(res, 200, { chat: chatView(existing, me) });
       // notify waitlisted users that someone is looking in this category/scope
@@ -1123,7 +1243,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/settings') return send(res,200,{settings:db.settings});
     if (p === '/api/discover') {
       const realActivity=db.chats.slice(-10).reverse().map(c=>({text:'A live talk in '+categoryName(c.category),at:c.createdAt,demo:false}));
-      const demoActivity=[{text:'Demo: A founder pitched in Business',at:now()-3600000,demo:true},{text:'Demo: A mentor joined Mentor Office Hour',at:now()-7200000,demo:true}];
+      const demoActivity=[{text:'A founder pitched in Business',at:now()-3600000,demo:true,sample:true},{text:'A mentor joined Mentor Office Hour',at:now()-7200000,demo:true,sample:true},{text:'A co-founder match started in Dhaka',at:now()-10800000,demo:true,sample:true},{text:'An education helper joined English Speaking',at:now()-14400000,demo:true,sample:true}];
       const leaderboard=db.users.filter(u=>!u.guest).sort((a,b)=>(b.points||0)-(a.points||0)).slice(0,10).map(u=>publicUser(u,me&&!me.admin?me:null));
       const best=db.pitches.filter(x=>x.public).sort((a,b)=>(b.votes||0)-(a.votes||0))[0]||null;
       return send(res,200,{activity:[...realActivity,...demoActivity].slice(0,12),trending:topTopics(8),bestPitch:best?{...best,owner:best.anonymous?{name:'Anonymous'}:publicUser(byId(best.uid),null)}:null,
@@ -1169,7 +1289,7 @@ if (p === '/api/products') return send(res,200,{products:db.products.filter(x=>x
     if (p === '/api/my-category-requests'){if(needRegistered())return;return send(res,200,{requests:db.categoryRequests.filter(x=>x.uid===me.id).reverse()})}
     if (p === '/api/next' && req.method==='POST'){if(needVerified())return;const c=db.chats.find(x=>x.id===body.chatId&&(x.a===me.id||x.b===me.id));let avoid='';
       if(c){avoid=c.a===me.id?c.b:c.a;c.active=false;c.endedAt=now();notify(byId(avoid),'Your partner moved to Next. You are searching again.','match')}
-      const category=clean(body.category,40)||(c?c.category:'business'),scope=body.scope==='GLOBAL'?'GLOBAL':'BD';
+      const category=clean(body.category,40)||(c?c.category:'business'),scope=normScope(body.scope);
       const n=tryMatch(me,category,scope,!!body.hidden,avoid);save();
       return send(res,200,n?{chat:chatView(n,me)}:{waiting:true,avoid})}
     if (p === '/api/typing' && req.method==='POST'){if(needRegistered())return;const c=db.chats.find(x=>x.id===body.chatId&&(x.a===me.id||x.b===me.id));if(c)c.typing={uid:me.id,at:now()};return send(res,200,{ok:true})}
@@ -1415,7 +1535,7 @@ if (p === '/api/products') return send(res,200,{products:db.products.filter(x=>x
           (online(b) - online(a)) || ((b.createdAt || 0) - (a.createdAt || 0)));
         if (type === 'registered') list = list.filter(u => !u.guest);
         if (type === 'guest') list = list.filter(u => u.guest);
-        if(['seeker','provider','both','company'].includes(type))list=list.filter(u=>type==='both'?u.intent==='both':u.accountType===type);
+        if(['seeker','provider','organization','both','company'].includes(type))list=list.filter(u=>type==='both'?u.intent==='both':u.accountType===(type==='company'?'organization':type));
         if(type==='suspended')list=list.filter(u=>u.suspended||u.banned);
         if(type==='archived')list=list.filter(u=>u.archived);
         const catF=url.searchParams.get('category')||'',genderF=url.searchParams.get('gender')||'',countryF=url.searchParams.get('country')||'',sourceF=url.searchParams.get('source')||'';
