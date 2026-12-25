@@ -839,17 +839,32 @@ body:not(.adminmode) .dropdown.mega{z-index:120}
  body:not(.adminmode) .icondrop,body:not(.adminmode) #worlddrop{position:fixed;left:12px;right:12px;top:auto;width:auto;min-width:0;max-width:none}
  body:not(.adminmode) .dropdown:not(.mega){width:100%;min-width:0;max-width:none;max-height:none;overflow:visible}
 }
+/* Competitor-gap structure (25 Dec): mega-menus, faceted search, trust strip, 5-col footer */
+.dropdown.mega.slim{width:min(760px,94vw)}
+.megagrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.megagrid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.dropdown.mega.slim{width:100%}}
+body:not(.adminmode) .hsearch select{flex:none;max-width:104px;border:0!important;background:transparent!important;color:#CDBCE8;font-size:13px;font-weight:600;padding:6px 2px;cursor:pointer}
+body:not(.adminmode) .hsearch select option{background:#1E1233;color:#F5EFFC}
+body:not(.adminmode) .hsearch .askai{width:auto;height:38px;border-radius:999px;padding:0 14px;font-weight:700;font-size:13px;background:#2A1A47;border:1px solid #5B2EA6;box-shadow:none;color:#EDE4FB;white-space:nowrap}
+body:not(.adminmode) .hsearch .askai:hover{background:#3B2763;transform:none}
+@media(max-width:760px){body:not(.adminmode) .hsearch select{display:none}body:not(.adminmode) .hsearch .askai{padding:0 10px}}
+.truststrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
+.truststrip .card{padding:16px 18px}
+.truststrip b{display:block;margin-bottom:4px}
+body:not(.adminmode) .footgrid{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}
+@media(max-width:900px){body:not(.adminmode) .footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){body:not(.adminmode) .footgrid{grid-template-columns:1fr}}
 </style></head><body>
 <script>(function(){var h=(location.hash||'').replace(/^#\//,'').split('?')[0];document.documentElement.dataset.route=h||'home';if(h==='admin')document.body.classList.add('adminmode')})();</script>
 <header>
   <div class="htop">
     <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
-    <form class="hsearch" role="search" onsubmit="return doSearch(event)"><input id="hsearchq" type="search" placeholder="Search people, categories, products…" aria-label="Search people, categories and products"><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></form>
+    <form class="hsearch" role="search" onsubmit="return doSearch(event)"><select id="hsearchmode" aria-label="Search in"><option value="">All</option><option value="people">People</option><option value="services">Services</option><option value="courses">Courses</option><option value="products">Products</option><option value="events">Events</option></select><input id="hsearchq" type="search" placeholder="Search people, categories, products…" aria-label="Search people, categories and products"><button type="button" class="askai" onclick="askAISearch()" title="Ask the AI Consultant">✦ Ask AI</button><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></form>
     <div class="hicons">
-      <div class="iconwrap" id="worldwrap"><button class="iconbtn" type="button" aria-label="Choose country" title="Bangladesh / Global / other countries" onclick="toggleDrop(this.parentElement)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span class="worldbadge" id="worldbadge" aria-hidden="true">🇧🇩</span></button>
+      <div class="iconwrap" id="worldwrap"><button class="iconbtn" type="button" aria-label="Choose country" title="🌐" onclick="toggleDrop(this.parentElement)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span class="worldbadge" id="worldbadge" aria-hidden="true">🇧🇩</span></button>
         <div class="icondrop" id="worlddrop"></div></div>
-      <a href="#/chats" title="My Chats" aria-label="My Chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></a>
-      <a href="#/notifications" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span id="ncount"></span></a>
+      <a href="#/chats" onclick="return guardGuest(event,'My Chats')" title="My Chats" aria-label="My Chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></a>
+      <a href="#/notifications" onclick="return guardGuest(event,'Notifications')" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span id="ncount"></span></a>
       <div class="iconwrap" id="authwrap"><button class="iconbtn" type="button" aria-label="Login or register" title="Login / Register" onclick="toggleDrop(this.parentElement)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></button>
         <div class="icondrop" id="authdrop"></div></div>
     </div>
@@ -858,17 +873,17 @@ body:not(.adminmode) .dropdown.mega{z-index:120}
   <div class="hmenu"><nav id="mainnav">
     <a href="#/" data-nav="home">Home</a>
     <div class="navitem"><button class="navbtn" onclick="toggleDrop(this.parentElement)">Business ▾</button>
-      <div class="dropdown" id="bizmenu"></div></div>
+      <div class="dropdown mega slim" id="bizmenu"></div></div>
     <div class="navitem"><button class="navbtn" onclick="toggleDrop(this.parentElement)">Education ▾</button>
-      <div class="dropdown" id="edumenu"></div></div>
+      <div class="dropdown mega slim" id="edumenu"></div></div>
     <div class="navitem"><button class="navbtn" onclick="toggleDrop(this.parentElement)">Services ▾</button>
-      <div class="dropdown" id="servmenu"></div></div>
+      <div class="dropdown mega slim" id="servmenu"></div></div>
     <div class="navitem"><button class="navbtn" onclick="toggleDrop(this.parentElement)">Categories ▾</button>
       <div class="dropdown mega" id="catmenu"></div></div>
     <div class="navitem"><button class="navbtn" onclick="toggleDrop(this.parentElement)">People ▾</button>
-      <div class="dropdown"><a href="#/people">All People</a><a href="#/people?type=seeker">Seekers</a><a href="#/people?type=provider">Providers</a><a href="#/people?type=organization">Organizations</a><a href="#/district">District-wise Meet</a><a href="#/cofounder">Co-founder Matching</a><a href="#/skill-exchange">Skill Exchange</a><a href="#/leaderboard">Top Contributors</a></div></div>
+      <div class="dropdown mega slim"><div class="megagrid c3"><div class="megacol"><h5>Find people</h5><a href="#/people">All People</a><a href="#/people?type=seeker">Seekers</a><a href="#/district">District-wise Meet</a><a href="#/live">Talk Now — quick match</a></div><div class="megacol"><h5>Find experts</h5><a href="#/people?type=provider">Providers / Experts</a><a href="#/category/mentorship">Mentorship</a><a href="#/category/consultancy">Consultancy</a><a href="#/skill-exchange">Skill Exchange</a></div><div class="megacol"><h5>Organizations &amp; events</h5><a href="#/people?type=organization">Organizations</a><a href="#/sessions">Sessions &amp; Events</a><a href="#/cofounder">Co-founder Matching</a><a href="#/leaderboard">Top Contributors</a></div></div></div></div>
     <div class="navitem"><button class="navbtn" onclick="toggleDrop(this.parentElement)">Discover ▾</button>
-      <div class="dropdown"><a href="#/discover">Discover</a><a href="#/live">Live Chat</a><a href="#/pitches">Pitch Cards</a><a href="#/sessions">Sessions & Events</a><a href="#/marketplace">Marketplace</a><a href="#/courses">Courses</a><a href="#/articles">Articles</a><a href="#/stories">Success Stories</a><a href="#/collaborate">Company Collaboration</a></div></div>
+      <div class="dropdown mega slim"><div class="megagrid c3"><div class="megacol"><h5>Meet &amp; talk</h5><a href="#/discover">Discover</a><a href="#/live">Live Chat</a><a href="#/live-activity">Live Activity</a><a href="#/people">People near your purpose</a></div><div class="megacol"><h5>Events &amp; ideas</h5><a href="#/sessions">Sessions &amp; Events</a><a href="#/pitches">Pitch Cards</a><a href="#/battles">Idea Battle</a><a href="#/district">District-wise Meet</a></div><div class="megacol"><h5>Learn &amp; buy</h5><a href="#/courses">Courses</a><a href="#/articles">Articles</a><a href="#/marketplace">Marketplace</a><a href="#/stories">Success Stories</a><a href="#/collaborate">Company Collaboration</a></div></div></div></div>
     <a href="#/marketplace">Marketplace</a>
     <a href="#/ai">AI Consultant</a>
   </nav></div>
@@ -876,7 +891,7 @@ body:not(.adminmode) .dropdown.mega{z-index:120}
 <div id="verifybar"></div><main id="app"><div id="statichome">
 <section class="hero2"><div>
 <div class="row" style="gap:12px"><span class="pill">✓ Free first • Purpose-driven conversations</span>
-<div class="heroscopes"><button class="on" onclick="setScope('BD')">Bangladesh</button><button onclick="setScope('GLOBAL')">Global</button></div></div>
+<div class="heroscopes"><button class="on" onclick="setScope('BD')" aria-label="Bangladesh" title="Bangladesh">🇧🇩</button><button onclick="setScope('GLOBAL')" aria-label="Global" title="Global">🌐</button></div></div>
 <h1>Meet people by purpose</h1>
 <p>Built for founders, builders, and curious minds. Validate your startup idea, find a co-founder, get honest product feedback, or talk through what matters—free first, open or hidden mode.</p>
 <div class="heroctas"><a href="#/live"><button class="btn alt">⚡ Talk Now — Free</button></a>
@@ -911,17 +926,10 @@ body:not(.adminmode) .dropdown.mega{z-index:120}
 <div><a class="flogo" href="#/"><img src="/logo.png" alt="Meet the People"></a>
 <p>Meet the right people for your purpose — business, startup and product ideas first, plus education, consultancy, adda and more. Public identity by default, hidden mode when you need it.</p>
 <div class="soc"><a href="#" title="Facebook" aria-label="Facebook">f</a><a href="#" title="YouTube" aria-label="YouTube">▶</a><a href="#" title="TikTok" aria-label="TikTok">♪</a><a href="#" title="X" aria-label="X">𝕏</a><a href="#" title="Instagram" aria-label="Instagram">◎</a></div></div>
-<div><h4>About</h4><div class="flinks">
-<a href="#/about">About Us</a>
-<a href="#/company">About Company</a>
-<a href="#/our-people">Our People</a>
-<a href="#/faq">FAQ</a>
-<a href="#/safety">Safety Guide</a>
-<a href="#/success-stories">Success Stories</a><a href="#/live-activity">Live Activity</a><a href="#/pitch">Idea / Pitch</a><a href="#/business-focus">Business Focus</a><a href="#/education-info">Education</a><a href="#/membership">Membership</a><a href="#/talk-info">How Talking Works</a>
-<a href="#/how">How It Works</a>
-<a href="#/contact">Contact</a></div></div>
-<div><h4>Our Stories</h4><div class="flinks"><a href="#/stories">Success Stories</a><a href="#/live-activity">Live Activity</a><a href="#/leaderboard">Top Contributors</a><a href="#/battles">Idea Battle</a><a href="#/sessions">Sessions & Events</a></div></div>
-<div><h4>Useful Links</h4><div class="flinks"><a href="#/categories">All Categories</a><a href="#/live">Live Chat</a><a href="#/people">People</a><a href="#/pitches">Pitch Cards</a><a href="#/request-category">Request a Category</a><a href="#/invite">Invite Friends</a><a href="#/collaborate">Company Collaboration</a></div></div>
+<div><h4>Discover</h4><div class="flinks"><a href="#/people">People</a><a href="#/categories">All Categories</a><a href="#/live">Live Chat</a><a href="#/pitches">Pitch Cards</a><a href="#/sessions">Sessions &amp; Events</a><a href="#/marketplace">Marketplace</a><a href="#/courses">Courses</a><a href="#/live-activity">Live Activity</a></div></div>
+<div><h4>For Providers</h4><div class="flinks"><a href="#/register?type=provider">Become a Provider</a><a href="#/register?type=organization">Create Organization</a><a href="#/collaborate">Company Collaboration</a><a href="#/membership">Membership</a><a href="#/business-focus">Business Focus</a><a href="#/education-info">Education</a><a href="#/request-category">Request a Category</a><a href="#/invite">Invite Friends</a></div></div>
+<div><h4>Company</h4><div class="flinks"><a href="#/about">About Us</a><a href="#/company">About Company</a><a href="#/our-people">Our People</a><a href="#/success-stories">Success Stories</a><a href="#/stories">Our Stories</a><a href="#/leaderboard">Top Contributors</a><a href="#/battles">Idea Battle</a><a href="#/pitch">Idea / Pitch</a></div></div>
+<div><h4>Support &amp; Legal</h4><div class="flinks"><a href="#/faq">FAQ</a><a href="#/safety">Safety Guide</a><a href="#/how">How It Works</a><a href="#/talk-info">How Talking Works</a><a href="#/contact">Contact</a><a href="#/terms">Terms</a><a href="#/privacy">Privacy</a></div></div>
 </div>
 <div class="copyrightbar"><div class="inner"><span>© <b>Meet the People</b> <span id="autoyear"></span> · All rights reserved · Created by <b>Meet the People Studio</b></span><span><a href="#/terms" style="color:#a98fd0">Terms</a> · <a href="#/privacy" style="color:#a98fd0">Privacy</a> · 18+ · Free to start</span></div></div>
 <script>document.getElementById('autoyear').textContent=new Date().getFullYear();</script></footer>
@@ -943,22 +951,34 @@ async function api(path,body,method){
 const COUNTRIES=['Bangladesh','India','Pakistan','Nepal','Sri Lanka','UAE','Saudi Arabia','Qatar','Kuwait','Oman','Malaysia','Singapore','Indonesia','Thailand','China','Japan','South Korea','United Kingdom','USA','Canada','Australia','Germany','France','Italy','Spain','Netherlands','Sweden','Turkey','Egypt','South Africa','Brazil','Other'];
 function scopeLabel(){return scope==='BD'?'🇧🇩 Bangladesh':scope==='GLOBAL'?'🌍 Global':'🌍 '+scope}
 function setScope(s){scope=s;localStorage.setItem('mtp_scope',s);paintScope();const w=$('#worldwrap');if(w)w.classList.remove('open');route()}
-function doSearch(e){e.preventDefault();const q=$('#hsearchq').value.trim();location.hash='#/search?q='+encodeURIComponent(q);if(location.hash==='#/search?q='+encodeURIComponent(q))route();return false}
+function doSearch(e){e.preventDefault();const q=$('#hsearchq').value.trim(),m=($('#hsearchmode')||{}).value||'';const target='#/search?q='+encodeURIComponent(q)+(m?'&mode='+m:'');if(location.hash===target)route();else location.hash=target;return false}
+function askAISearch(){const q=$('#hsearchq').value.trim();location.hash='#/ai'+(q?'?q='+encodeURIComponent(q):'')}
+function guardGuest(e,label){if(me&&!me.guest)return true;e.preventDefault();showModal(`<h3>${label}</h3><p>Chat and notifications need a free account, so conversations stay private and safe. Guests can browse people, categories, courses and the marketplace without an account.</p><p><a href="#/login"><button class="btn" onclick="closeModal()">Login</button></a> <a href="#/register"><button class="btn ghost" onclick="closeModal()">Create free account</button></a></p>`);return false}
 const MENU_SHORT={business:'Business / Startup','startup-validation':'Idea Validation',cofounder:'Co-founder','product-feedback':'Product Feedback','business-planning':'Business Planning',marketing:'Marketing & Sales',funding:'Funding / Investor',freelancing:'Freelancer / Agency',ecommerce:'E-commerce','import-export':'Import / Export','local-business':'Local Business','job-career':'Job / Career',education:'Education',admission:'Admission',bcs:'BCS / Govt Job',english:'English Speaking',coding:'Coding / IT','study-abroad':'Study Abroad',thesis:'Thesis / Research',health:'Health',mind:'Mental Support',fitness:'Fitness',nutrition:'Nutrition',grief:'Grief / Loss',friends:'Friends',adda:'Lonely / Adda',family:'Marriage / Family',parenting:'Parenting','women-only':'Women Only',probashi:'Probashi Life',music:'Music',film:'Film / Drama',books:'Books',cricket:'Sports / Cricket',travel:'Travel',gaming:'Gaming',cooking:'Cooking',consultancy:'Consultancy',mentorship:'Mentorship',legal:'Legal Help',finance:'Finance / Tax',visa:'Visa / Immigration',flatmate:'House Rent / Flatmate'};
 function menuLabel(c){return MENU_SHORT[c.id]||String(c.name||'').split('/')[0].trim()}
 function menuLink(c){return `<a href="#/category/${c.id}" title="${esc(c.name)}">${esc(menuLabel(c))}</a>`}
 function paintCatMenu(){if(!cats.length)return;const groups={};cats.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c)});
- const fill=(id,group,extra)=>{const el=$(id);if(el)el.innerHTML=(groups[group]||[]).map(menuLink).join('')+(extra||'')};
- fill('#bizmenu','Work & Business','<a href="#/pitches">Pitch Cards</a><a href="#/marketplace">Marketplace</a>');
- fill('#edumenu','Education','<a href="#/courses">Courses</a>');
- fill('#servmenu','Services','<a href="#/collaborate">Company Collaboration</a>');
+ const mega=cols=>'<div class="megagrid c3">'+cols.map(([h,links])=>`<div class="megacol"><h5>${h}</h5>${links}</div>`).join('')+'</div>';
+ const catLinks=(g,a,b)=>(groups[g]||[]).slice(a,b).map(menuLink).join('');
+ const biz=$('#bizmenu');if(biz)biz.innerHTML=mega([
+  ['Start &amp; pitch','<a href="#/business">Business Hub</a><a href="#/pitches">Pitch Cards</a><a href="#/pitch-new">Pitch your idea</a><a href="#/cofounder">Co-founder Matching</a><a href="#/battles">Idea Battle</a>'],
+  ['Business categories',catLinks('Work & Business',0,6)],
+  ['Grow',catLinks('Work & Business',6,12)+'<a href="#/marketplace">Marketplace</a><a href="#/sessions">Sessions &amp; Events</a><a href="#/collaborate">Company Collaboration</a>']]);
+ const edu=$('#edumenu');if(edu)edu.innerHTML=mega([
+  ['Learn','<a href="#/courses">Courses</a><a href="#/sessions">Sessions &amp; Events</a><a href="#/articles">Articles</a><a href="#/education-info">About Education</a>'],
+  ['Education categories',catLinks('Education',0,4)],
+  ['Teach &amp; help',catLinks('Education',4,7)+'<a href="#/skill-exchange">Skill Exchange</a><a href="#/category/mentorship">Mentorship</a><a href="#/register?type=provider">Teach / Become a Provider</a>']]);
+ const serv=$('#servmenu');if(serv)serv.innerHTML=mega([
+  ['Popular services',catLinks('Services',0,3)+'<a href="#/marketplace?cat=service">All Services</a>'],
+  ['More services',catLinks('Services',3,6)+'<a href="#/sessions">Book a Session</a>'],
+  ['Offer your service','<a href="#/register?type=provider">Become a Provider</a><a href="#/register?type=organization">Create Organization</a><a href="#/marketplace">Sell on Marketplace</a><a href="#/collaborate">Company Collaboration</a>']]);
  const el=$('#catmenu');if(!el)return;
  const flat=[];Object.entries(groups).forEach(([g,list])=>list.forEach(c=>flat.push({g,c})));
  const cols=[[],[],[],[]],per=Math.ceil(flat.length/4);
  flat.forEach((x,i)=>cols[Math.min(3,Math.floor(i/per))].push(x));
  el.innerHTML='<div class="megagrid">'+cols.map(col=>{let last='',h='';col.forEach(({g,c})=>{if(g!==last){h+=`<h5>${esc(g)}</h5>`;last=g}h+=menuLink(c)});return `<div class="megacol">${h}</div>`}).join('')+'</div>'
  +'<div class="megafoot"><a href="#/categories">All categories →</a><a href="#/request-category">Request a category</a></div>'}
-function paintScope(){const b=$('#worldbadge');if(b)b.textContent=scope==='BD'?'🇧🇩':scope==='GLOBAL'?'🌐':({Bangladesh:'🇧🇩',India:'🇮🇳',Pakistan:'🇵🇰',Nepal:'🇳🇵','Sri Lanka':'🇱🇰',UAE:'🇦🇪','Saudi Arabia':'🇸🇦',Qatar:'🇶🇦',Kuwait:'🇰🇼',Oman:'🇴🇲',Malaysia:'🇲🇾',Singapore:'🇸🇬',Indonesia:'🇮🇩',Thailand:'🇹🇭',China:'🇨🇳',Japan:'🇯🇵','South Korea':'🇰🇷','United Kingdom':'🇬🇧',USA:'🇺🇸',Canada:'🇨🇦',Australia:'🇦🇺',Germany:'🇩🇪',France:'🇫🇷',Italy:'🇮🇹',Spain:'🇪🇸',Netherlands:'🇳🇱',Sweden:'🇸🇪',Turkey:'🇹🇷',Egypt:'🇪🇬','South Africa':'🇿🇦',Brazil:'🇧🇷'}[scope]||'🌐');const wb=$('#worldwrap button');if(wb)wb.title='Country: '+(scope==='BD'?'Bangladesh':scope==='GLOBAL'?'Global':scope);
+function paintScope(){const b=$('#worldbadge');if(b)b.textContent=scope==='BD'?'🇧🇩':scope==='GLOBAL'?'🌐':({Bangladesh:'🇧🇩',India:'🇮🇳',Pakistan:'🇵🇰',Nepal:'🇳🇵','Sri Lanka':'🇱🇰',UAE:'🇦🇪','Saudi Arabia':'🇸🇦',Qatar:'🇶🇦',Kuwait:'🇰🇼',Oman:'🇴🇲',Malaysia:'🇲🇾',Singapore:'🇸🇬',Indonesia:'🇮🇩',Thailand:'🇹🇭',China:'🇨🇳',Japan:'🇯🇵','South Korea':'🇰🇷','United Kingdom':'🇬🇧',USA:'🇺🇸',Canada:'🇨🇦',Australia:'🇦🇺',Germany:'🇩🇪',France:'🇫🇷',Italy:'🇮🇹',Spain:'🇪🇸',Netherlands:'🇳🇱',Sweden:'🇸🇪',Turkey:'🇹🇷',Egypt:'🇪🇬','South Africa':'🇿🇦',Brazil:'🇧🇷'}[scope]||'🌐');const wb=$('#worldwrap button');if(wb)wb.title=b?b.textContent:'🌐';
  const d=$('#worlddrop');if(!d)return;
  d.innerHTML='<h5>Choose country</h5>'
  +`<button class="${scope==='BD'?'on':''}" onclick="setScope('BD')"><span>🇧🇩 Bangladesh</span>${scope==='BD'?'<span>✓</span>':''}</button>`
@@ -1074,7 +1094,7 @@ ${purposeCard('consultancy','Focused 1-on-1 advice on legal setup, accounting, b
 </div>`}
 function heroSection(){const total=cats.reduce((a,c)=>a+(c.online||0),0);return `<section class="hero2"><div>
 <div class="row" style="gap:12px"><span class="pill">✓ Free first • Purpose-driven conversations</span>
-<div class="heroscopes"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')">Bangladesh</button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')">Global</button></div></div>
+<div class="heroscopes"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')" aria-label="Bangladesh" title="Bangladesh">🇧🇩</button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')" aria-label="Global" title="Global">🌐</button></div></div>
 <h1>Meet people by purpose</h1>
 <p>Built for founders, builders, and curious minds. Validate your startup idea, find a co-founder, get honest product feedback, or talk through what matters—free first, open or hidden mode.</p>
 <div class="heroctas"><button class="btn alt" onclick="location.hash='#/talk';talkNow('business')">⚡ Talk Now — Free</button>
@@ -1133,10 +1153,11 @@ async function route(keep){
   document.documentElement.dataset.route=h||'home';
   if(h==='admin'&&!adminToken){adminPage();return}
   if(h==='admin'&&adminToken&&!adminData&&document.querySelector('#statichome'))app.innerHTML='<div class="adminlogin"><div class="box"><img src="/logo.png" alt="Meet the People"><h2>Meet the People Dashboard</h2><p class="mut">Loading your dashboard…</p></div></div>';
-  if(h!==''&&h!=='home'&&h!=='admin'&&document.querySelector('#statichome')){
+  if(h!==''&&h!=='home'&&h!=='admin'&&(window._navLoading||document.querySelector('#statichome'))){
     const titles={people:'People',categories:'Categories',business:'Business, Startup & Product Ideas',marketplace:'Marketplace',discover:'Discover',login:'Login',register:'Create Account',chats:'My Chats',notifications:'Notifications',search:'Search',pitches:'Pitch Cards',sessions:'Sessions & Events',courses:'Courses',articles:'Articles',stories:'Success Stories',collaborate:'Company Collaboration',ai:'AI Consultant',live:'Live Chat',profile:'My Profile',account:'My Account',settings:'Settings'};
-    app.innerHTML='<h2>'+esc(titles[parts[0]]||'Meet the People')+'</h2><p class="mut">Loading…</p>';
+    app.innerHTML='<h2>'+esc(titles[parts[0]]||'Meet the People')+'</h2><p class="mut">Loading…</p>';window.scrollTo(0,0);
   }
+  window._navLoading=false;
   try{
   if(h===''||h==='home'){
     const rest=cats.filter(c=>!c.focus).slice(0,9);
@@ -1154,10 +1175,12 @@ async function route(keep){
     loadDiscover('#homefeed'); loadHomeExtra();
   }
   else if(h==='search'){
-    const q=new URLSearchParams(location.hash.split('?')[1]||'').get('q')||'';
-    const j=await api('/api/search?q='+encodeURIComponent(q)+'&scope='+encodeURIComponent(scope));
+    const sp=new URLSearchParams(location.hash.split('?')[1]||'');const q=sp.get('q')||'',mode=sp.get('mode')||'';
+    const j=await api('/api/search?q='+encodeURIComponent(q)+'&scope='+encodeURIComponent(scope)+(mode?'&mode='+mode:''));
+    const modes=[['','All'],['people','People'],['services','Services'],['courses','Courses'],['products','Products'],['events','Events']];
+    const modeChips='<div class="topcats">'+modes.map(m=>`<button class="topcat ${mode===m[0]?'on':''}" onclick="location.hash='#/search?q=${encodeURIComponent(q)}${m[0]?'&mode='+m[0]:''}'">${m[1]}</button>`).join('')+`<button class="topcat" onclick="location.hash='#/ai${q?'?q='+encodeURIComponent(q):''}'">✦ Ask AI</button></div>`;
     const sec=(title,html)=>html?`<h3>${title}</h3>${html}`:'';
-    app.innerHTML=`<h2>🔍 Search${q?' — “'+esc(q)+'”':''}</h2><p class="mut">${j.total} result(s) · ${scopeLabel()}</p>`
+    app.innerHTML=`<h2>🔍 Search${q?' — “'+esc(q)+'”':''}</h2><p class="mut">${j.total} result(s) · ${scopeLabel()}</p>`+modeChips
     +sec('People & Organizations',j.people.length?`<div class="grid">${j.people.map(personCard).join('')}</div>`:'')
     +sec('Categories',j.categories.length?`<div class="grid">${j.categories.map(c=>catCard(c)).join('')}</div>`:'')
     +sec('Marketplace',j.products.length?`<div class="grid">${j.products.map(productCard).join('')}</div>`:'')
@@ -1355,7 +1378,9 @@ async function route(keep){
     app.innerHTML=copyPage('membership')+`<h2>👑 Member Account</h2><p class="mut">Free now, Premium when you want priority matching and paid-session benefits. ${mine?'Your plan: <b>'+esc(mine.membership.plan)+'</b>'+(mine.membership.expiresAt?' until '+new Date(mine.membership.expiresAt).toLocaleDateString():''):''}</p><div class="grid">${j.plans.map(p=>`<div class="card"><h3>${esc(p.name)}</h3><p><b>${p.price?p.price+' '+p.currency:'Free'}</b>${p.days?' / '+p.days+' days':''}</p><p>${esc(p.features)}</p><button class="btn sm" onclick="buyMembership('${p.id}',${p.price})">${p.price?'Buy membership':'Stay free'}</button></div>`).join('')}</div>
     ${mine&&mine.payments.length?'<h3>My payments</h3>'+mine.payments.map(p=>`<div class="card">${esc(p.title)} · ${p.amount} ${esc(p.currency)} · <b>${esc(p.status)}</b></div>`).join(''):''}`;}
   else if(h==='marketplace'||h==='store'){const j=await api('/api/products');const mq=new URLSearchParams(location.hash.split('?')[1]||'');const mcat=mq.get('cat')||'';const mprods=mcat?j.products.filter(x=>x.category===mcat||(mcat==='wholesale'&&x.saleMode!=='retail')||(mcat==='service'&&x.type==='service')||(mcat==='product'&&x.type==='product')):j.products;const topcats=[['','🛒 All'],['product','🛍️ Products'],['service','🧑‍🏫 Services'],['wholesale','📦 Wholesale'],['business','💼 Business'],['ecommerce','🛒 E-commerce'],['local-business','🏪 Local Business'],['mentorship','🌱 Mentorship'],['english','🗣️ English']];
-    app.innerHTML=pageHead('Marketplace','🛒 Marketplace','Retail and wholesale from providers and companies — seller identity stays hidden, contact is platform-mediated.')+`<p class="mut">Buy services/products from providers and companies. Platform commission is shown to sellers; payment approval confirms orders.</p>
+    app.innerHTML=pageHead('Marketplace','🛒 Marketplace','Retail and wholesale from providers and companies — seller identity stays hidden, contact is platform-mediated.')
+    +`<div class="truststrip"><div class="card"><b>🛡 Admin-approved listings</b><span class="mut">Every listing is reviewed before it appears.</span></div><div class="card"><b>🕶 Seller identity hidden</b><span class="mut">Contact is platform-mediated — never shown publicly.</span></div><div class="card"><b>📦 Wholesale protection workflow</b><span class="mut">MOQ, tiered pricing, sample orders and order tracking.</span></div><div class="card"><b>💬 Talk before you buy</b><span class="mut">Message through Meet the People first.</span></div></div>
+    <p class="row"><a href="#/register?type=provider"><button class="btn">Become a Provider</button></a><a href="#/register?type=organization"><button class="btn ghost">Create Organization</button></a></p><p class="mut">Buy services/products from providers and companies. Platform commission is shown to sellers; payment approval confirms orders.</p>
     <p class="mut">Retail single-unit buying and Alibaba-style wholesale: MOQ, tiered quantity pricing, sample orders, lead time and Trade Assurance escrow-style protection. Seller identity/contact is never shown — contact is platform-mediated through Meet the People.</p>
     <h3 style="margin:22px 0 4px">Top categories</h3><div class="topcats">${topcats.map(t=>`<button class="topcat ${mcat===t[0]?'on':''}" onclick="location.hash='#/marketplace${t[0]?'?cat='+t[0]:''}'">${t[1]}</button>`).join('')}</div><div class="grid">${mprods.map(productCard).join('')||'<div class="card">No products in this category yet</div>'}</div>
     <div class="form"><h3>Sell on Meet the People</h3><label>Product / service title</label><input id="mp_title"><label>Detail</label><textarea id="mp_detail"></textarea><label>Price BDT</label><input id="mp_price" type="number"><label>Type</label><select id="mp_type"><option value="service">Service</option><option value="product">Product</option></select><label>Category</label><select id="mp_cat">${cats.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><label>Stock</label><input id="mp_stock" type="number" value="10"><label>SKU / variants / delivery</label><input id="mp_sku" placeholder="SKU"><input id="mp_var" placeholder="Variants or packages"><label>Sale mode</label><select id="mp_mode"><option value="retail">Retail only</option><option value="wholesale">Wholesale only</option><option value="both" selected>Retail + Wholesale</option></select>
@@ -1374,7 +1399,7 @@ async function route(keep){
     <div class="warn">General guidance only. For health/mental issues this is not diagnosis, treatment or therapy.</div>
     <label>What topic do you want consultancy on?</label><select id="ai_topic">${cats.map(c=>`<option value="${c.id}">${c.icon} ${esc(c.name)}</option>`).join('')}</select>
     <div class="chatbox"><div class="msgs" id="aimsgs"><div class="m">Hello! I am the AI Consultant. Ask about business ideas, startup, product, education — or tell me what kind of person you want to meet. / বাংলায়ও লিখতে পারেন।</div></div>
-    <div class="composer"><input id="aiin" placeholder="Ask anything… / বাংলায় লিখুন" onkeydown="if(event.key==='Enter')askAI()"><button class="btn" onclick="askAI()">Send</button></div></div>
+    <div class="composer"><input id="aiin" value="${esc(new URLSearchParams(location.hash.split('?')[1]||'').get('q')||'')}" placeholder="Ask anything… / বাংলায় লিখুন" onkeydown="if(event.key==='Enter')askAI()"><button class="btn" onclick="askAI()">Send</button></div></div>
     <p><a href="#/categories"><button class="btn alt">Meet a real person instead</button></a></p>`;
   }
 
@@ -2474,7 +2499,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelec
 document.addEventListener('mouseover',e=>{const item=e.target.closest('.navitem,.iconwrap');closeDrops(item);
  if(item&&!item.classList.contains('dropclosed')&&window.matchMedia('(hover:hover) and (min-width:761px)').matches)item.classList.add('open')});
 document.querySelectorAll('.navitem,.iconwrap').forEach(el=>el.addEventListener('mouseleave',()=>{el.classList.remove('open');el.classList.remove('dropclosed')}));
-window.addEventListener('hashchange',()=>{document.querySelectorAll('.navitem,.iconwrap').forEach(x=>{x.classList.remove('open');x.classList.add('dropclosed')});route()});
+window.addEventListener('hashchange',()=>{document.querySelectorAll('.navitem,.iconwrap').forEach(x=>{x.classList.remove('open');x.classList.add('dropclosed')});window._navLoading=true;route()});
 
 function fillHomeCats(){const p=$('#homepurpose'),r=$('#homerest'),n=$('#catcount');if(p&&cats.length)p.innerHTML=purposeSection();if(r)r.innerHTML=cats.filter(c=>!c.focus).slice(0,9).map(c=>catCard(c)).join('');if(n)n.textContent=cats.length}
 (async()=>{paintScope();paintAuth();paintCatMenu();route(true);
