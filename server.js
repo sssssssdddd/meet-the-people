@@ -210,7 +210,7 @@ function load() {
   if(!db.settings)db.settings={}; const _ds={commissionPercent:10,sessionCommissionPercent:10,photoUpload:true,registrationFields:['name','phone','email','password','accountType','intent','categories','photo','district','gender','role','skills','bio'],loginFields:['who','password'],siteName:'Meet the People',defaultScope:'BD',language:'English',timezone:'Asia/Dhaka',currency:'BDT',maintenance:false,announcement:'',hiddenMode:true,chatLoginRequired:true,emailVerifiedForChat:true,callDefaultOff:true,listingApproval:true,sellerVerificationThreshold:10000,couponsEnabled:true,minPayout:500,payoutSchedule:'weekly',referralInviterPoints:50,referralInviteePoints:30,matchingWeights:{skills:30,relevance:20,budget:15,location:10,availability:10,rating:10,verification:5},trustText:'No MLM/crypto, no advance-fee, no fake investor/expert claims. Hidden mode is not an NDA.',seoTitle:'Meet the People — Business, Startup & Product Idea People',seoDescription:'Meet people by purpose. Business, startup, product ideas, education and adda.',demoData:true}; for(const k in _ds)if(db.settings[k]===undefined)db.settings[k]=_ds[k];
   // Legacy registered users (created before email verification existed) stay verified.
   db.users.forEach(u => { if (!u.guest && u.emailVerified === undefined) u.emailVerified = true; });
-  seedCategories(); seedDemo(); seedSampleRich(); db.products.forEach(x=>{if(x.sample||x.demo){const im=productImg(x.title);if(im)x.image=im}}); seedAdminData();
+  seedCategories(); seedDemo(); seedSampleRich(); seedCategoryTen(); db.products.forEach(x=>{if(x.sample||x.demo){const im=productImg(x.title);if(im)x.image=im}}); seedAdminData();
 }
 let saveTimer = null;
 function save() {
@@ -775,6 +775,73 @@ function seedSampleRich(){
 
 }
 
+// 25 Dec owner request: every category has at least 10 Sample items visible on its page
+// (3 people + 3 products/services + 2 sessions + 1 pitch + 1 course per category).
+function seedCategoryTen(){
+  const FIRST=['Arif','Nusrat','Tanvir','Farhana','Rakib','Sharmin','Mehedi','Tania','Arman','Farida','Imran','Ruma','Sakib','Priya','Hasan','Mim','Rifat','Shanta','Nabil','Rumana','Kamal','Sumaiya','Fahim','Anika','Rasel','Nabila','Shakil','Tasnim','Mahmud','Sharmin'];
+  const LAST=['Rahman','Akter','Hasan','Islam','Chowdhury','Begum','Hossain','Ahmed','Khan','Sarker','Das','Barua','Miah','Sultana','Karim','Rahim','Uddin','Chakma','Roy','Talukder'];
+  const DIST=['Dhaka','Chattogram','Khulna','Rajshahi','Sylhet','Barishal','Rangpur','Mymensingh','Cumilla','Narayanganj'];
+  const short=c=>String(c.name||c.id).split('/')[0].trim();
+  const base=Date.now(), day=86400000;
+  db.categories.forEach((c,ci)=>{
+    const nm=short(c), pre='cat10_'+c.id+'_';
+    // 3 people (BD scope so they show in default Bangladesh view)
+    for(let i=0;i<3;i++){
+      const id=pre+'u'+(i+1); if(db.users.find(u=>u.id===id))continue;
+      const name=FIRST[(ci*3+i)%FIRST.length]+' '+LAST[(ci+i*7)%LAST.length];
+      const provider=i<2;
+      db.users.push(makeUser({id,name,accountType:provider?'provider':'seeker',intent:provider?'teach':'learn',
+        role:nm+(provider?' Helper':' Seeker'),categories:[c.id],skills:[nm,'Peer Support'],district:DIST[(ci+i)%DIST.length],
+        country:'Bangladesh',scope:'BD',points:120+((ci*13+i*37)%320),
+        bio:(provider?'Shares practical experience in ':'Looking for guidance and partners in ')+nm+'. Sample profile for preview.',
+        helper:provider,demo:true,sample:true,image:sampleImg('people',ci*3+i+2),emailVerified:true,
+        lastSeen:now()-((ci+i)%20+1)*900000,ratingSum:42,ratingCount:10,referralCode:'CAT10'+ci+'U'+i}));
+    }
+    // 3 products/services
+    const svcTitles=[nm+' Consultation — 60 Minutes',nm+' Starter Package',nm+' Practice & Feedback Session'];
+    const prodTitles=[nm+' Starter Kit',nm+' Essentials Pack',nm+' Gift & Wholesale Pack'];
+    const isMarket=['ecommerce','local-business','import-export','business','marketing'].includes(c.id);
+    for(let i=0;i<3;i++){
+      const id=pre+'prod'+(i+1); if(db.products.find(x=>x.id===id))continue;
+      const type=(isMarket&&i<2)?'product':'service';
+      const title=type==='product'?prodTitles[i]:svcTitles[i];
+      const price=400+((ci*97+i*263)%2600);
+      db.products.push({id,sellerId:pre+'u1',sellerName:'Sample Seller (admin only)',sellerContact:'sample-seller@example.com',
+        title,detail:'Sample '+(type==='product'?'product':'service')+' for '+nm+': clear scope, honest pricing and talk before you buy. Preview listing.',
+        price,retailPrice:price,saleMode:type==='product'?'both':'retail',moq:type==='product'?20:0,
+        tiers:type==='product'?[{minQty:20,unitPrice:Math.round(price*.85)},{minQty:50,unitPrice:Math.round(price*.75)},{minQty:100,unitPrice:Math.round(price*.68)}]:[],
+        sampleAvailable:type==='product',samplePrice:type==='product'?Math.round(price*.3):0,leadTimeDays:4,tradeAssurance:true,
+        stock:100,type,category:c.id,sku:'SAMPLE-'+id.toUpperCase(),variants:'Standard',delivery:'Dhaka 2 days, nationwide courier',
+        status:'approved',demo:true,sample:true,image:sampleImg(type==='product'?'product':'business',ci*3+i+5),at:now()-(ci*3+i)*1800000});
+    }
+    // 2 sessions
+    for(let i=0;i<2;i++){
+      const id=pre+'s'+(i+1); if(db.sessions.find(x=>x.id===id))continue;
+      db.sessions.push({id,title:nm+(i?' Q&A and Peer Sharing':' Intro Session'),
+        topic:i?'Bring your questions on '+nm+' and learn from peers':'Start here: basics, common mistakes and next steps in '+nm,
+        mentor:FIRST[(ci*3)%FIRST.length]+' '+LAST[ci%LAST.length],
+        date:new Date(base+((ci+i*3)%21+1)*day).toISOString().slice(0,10),time:i?'20:00':'19:00',
+        mode:'virtual',venue:'',category:c.id,price:i?0:300,currency:'BDT',capacity:60,joined:[],bookings:[],
+        status:'scheduled',demo:true,sample:true,image:sampleImg('session',ci*2+i+3)});
+    }
+    // 1 pitch
+    const pid=pre+'pitch1';
+    if(!db.pitches.find(x=>x.id===pid))db.pitches.push({id:pid,uid:pre+'u3',
+      title:nm+' Community Idea',subcategory:c.id,
+      problem:'People interested in '+nm+' struggle to find trusted guidance and partners.',
+      solution:'A friendly '+nm+' circle with weekly sessions, peer feedback and clear next steps.',
+      market:'Beginners and practitioners in Bangladesh',revenue:'Free first, premium sessions later',
+      need:'Feedback and first members',public:true,at:now()-ci*3600000,demo:true,sample:true,
+      image:sampleImg('business',ci+9),votes:5+(ci%17),voters:[],anonymous:false,challenge:ci%2===0});
+    // 1 course
+    const cid2=pre+'course1';
+    if(!db.courses.find(x=>x.id===cid2))db.courses.push({id:cid2,title:nm+' Basics Course',
+      providerId:pre+'u1',providerName:FIRST[(ci*3)%FIRST.length]+' '+LAST[ci%LAST.length],
+      category:c.id,price:499+(ci%10)*100,currency:'BDT',lessons:8+(ci%9),status:'published',
+      demo:true,sample:true,image:sampleImg('session',ci+15),at:now()-ci*43200000});
+  });
+}
+
 const queue = []; // {uid, category, scope, hidden, at}
 function tryMatch(me, category, scope, hidden, avoid) {
   for (let i = 0; i < queue.length; i++) {
@@ -1253,7 +1320,7 @@ const server = http.createServer(async (req, res) => {
       save(); return send(res, 200, { ok: true });
     }
     if (p === '/api/pitches') {
-      return send(res, 200, { pitches: db.pitches.filter(x => x.public).slice(-100).reverse().map(x => ({ ...x, owner: x.anonymous?{id:'anonymous',name:'Anonymous (idea test)'}:publicUser(byId(x.uid), me && !me.admin ? me : null) })) });
+      return send(res, 200, { pitches: db.pitches.filter(x => x.public).slice(-1000).reverse().map(x => ({ ...x, owner: x.anonymous?{id:'anonymous',name:'Anonymous (idea test)'}:publicUser(byId(x.uid), me && !me.admin ? me : null) })) });
     }
     if (p === '/api/pitch' && req.method === 'POST') {
       if (need()) return;
