@@ -759,7 +759,7 @@ body:not(.adminmode) .icondrop{top:calc(100% - 2px)}
 @media(hover:hover) and (min-width:761px){.navitem:hover .dropdown.mega{animation:dropin2 .16s ease}}
 @keyframes dropin2{from{opacity:0}to{opacity:1}}
 /* country flag only, no name */
-.worldbadge{width:22px;height:22px;font-size:15px;right:-7px;bottom:-7px;background:#241640}
+.worldbadge{width:24px;height:17px;right:-8px;bottom:-6px;background:#241640;border-radius:3px;overflow:hidden;padding:0}.worldbadge img{width:100%;height:100%;object-fit:cover;display:block}.flagimg{width:22px;height:16px;object-fit:cover;border-radius:3px;vertical-align:-3px;margin-right:8px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}.heroscopes button img{width:30px;height:22px;object-fit:cover;border-radius:4px;display:block}
 .worldlabel{display:none!important}
 /* every block clickable -> detail */
 .card.clickable,div.card[data-detail]{cursor:pointer}
@@ -861,7 +861,7 @@ body:not(.adminmode) .footgrid{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}
     <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
     <form class="hsearch" role="search" onsubmit="return doSearch(event)"><select id="hsearchmode" aria-label="Search in"><option value="">All</option><option value="people">People</option><option value="services">Services</option><option value="courses">Courses</option><option value="products">Products</option><option value="events">Events</option></select><input id="hsearchq" type="search" placeholder="Search people, categories, products…" aria-label="Search people, categories and products"><button type="button" class="askai" onclick="askAISearch()" title="Ask the AI Consultant">✦ Ask AI</button><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></form>
     <div class="hicons">
-      <div class="iconwrap" id="worldwrap"><button class="iconbtn" type="button" aria-label="Choose country" title="🌐" onclick="toggleDrop(this.parentElement)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span class="worldbadge" id="worldbadge" aria-hidden="true">🇧🇩</span></button>
+      <div class="iconwrap" id="worldwrap"><button class="iconbtn" type="button" aria-label="Choose country" title="Choose country" onclick="toggleDrop(this.parentElement)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span class="worldbadge" id="worldbadge" aria-hidden="true"><img src="https://flagcdn.com/w80/bd.png" alt=""></span></button>
         <div class="icondrop" id="worlddrop"></div></div>
       <a href="#/chats" onclick="return guardGuest(event,'My Chats')" title="My Chats" aria-label="My Chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></a>
       <a href="#/notifications" onclick="return guardGuest(event,'Notifications')" title="Notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span id="ncount"></span></a>
@@ -891,7 +891,7 @@ body:not(.adminmode) .footgrid{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}
 <div id="verifybar"></div><main id="app"><div id="statichome">
 <section class="hero2"><div>
 <div class="row" style="gap:12px"><span class="pill">✓ Free first • Purpose-driven conversations</span>
-<div class="heroscopes"><button class="on" onclick="setScope('BD')" aria-label="Bangladesh" title="Bangladesh">🇧🇩</button><button onclick="setScope('GLOBAL')" aria-label="Global" title="Global">🌐</button></div></div>
+<div class="heroscopes"><button class="on" onclick="setScope('BD')" aria-label="Bangladesh" title="Bangladesh"><img src="https://flagcdn.com/w80/bd.png" alt="Bangladesh flag"></button><button onclick="setScope('GLOBAL')" aria-label="Global" title="Global"><img src="https://flagcdn.com/w80/un.png" alt="Global"></button></div></div>
 <h1>Meet people by purpose</h1>
 <p>Built for founders, builders, and curious minds. Validate your startup idea, find a co-founder, get honest product feedback, or talk through what matters—free first, open or hidden mode.</p>
 <div class="heroctas"><a href="#/live"><button class="btn alt">⚡ Talk Now — Free</button></a>
@@ -949,7 +949,7 @@ async function api(path,body,method){
   return j;
 }
 const COUNTRIES=['Bangladesh','India','Pakistan','Nepal','Sri Lanka','UAE','Saudi Arabia','Qatar','Kuwait','Oman','Malaysia','Singapore','Indonesia','Thailand','China','Japan','South Korea','United Kingdom','USA','Canada','Australia','Germany','France','Italy','Spain','Netherlands','Sweden','Turkey','Egypt','South Africa','Brazil','Other'];
-function scopeLabel(){return scope==='BD'?'🇧🇩 Bangladesh':scope==='GLOBAL'?'🌍 Global':'🌍 '+scope}
+function scopeLabel(){return scope==='BD'?'Bangladesh':scope==='GLOBAL'?'Global':scope}
 function setScope(s){scope=s;localStorage.setItem('mtp_scope',s);paintScope();const w=$('#worldwrap');if(w)w.classList.remove('open');route()}
 function doSearch(e){e.preventDefault();const q=$('#hsearchq').value.trim(),m=($('#hsearchmode')||{}).value||'';const target='#/search?q='+encodeURIComponent(q)+(m?'&mode='+m:'');if(location.hash===target)route();else location.hash=target;return false}
 function askAISearch(){const q=$('#hsearchq').value.trim();location.hash='#/ai'+(q?'?q='+encodeURIComponent(q):'')}
@@ -978,13 +978,17 @@ function paintCatMenu(){if(!cats.length)return;const groups={};cats.forEach(c=>{
  flat.forEach((x,i)=>cols[Math.min(3,Math.floor(i/per))].push(x));
  el.innerHTML='<div class="megagrid">'+cols.map(col=>{let last='',h='';col.forEach(({g,c})=>{if(g!==last){h+=`<h5>${esc(g)}</h5>`;last=g}h+=menuLink(c)});return `<div class="megacol">${h}</div>`}).join('')+'</div>'
  +'<div class="megafoot"><a href="#/categories">All categories →</a><a href="#/request-category">Request a category</a></div>'}
-function paintScope(){const b=$('#worldbadge');if(b)b.textContent=scope==='BD'?'🇧🇩':scope==='GLOBAL'?'🌐':({Bangladesh:'🇧🇩',India:'🇮🇳',Pakistan:'🇵🇰',Nepal:'🇳🇵','Sri Lanka':'🇱🇰',UAE:'🇦🇪','Saudi Arabia':'🇸🇦',Qatar:'🇶🇦',Kuwait:'🇰🇼',Oman:'🇴🇲',Malaysia:'🇲🇾',Singapore:'🇸🇬',Indonesia:'🇮🇩',Thailand:'🇹🇭',China:'🇨🇳',Japan:'🇯🇵','South Korea':'🇰🇷','United Kingdom':'🇬🇧',USA:'🇺🇸',Canada:'🇨🇦',Australia:'🇦🇺',Germany:'🇩🇪',France:'🇫🇷',Italy:'🇮🇹',Spain:'🇪🇸',Netherlands:'🇳🇱',Sweden:'🇸🇪',Turkey:'🇹🇷',Egypt:'🇪🇬','South Africa':'🇿🇦',Brazil:'🇧🇷'}[scope]||'🌐');const wb=$('#worldwrap button');if(wb)wb.title=b?b.textContent:'🌐';
+const FLAG_CODE={Bangladesh:'bd',India:'in',Pakistan:'pk',Nepal:'np','Sri Lanka':'lk',UAE:'ae','Saudi Arabia':'sa',Qatar:'qa',Kuwait:'kw',Oman:'om',Malaysia:'my',Singapore:'sg',Indonesia:'id',Thailand:'th',China:'cn',Japan:'jp','South Korea':'kr','United Kingdom':'gb',USA:'us',Canada:'ca',Australia:'au',Germany:'de',France:'fr',Italy:'it',Spain:'es',Netherlands:'nl',Sweden:'se',Turkey:'tr',Egypt:'eg','South Africa':'za',Brazil:'br'};
+function flagImg(country){const code=country==='GLOBAL'?'un':(FLAG_CODE[country]||'un');return `<img class="flagimg" src="https://flagcdn.com/w80/${code}.png" alt="">`}
+function paintScope(){const code=scope==='BD'?'bd':scope==='GLOBAL'?'un':(FLAG_CODE[scope]||'un');
+ const b=$('#worldbadge');if(b)b.innerHTML=`<img src="https://flagcdn.com/w80/${code}.png" alt="">`;
+ const wb=$('#worldwrap button');if(wb)wb.title=scope==='BD'?'Bangladesh':scope==='GLOBAL'?'Global':scope;
  const d=$('#worlddrop');if(!d)return;
  d.innerHTML='<h5>Choose country</h5>'
- +`<button class="${scope==='BD'?'on':''}" onclick="setScope('BD')"><span>🇧🇩 Bangladesh</span>${scope==='BD'?'<span>✓</span>':''}</button>`
- +`<button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')"><span>🌍 Global</span>${scope==='GLOBAL'?'<span>✓</span>':''}</button>`
+ +`<button class="${scope==='BD'?'on':''}" onclick="setScope('BD')"><span>${flagImg('Bangladesh')}Bangladesh</span>${scope==='BD'?'<span>✓</span>':''}</button>`
+ +`<button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')"><span>${flagImg('GLOBAL')}Global</span>${scope==='GLOBAL'?'<span>✓</span>':''}</button>`
  +'<h5>Other countries</h5>'
- +COUNTRIES.filter(c=>c!=='Bangladesh').map(c=>`<button class="${scope===c?'on':''}" onclick="setScope('${c}')"><span>${esc(c)}</span>${scope===c?'<span>✓</span>':''}</button>`).join('')}
+ +COUNTRIES.filter(c=>c!=='Bangladesh').map(c=>`<button class="${scope===c?'on':''}" onclick="setScope('${c}')"><span>${flagImg(c)}${esc(c)}</span>${scope===c?'<span>✓</span>':''}</button>`).join('')}
 function paintAuth(){
   const d=$('#authdrop');
   const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -1012,7 +1016,7 @@ function personCard(u){
   return `<div class="card clickable" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/user/${u.id}'">${u.image||u.photo?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(u.image||u.photo)}" alt="">`:''}<div class="row">${u.photo?`<img loading="lazy" decoding="async" class="avatarimg" src="${u.photo}" alt="">`:''}<span class="dot ${u.online?'on':''}"></span><b>${esc(u.name)}</b>${sampleTag(u)}${u.badge?`<span class="tag">🏆 ${esc(u.badge)}</span>`:''}<span class="tag">${u.accountType==='organization'?'🏢 Organization':u.accountType==='provider'?'Provider':'Seeker'}</span><span class="tag">${u.intent==='teach'?'Teaches':u.intent==='both'?'Learn + Teach':'Learns'}</span></div>
   ${u.organization?`<p class="mut">🏢 ${esc(u.organization.name)} · ${esc(u.organization.type||'')}${u.organization.industry?' · '+esc(u.organization.industry):''}${u.organization.website?' · <a href="'+esc(u.organization.website)+'" target="_blank" rel="noopener">Website</a>':''}</p>`:''}
   <p class="mut">${esc(u.district||'')} ${u.points?'· ⭐ '+u.points+' pts':''} ${u.streak?'· 🔥 '+u.streak+' day streak':''}</p>
-  <p class="mut">${esc(u.role||'')}${u.rating?' · ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.country?esc(u.country):u.scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
+  <p class="mut">${esc(u.role||'')}${u.rating?' · ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.country?esc(u.country):u.scope==='BD'?'<img class="flagimg" src="https://flagcdn.com/w80/bd.png" alt="">Bangladesh':'<img class="flagimg" src="https://flagcdn.com/w80/un.png" alt="">Global'}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
   <p>${esc(u.bio||'')}</p><div>${(u.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
   <div class="row" style="margin-top:10px"><button class="btn sm" onclick="requestTalk('${u.id}')">⚡ Talk Now</button>
   <button class="btn sm ghost" onclick="requestTalk('${u.id}',true)">🕶 Hidden talk</button>
@@ -1094,7 +1098,7 @@ ${purposeCard('consultancy','Focused 1-on-1 advice on legal setup, accounting, b
 </div>`}
 function heroSection(){const total=cats.reduce((a,c)=>a+(c.online||0),0);return `<section class="hero2"><div>
 <div class="row" style="gap:12px"><span class="pill">✓ Free first • Purpose-driven conversations</span>
-<div class="heroscopes"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')" aria-label="Bangladesh" title="Bangladesh">🇧🇩</button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')" aria-label="Global" title="Global">🌐</button></div></div>
+<div class="heroscopes"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')" aria-label="Bangladesh" title="Bangladesh"><img src="https://flagcdn.com/w80/bd.png" alt="Bangladesh flag"></button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')" aria-label="Global" title="Global"><img src="https://flagcdn.com/w80/un.png" alt="Global"></button></div></div>
 <h1>Meet people by purpose</h1>
 <p>Built for founders, builders, and curious minds. Validate your startup idea, find a co-founder, get honest product feedback, or talk through what matters—free first, open or hidden mode.</p>
 <div class="heroctas"><button class="btn alt" onclick="location.hash='#/talk';talkNow('business')">⚡ Talk Now — Free</button>
@@ -1197,7 +1201,7 @@ async function route(keep){
     app.innerHTML=pageHead('Categories','Browse Categories','Every purpose has its own room — business, startup and product ideas first. Pick a category, see who is online, and talk to the right person.')
     +`<div class="toolbar"><button class="btn" onclick="location.hash='#/live'">⚡ Quick Match</button>
     <input id="catq" class="grow" placeholder="Search categories…" oninput="filterCats(this.value)">
-    <select aria-label="Country" onchange="setScope(this.value)"><option value="BD" ${scope==='BD'?'selected':''}>🇧🇩 Bangladesh</option><option value="GLOBAL" ${scope==='GLOBAL'?'selected':''}>🌍 Global</option>${COUNTRIES.filter(c=>c!=='Bangladesh').map(c=>`<option value="${c}" ${scope===c?'selected':''}>${c}</option>`).join('')}</select>
+    <select aria-label="Country" onchange="setScope(this.value)"><option value="BD" ${scope==='BD'?'selected':''}>Bangladesh</option><option value="GLOBAL" ${scope==='GLOBAL'?'selected':''}>Global</option>${COUNTRIES.filter(c=>c!=='Bangladesh').map(c=>`<option value="${c}" ${scope===c?'selected':''}>${c}</option>`).join('')}</select>
     <select aria-label="Language" onchange="localStorage.setItem('mtp_lang',this.value);toast('Chat language: '+this.value)"><option ${lang==='English'?'selected':''}>English</option><option ${lang==='Bangla'?'selected':''}>Bangla</option></select></div>
     <div id="catlist">${Object.entries(groups).map(([g,list])=>`<section class="st-section" style="padding-top:24px"><div class="st-head"><div><p class="st-eyebrow">${esc(g)}</p><h2>${esc(g)}</h2></div></div><div class="grid">${list.map((c,i)=>catCard(c,i===0)).join('')}</div></section>`).join('')}</div>`+copyPage('categories-copy');
   }
@@ -1207,8 +1211,9 @@ async function route(keep){
     const subs=cats.filter(x=>x.parent===c.id||(x.group===c.group&&x.id!==c.id&&!x.parent)); const disc=await api('/api/discover').catch(()=>({sessions:[],bestPitch:null}));
     const people=(await api('/api/people?category='+c.id+'&scope='+encodeURIComponent(scope))).people.filter(u=>!me||u.id!==me.id);
     const allPitches=(await api('/api/pitches').catch(()=>({pitches:[]}))).pitches;
-    const catPitches=allPitches.filter(p=>p.subcategory===c.id||(c.group==='Work & Business'&&cats.find(x=>x.id===p.subcategory)?.group==='Work & Business')).slice(0,6);
-    const catProducts=(await api('/api/products').catch(()=>({products:[]}))).products.filter(p=>p.category===c.id||(c.id==='business'&&p.category)).slice(0,6);
+    const catPitches=allPitches.filter(p=>p.subcategory===c.id||(c.group==='Work & Business'&&cats.find(x=>x.id===p.subcategory)?.group==='Work & Business')).slice(0,12);
+    const catProducts=(await api('/api/products').catch(()=>({products:[]}))).products.filter(p=>p.category===c.id||(c.id==='business'&&p.category)).slice(0,12);
+    const catCourses=(await api('/api/courses').catch(()=>({courses:[]}))).courses.filter(x=>x.category===c.id).slice(0,12);
     app.innerHTML=`<div class="card" style="padding:32px;margin:40px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap"><div style="max-width:672px"><p class="mut"><a href="#/categories">Categories</a> / <span style="color:#C9A8FF">${esc(c.name)}</span></p><h1 style="font-size:32px;line-height:40px;margin:8px 0">${c.id==='business'?'Business / Startup / Product Idea':esc(c.name)}</h1>
     <p style="font-size:16px;line-height:24px;color:#BCA9D6">${c.id==='business'?'Pick a specific business track below to match live or browse founders ready to discuss ideas, co-founding, and execution.':'Meet people for '+esc(c.name)+'. Choose a person below and request to talk — public, or hidden if they accept hidden requests.'} · ${scopeLabel()}</p></div>
     <div class="row">${c.group==='Work & Business'?'<a href="#/pitch-new"><button class="btn">📣 Pitch your idea</button></a>':''}</div></div>
@@ -1219,6 +1224,7 @@ async function route(keep){
     ${catPitches.length?`<h3>Idea Pitch Cards</h3><div class="pitchgrid">${catPitches.map(p=>pitchCard(p,true)).join('')}</div>`:''}
     <h3>Sessions in this area</h3><div class="grid">${(disc.sessions||[]).filter(x=>x.category===c.id||x.category===c.parent||(c.id==='business'&&cats.find(y=>y.id===x.category)?.group==='Work & Business')).map(sessionCard).join('')||'<div class="card">No session yet — see <a href="#/sessions">all sessions</a>.</div>'}</div>
     ${catProducts.length?`<h3>Marketplace in this area</h3><div class="grid">${catProducts.map(productCard).join('')}</div>`:''}
+    ${catCourses.length?`<h3>Courses in this area</h3><div class="grid">${catCourses.map(x=>`<div class="card clickable" data-detail onclick="if(!event.target.closest('button,a'))location.hash='#/course/${x.id}'">${x.image?`<img loading="lazy" decoding="async" class="cardimg" data-sample-image src="${esc(x.image)}" alt="">`:''}<h3>${esc(x.title)} ${sampleTag(x)}</h3><p>${esc(x.providerName||'')} · ${x.lessons||0} lessons</p><p><b>${x.price?x.price+' BDT':'Free'}</b></p></div>`).join('')}</div>`:''}
     <div class="card" style="margin-top:26px"><h3>About this category</h3><p>${esc(c.description||'Meet seekers and providers for '+c.name)}</p><p class="mut">🟢 ${c.online||0} online · ⚡ ${c.liveChats||0} live chats · ${c.members||0} members</p></div>`;
   }
   else if(h==='people'){
@@ -1227,7 +1233,7 @@ async function route(keep){
     const chips=[['','All Purposes'],['business','Business / Startup'],['education','Education'],['consultancy','Consultancy'],['adda','Hidden-mode accepted']];
     app.innerHTML=pageHead('','Browse People','Connect directly with founders, operators, and peers open to purposeful talks.')
     +`<div class="purposechips">${chips.map(x=>`<a class="${(q.get('category')||'')===x[0]?'on':''}" href="#/people${x[0]?'?category='+x[0]:''}">${x[1]}</a>`).join('')}</div>
-    <div class="toolbar"><div class="heroscopes" style="margin:0"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')">🌍 Global</button></div>
+    <div class="toolbar"><div class="heroscopes" style="margin:0"><button class="${scope==='BD'?'on':''}" onclick="setScope('BD')"><img class="flagimg" src="https://flagcdn.com/w80/bd.png" alt="">Bangladesh</button><button class="${scope==='GLOBAL'?'on':''}" onclick="setScope('GLOBAL')"><img class="flagimg" src="https://flagcdn.com/w80/un.png" alt="">Global</button></div>
     <a href="#/people"><button class="btn sm ghost">All</button></a><a href="#/people?type=seeker"><button class="btn sm ghost">Seekers</button></a><a href="#/people?type=provider"><button class="btn sm ghost">Providers</button></a><a href="#/people?type=organization"><button class="btn sm ghost">🏢 Organizations</button></a>
     <input id="districtq" placeholder="District e.g. Dhaka"><button class="btn sm" onclick="location.hash='#/people?district='+encodeURIComponent(document.querySelector('#districtq').value)">District-wise meet</button></div>
     <p class="mut">Sample profiles carry a small Sample label and cannot be chatted with.</p>
@@ -1239,7 +1245,7 @@ async function route(keep){
     app.innerHTML=pageHead('Profile',esc(u.name)+(u.sample||u.demo?' <span class="samplelabel">Sample</span>':''),'')
     +`<div class="card profilehead"><div>${u.photo||u.image?`<img loading="lazy" decoding="async" class="avatarimg" src="${esc(u.photo||u.image)}" alt="">`:`<div class="ico" style="font-size:64px">${u.accountType==='organization'?'🏢':'👤'}</div>`}</div>
     <div><p><span class="dot ${u.online?'on':''}"></span> <b>${u.online?'Online now':'Offline'}</b> · <span class="tag">${u.accountType==='organization'?'🏢 Organization':u.accountType==='provider'?'Provider':'Seeker'}</span>${u.badge?`<span class="tag">🏆 ${esc(u.badge)}</span>`:''}</p>
-    <p class="mut">${esc(u.role||'')} ${u.rating?'· ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.country?esc(u.country):u.scope==='BD'?'🇧🇩 Bangladesh':'🌍 Global'}${u.district?' · '+esc(u.district):''}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
+    <p class="mut">${esc(u.role||'')} ${u.rating?'· ★ '+u.rating+' ('+u.ratingCount+')':''} · ${u.country?esc(u.country):u.scope==='BD'?'<img class="flagimg" src="https://flagcdn.com/w80/bd.png" alt="">Bangladesh':'<img class="flagimg" src="https://flagcdn.com/w80/un.png" alt="">Global'}${u.district?' · '+esc(u.district):''}${u.acceptHidden?' · 🕶 hidden OK':''}</p>
     ${u.organization?`<p class="mut">🏢 ${esc(u.organization.name)} · ${esc(u.organization.type||'')}${u.organization.industry?' · '+esc(u.organization.industry):''}</p>`:''}</div>
     <div class="row"><button class="btn" onclick="requestTalk('${u.id}')">⚡ Talk Now</button><button class="btn ghost" onclick="requestTalk('${u.id}',true)">🕶 Hidden talk</button></div></div>
     <section class="st-section"><div class="grid">
