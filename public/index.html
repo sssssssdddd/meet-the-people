@@ -220,9 +220,28 @@ footer{padding:42px 22px 26px}footer h4{color:#fff;margin:0 0 12px}footer .flink
 /* ===== Stitch light fresh public UI (25 Dec 2026) — admin Phoenix untouched ===== */
 body:not(.adminmode){--plum:#2D0E5D;--plum2:#432874;--coral:#E85D4A;--red:#AC3224;--bg:#FBF9F6;--card:#fff;--ink:#241433;--mut:#7B7581;--line:#EBDDFF;--ok:#15803D;background:#FBF9F6;color:#241433;font-family:'Instrument Sans',system-ui,sans-serif}
 body:not(.adminmode) a{color:#432874}
-body:not(.adminmode) header{position:sticky;top:12px;z-index:60;max-width:1220px;margin:12px auto 0;background:#fff;color:#241433;border:1px solid #EBDDFF;border-radius:20px;box-shadow:0 12px 34px rgba(45,14,93,.10);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-body:not(.adminmode) .logo{background:transparent;padding:0}body:not(.adminmode) .logo img{height:44px}
-body:not(.adminmode) nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:0 auto}
+body:not(.adminmode) header{position:sticky;top:12px;z-index:60;max-width:1220px;margin:12px auto 0;background:#fff;color:#241433;border:1px solid #EBDDFF;border-radius:20px;box-shadow:0 12px 34px rgba(45,14,93,.10);padding:10px 18px 4px;display:block}
+body:not(.adminmode) .logo{background:transparent;padding:0;flex:none}body:not(.adminmode) .logo img{height:42px;width:auto;display:block}
+.htop{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.htop .scope{margin-left:auto;flex:none}
+.hicons{display:flex;gap:6px;align-items:center;flex:none}
+.hicons a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F7EDFF;font-size:16px;position:relative}
+.hicons a:hover{background:#EBDDFF}
+.hicons #ncount{font-size:11px;font-weight:800;color:#AC3224}
+.htalk{flex:none}.htalk .btn,#authbtns .btn{white-space:nowrap}
+#authbtns{display:flex;gap:8px;align-items:center;flex:none}
+#authbtns .btn.ghost{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.hmenu{border-top:1px solid #F1E6FF;margin-top:8px}
+body:not(.adminmode) nav{display:flex;gap:2px;align-items:center;justify-content:center;flex-wrap:nowrap}
+.phoneonly{display:none!important}
+@media(max-width:1050px){
+ body:not(.adminmode) .logo img{height:36px}
+ .htop{gap:7px}
+ body:not(.adminmode) .scope button{padding:6px 8px;font-size:11.5px}
+ .hicons a{width:33px;height:33px;font-size:14px}
+ .htalk .btn,#authbtns .btn{padding:7px 11px;font-size:13px}
+ #authbtns{gap:6px}
+}
 body:not(.adminmode) nav>a,body:not(.adminmode) .navbtn{color:#2D0E5D;font-size:14.5px;font-weight:650;padding:9px 12px;border-radius:99px;background:none;border:0;cursor:pointer;font-family:inherit}
 body:not(.adminmode) nav>a:hover,body:not(.adminmode) nav>a.on,body:not(.adminmode) .navbtn:hover{background:#F7EDFF;color:#2D0E5D}
 body:not(.adminmode) nav>a.on{box-shadow:inset 0 -3px 0 #E85D4A}
@@ -276,7 +295,9 @@ body:not(.adminmode) .warn{background:#FFEDEA;border-color:#f3c6bd;color:#7c2418
 body:not(.adminmode) .verifybar{background:#FFEDEA;border-bottom:1px solid #f3c6bd;color:#7c2418}
 body:not(.adminmode) .modal{background:#fff;color:#241433;border-radius:22px}
 body:not(.adminmode) table{background:#fff;color:#241433}body:not(.adminmode) td,body:not(.adminmode) th{border-bottom-color:#EBDDFF}
-body:not(.adminmode) .skel{background:linear-gradient(90deg,#F7EDFF,#fff,#F7EDFF)}
+body:not(.adminmode) .skel{background:linear-gradient(90deg,#F7EDFF,#fff,#F7EDFF);background-size:200% 100%;animation:skelpulse 1.2s ease-in-out infinite}
+@keyframes skelpulse{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.skelgrid{padding:26px 4px}
 body:not(.adminmode) .splash .logoimg{background:transparent;padding:0}
 body:not(.adminmode) .avatarimg{background:#F7EDFF}
 body:not(.adminmode) .partners{max-width:1220px}
@@ -300,13 +321,25 @@ body:not(.adminmode) .copyrightbar .inner{max-width:1220px;margin:auto;display:f
 body:not(.adminmode) .copyrightbar b{color:#fff}
 @media(max-width:900px){.hero2{grid-template-columns:1fr;padding-top:20px}.herocard{min-height:300px}}
 @media(max-width:760px){
- body:not(.adminmode) header{top:0;margin:0;border-radius:0;border-left:0;border-right:0}
- body:not(.adminmode) nav{display:none;width:100%;flex-direction:column;align-items:stretch;margin:0}
+ body:not(.adminmode) header{top:0;margin:0;border-radius:0;border-left:0;border-right:0;padding:8px 12px 2px}
+ .htop{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo icons burger" "scope scope auth";row-gap:7px;column-gap:8px;align-items:center}
+ .htop .logo{grid-area:logo}.htop .logo img{height:34px}
+ .hicons{grid-area:icons;justify-self:end}
+ .hicons a{width:34px;height:34px}
+ .htop .burger{grid-area:burger;display:inline-block;padding:7px 12px}
+ .htop .scope{grid-area:scope;margin-left:0;justify-self:start}
+ .htop .scope button{padding:6px 9px;font-size:12px}
+ .htalk{display:none}
+ #authbtns{grid-area:auth;justify-self:end}
+ #authbtns .btn{padding:7px 12px;font-size:13px}
+ #authbtns .btn.ghost{max-width:110px}
+ .hmenu{margin-top:7px;border-top:0}
+ body:not(.adminmode) nav{display:none;width:100%;flex-direction:column;align-items:stretch;margin:0;padding:4px 0 8px}
  body:not(.adminmode) nav.open{display:flex}
- body:not(.adminmode) .burger{display:inline-block;margin-left:auto}
+ body:not(.adminmode) nav>a,body:not(.adminmode) .navbtn{text-align:left;width:100%}
+ .phoneonly{display:block!important}
  .dropdown{position:static;box-shadow:none;border:0;background:#FBF9F6;min-width:0}
  .dropgrid{grid-template-columns:1fr}
- body:not(.adminmode) .scope{order:5}body:not(.adminmode) #authbtns{order:6}
  .footgrid{grid-template-columns:1fr!important}
  body:not(.adminmode) .form{padding:20px}
 }
@@ -314,9 +347,16 @@ body.adminmode .partners{display:none}
 body:not(.adminmode) .toast{background:#2D0E5D}
 </style></head><body>
 <header>
-  <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
-  <button class="btn sm ghost burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
-  <nav id="mainnav">
+  <div class="htop">
+    <a class="logo" href="#/" aria-label="Meet the People home"><img src="/logo.png" alt="Meet the People"></a>
+    <div class="scope"><button id="scBD" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button id="scGL" onclick="setScope('GLOBAL')">🌍 Global</button></div>
+    <div class="hicons"><a href="#/chats" title="My Chats" aria-label="My Chats">💬</a><a href="#/favorites" title="Favorites" aria-label="Favorites">❤️</a><a href="#/notifications" title="Notifications" aria-label="Notifications">🔔<span id="ncount"></span></a></div>
+    <a class="htalk" href="#/live"><button class="btn sm">⚡ Talk Now</button></a>
+    <span id="authbtns"></span>
+    <button class="btn sm ghost burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  </div>
+  <div class="hmenu"><nav id="mainnav">
+    <a class="phoneonly" href="#/live">⚡ Talk Now</a>
     <a href="#/" data-nav="home">Home</a>
     <div class="navitem"><button class="navbtn" onclick="this.parentElement.classList.toggle('open')">Categories ▾</button>
       <div class="dropdown wide" id="catmenu"><h5>Focus</h5><a href="#/business">💼 Business / Startup / Product Idea</a><a href="#/categories">All categories →</a></div></div>
@@ -324,14 +364,11 @@ body:not(.adminmode) .toast{background:#2D0E5D}
       <div class="dropdown"><a href="#/people">All People</a><a href="#/people?type=seeker">🔎 Seekers</a><a href="#/people?type=provider">🎁 Providers</a><a href="#/district">📍 District-wise Meet</a><a href="#/cofounder">🤝 Co-founder Matching</a><a href="#/skill-exchange">🔁 Skill Exchange</a><a href="#/leaderboard">🏆 Top Contributors</a></div></div>
     <div class="navitem"><button class="navbtn" onclick="this.parentElement.classList.toggle('open')">Discover ▾</button>
       <div class="dropdown"><a href="#/discover">🧭 Discover</a><a href="#/live">⚡ Live Chat</a><a href="#/pitches">💡 Pitch Cards</a><a href="#/sessions">📅 Sessions & Events</a><a href="#/marketplace">🛒 Marketplace</a><a href="#/courses">🎓 Courses</a><a href="#/articles">📰 Articles</a><a href="#/stories">🌟 Success Stories</a><a href="#/collaborate">🤝 Company Collaboration</a></div></div>
+    <a href="#/marketplace">Marketplace</a>
     <a href="#/ai">AI Consultant</a>
-    <a href="#/chats" title="My Chats">💬</a><a href="#/favorites" title="Favorites">❤️</a><a href="#/notifications" title="Notifications">🔔 <span id="ncount"></span></a>
-  </nav>
-  <div class="scope"><button id="scBD" onclick="setScope('BD')">🇧🇩 Bangladesh</button><button id="scGL" onclick="setScope('GLOBAL')">🌍 Global</button></div>
-  <a href="#/live"><button class="btn sm">⚡ Talk Now</button></a>
-  <span id="authbtns"></span>
+  </nav></div>
 </header>
-<div id="verifybar"></div><main id="app"><div class="splash"><img class="logoimg" src="/logo.png" alt="Meet the People"><div class="spin"></div><p class="mut">Loading…</p></div></main><div id="modalroot"></div>
+<div id="verifybar"></div><main id="app"><div class="grid skelgrid" aria-hidden="true"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></main><div id="modalroot"></div>
 <section class="partners" aria-label="Collaborating companies">
 <p class="mut" style="margin:0 0 6px">🤝 Collaborating companies</p>
 <h2 style="margin:0 0 14px">People hunt · Skill hunt · Skill sharing</h2>
@@ -461,7 +498,7 @@ async function route(){
   stopPoll(); paintScope();
   const h=location.hash.replace(/^#\//,'').split('?')[0]||''; const parts=h.split('/');
   document.body.classList.toggle('adminmode',h==='admin');
-  if(h!=='talk')app.innerHTML='<div class="splash"><img class="logoimg" src="/logo.png" alt="Meet the People"><div class="spin"></div><p class="mut">Loading…</p></div><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+  if(h!=='talk')app.innerHTML='<div class="grid skelgrid" aria-hidden="true"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   try{
   if(h===''||h==='home'){
     const focus=cats.filter(c=>c.focus), rest=cats.filter(c=>!c.focus).slice(0,9);
