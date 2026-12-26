@@ -10,9 +10,22 @@ const field=(f,sel)=>{const i=f.querySelector(sel);return i?i.value.trim():''};
 // Login accepts an email OR the admin ID (e.g. meetboss): the design's
 // type=email input would block a plain ID, so relax it to text (design unchanged).
 if(path.includes('login')){const i=document.querySelector('input[type=email]');if(i){i.type='text';i.setAttribute('inputmode','email');i.setAttribute('autocomplete','username');i.placeholder='Email or Admin ID';}}
+// Sign In must go to the login page, never straight into a demo profile.
+// Profile/dashboard pages need a real session (server guard is primary).
+const LOGIN='/pages/12-login-pc/';
+const dashFor=r=>r==='admin'?'/pages/08-admin-dashboard/':r==='supplier'?'/pages/07-supplier-dashboard/':'/pages/06-customer-dashboard/';
+const nextParam=()=>{const n=new URLSearchParams(location.search).get('next');return n&&n.startsWith('/pages/')?n:''};
+const signInLinks=()=>[...document.querySelectorAll('a')].filter(a=>/sign in/i.test(a.textContent));
+signInLinks().forEach(a=>a.href=LOGIN);
+(async()=>{let me=null;try{me=(await api('/api/me')).user}catch(e){}
+ if(me){signInLinks().forEach(a=>a.href=dashFor(me.role));
+  if(path.includes('login'))location.replace(nextParam()||dashFor(me.role));}
+ else{localStorage.removeItem('mtp_token');signInLinks().forEach(a=>a.href=LOGIN);
+  if(/^\/pages\/(06-customer-dashboard|07-supplier-dashboard|08-admin-dashboard|21-wishlist|25-chat|26-notifications|27-order-tracking|29-supplier-verification|30-buyer-tools|31-add-product|3[2-9]-admin|4[0-3]-admin)/.test(path))
+   location.replace(LOGIN+'?next='+encodeURIComponent(path));}})();
 document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=vals(f);
  try{
-  if(path.includes('login')){const id=field(f,'input[type=email],input[type=text]')||v[0],pw=field(f,'input[type=password]');const r=await api('/api/login','POST',{email:id,id,password:pw});localStorage.setItem('mtp_token',r.token);toast('Welcome '+r.user.name);location.href=r.user.role==='admin'?'/pages/08-admin-dashboard/':r.user.role==='supplier'?'/pages/07-supplier-dashboard/':'/pages/06-customer-dashboard/';}
+  if(path.includes('login')){const id=field(f,'input[type=email],input[type=text]')||v[0],pw=field(f,'input[type=password]');const r=await api('/api/login','POST',{email:id,id,password:pw});localStorage.setItem('mtp_token',r.token);toast('Welcome '+r.user.name);location.href=nextParam()||dashFor(r.user.role);}
   else if(path.includes('register')){const email=field(f,'input[type=email]'),pw=field(f,'input[type=password]'),name=field(f,'input[type=text]');const r=await api('/api/register','POST',{name,email,password:pw,company:path.includes('supplier')?name:'',role:path.includes('supplier')?'supplier':'customer'});localStorage.setItem('mtp_token',r.token);toast('Account created');location.href='/';}
   else if(path.includes('add-product')){const r=await api('/api/products','POST',{name:v[0],category:v[1],price:parseFloat(v.find(x=>/^\d/.test(x)))||0,description:v.join(' ')});toast('Product added: '+r.product.name);}
   else if(path.includes('rfq')){await api('/api/rfq','POST',{text:v.join(' | ')});toast('RFQ posted');}
