@@ -61,8 +61,15 @@ function createServer(pool) {
       [sha(t), userId, new Date(Date.now() + SESSION_MS).toISOString()]);
     return t;
   }
+  function sessionToken(req) {
+    const bearer = (req.headers.authorization || '').replace('Bearer ', '');
+    if (bearer) return bearer;
+    const m = /(?:^|;\s*)mtp_session=([^;]+)/.exec(req.headers.cookie || '');
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  const sessionCookie = t => 'mtp_session=' + encodeURIComponent(t) + '; HttpOnly; Path=/; SameSite=Lax; Max-Age=' + Math.floor(SESSION_MS / 1000);
   async function auth(req) {
-    const t = (req.headers.authorization || '').replace('Bearer ', '');
+    const t = sessionToken(req);
     if (!t) return null;
     const { rows } = await q('SELECT user_id FROM mtp_sessions WHERE token_hash=$1 AND expires_at>now()', [sha(t)]);
     if (!rows[0]) return null;
@@ -77,8 +84,8 @@ function createServer(pool) {
     arr.push(now); hits.set(ip, arr);
     return arr.length > 20;
   }
-  function send(res, c, o) {
-    res.writeHead(c, { 'Content-Type': 'application/json', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'same-origin' });
+  function send(res, c, o, extra) {
+    res.writeHead(c, Object.assign({ 'Content-Type': 'application/json', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'same-origin' }, extra || {}));
     res.end(JSON.stringify(o));
   }
   function body(req) {
@@ -103,24 +110,35 @@ function createServer(pool) {
       if (await getUserByEmail(email)) return send(res, 409, { error: 'email exists' });
       const u = { id: uid(), name: clean(b.name, 100) || email.split('@')[0], email, pass: hashPw(b.password), role: b.role === 'supplier' ? 'supplier' : 'customer', company: clean(b.company, 150), wishlist: [], created: Date.now() };
       await q('INSERT INTO mtp_users(id,email,data) VALUES($1,$2,$3)', [u.id, email, JSON.stringify(u)]);
-      return send(res, 201, { token: await makeSession(u.id), user: pub(u) });
+      const token = await makeSession(u.id);
+      return send(res, 201, { token, user: pub(u) }, { 'Set-Cookie': sessionCookie(token) });
     }
     if (p === '/api/login' && req.method === 'POST') {
       if (rateLimited(req)) return send(res, 429, { error: 'too many attempts' });
       const loginId = clean(b.email || b.id || b.username, 200).trim();
       if (ADMIN_ID && ADMIN_PW && loginId.toLowerCase() === ADMIN_ID.trim().toLowerCase() &&
-          crypto.timingSafeEqual(Buffer.from(sha(b.password || '')), Buffer.from(sha(ADMIN_PW))))
-        return send(res, 200, { token: await makeSession('admin'), user: { id: 'admin', role: 'admin', name: 'Admin' } });
+          crypto.timingSafeEqual(Buffer.from(sha(b.password || '')), Buffer.from(sha(ADMIN_PW)))) {
+        const token = await makeSession('admin');
+        return send(res, 200, { token, user: { id: 'admin', role: 'admin', name: 'Admin' } }, { 'Set-Cookie': sessionCookie(token) });
+      }
       const u = await getUserByEmail(loginId.toLowerCase());
       if (!u || !verifyPw(b.password || '', u.pass)) return send(res, 401, { error: 'invalid login' });
-      return send(res, 200, { token: await makeSession(u.id), user: pub(u) });
+      const token = await makeSession(u.id);
+      return send(res, 200, { token, user: pub(u) }, { 'Set-Cookie': sessionCookie(token) });
     }
     if (p === '/api/logout' && req.method === 'POST') {
-      const t = (req.headers.authorization || '').replace('Bearer ', '');
+      const t = sessionToken(req);
       if (t) await q('DELETE FROM mtp_sessions WHERE token_hash=$1', [sha(t)]);
-      return send(res, 200, { ok: true });
+      return send(res, 200, { ok: true }, { 'Set-Cookie': 'mtp_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0' });
     }
-    if (p === '/api/me') return me ? send(res, 200, { user: pub(me) }) : send(res, 401, { error: 'login required' });
+    if (p === '/api/me') {
+      if (!me) return send(res, 401, { error: 'login required' });
+      // Older sessions live only in localStorage: hand back the cookie so the
+      // page guard lets them through instead of bouncing login<->dashboard.
+      const bearer = (req.headers.authorization || '').replace('Bearer ', '');
+      const hasCookie = /(?:^|;\s*)mtp_session=/.test(req.headers.cookie || '');
+      return send(res, 200, { user: pub(me) }, bearer && !hasCookie ? { 'Set-Cookie': sessionCookie(bearer) } : null);
+    }
     if (p === '/api/products' && req.method === 'GET') return send(res, 200, { products: await list('mtp_products') });
     if (p.startsWith('/api/products/')) {
       const { rows } = await q('SELECT data FROM mtp_products WHERE id=$1', [p.split('/')[3]]);
@@ -192,6 +210,19 @@ function createServer(pool) {
     try {
       let p = decodeURIComponent(req.url.split('?')[0]);
       if (p.startsWith('/api/')) return await api(req, res, p);
+      // Profile/dashboard/admin pages need a real session: no demo profile entry.
+      const guard = /^\/pages\/(06-customer-dashboard|07-supplier-dashboard|08-admin-dashboard|21-wishlist[^/]*|25-chat[^/]*|26-notifications[^/]*|27-order-tracking[^/]*|29-supplier-verification[^/]*|30-buyer-tools[^/]*|31-add-product[^/]*|3[2-9]-admin[^/]*|4[0-3]-admin[^/]*)\//.exec(p);
+      if (guard) {
+        const me = await auth(req);
+        if (!me) { res.writeHead(302, { Location: '/pages/12-login-pc/?next=' + encodeURIComponent(p) }); return res.end(); }
+        const seg = guard[1];
+        const adminOnly = seg.startsWith('08-') || /^(3[2-9]|4[0-3])-admin/.test(seg);
+        const supplierOnly = seg.startsWith('07-') || seg.startsWith('31-');
+        const home = me.role === 'admin' ? '/pages/08-admin-dashboard/' : me.role === 'supplier' ? '/pages/07-supplier-dashboard/' : '/pages/06-customer-dashboard/';
+        if ((adminOnly && me.role !== 'admin') || (supplierOnly && me.role !== 'supplier' && me.role !== 'admin')) {
+          res.writeHead(302, { Location: home }); return res.end();
+        }
+      }
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('X-Frame-Options', 'SAMEORIGIN');
       if (p === '/app.js') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(fs.readFileSync(path.join(ROOT, 'app.js'))); }
