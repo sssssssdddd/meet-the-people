@@ -2,11 +2,18 @@
 (function(){const T=()=>localStorage.getItem('mtp_token')||'';
 const api=(u,m,b)=>fetch(u,{method:m||'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+T()},body:b?JSON.stringify(b):undefined}).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.error||'error');return j});
 const toast=m=>{let d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#FF6B00;color:#fff;padding:12px 20px;border-radius:10px;z-index:9999;font-family:sans-serif';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)};
-const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const path=location.pathname,vals=()=>[...document.querySelectorAll('input,textarea,select')].map(i=>i.value.trim()).filter(Boolean);
-document.addEventListener('submit',async e=>{e.preventDefault();const v=vals();
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const path=location.pathname;
+// Scope values to the submitted form and skip checkbox/radio/hidden/search:
+// a country <select> or checkbox must never be mistaken for the password.
+const vals=f=>[...(f||document).querySelectorAll('input,textarea,select')].filter(i=>!['checkbox','radio','hidden','search','submit','button','file'].includes(i.type)).map(i=>i.value.trim()).filter(Boolean);
+const field=(f,sel)=>{const i=f.querySelector(sel);return i?i.value.trim():''};
+// Login accepts an email OR the admin ID (e.g. meetboss): the design's
+// type=email input would block a plain ID, so relax it to text (design unchanged).
+if(path.includes('login')){const i=document.querySelector('input[type=email]');if(i){i.type='text';i.setAttribute('inputmode','email');i.setAttribute('autocomplete','username');i.placeholder='Email or Admin ID';}}
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,v=vals(f);
  try{
-  if(path.includes('login')){const email=v.find(x=>x.includes('@'))||v[0],pw=v[v.length-1];const r=await api('/api/login','POST',{email,password:pw});localStorage.setItem('mtp_token',r.token);toast('Welcome '+r.user.name);location.href=r.user.role==='admin'?'/pages/08-admin-dashboard/':r.user.role==='supplier'?'/pages/07-supplier-dashboard/':'/pages/06-customer-dashboard/';}
-  else if(path.includes('register')){const email=v.find(x=>x.includes('@')),pw=v.filter(x=>x.length>=6).pop();const r=await api('/api/register','POST',{name:v[0],email,password:pw,company:v[1],role:path.includes('supplier')?'supplier':'customer'});localStorage.setItem('mtp_token',r.token);toast('Account created');location.href='/';}
+  if(path.includes('login')){const id=field(f,'input[type=email],input[type=text]')||v[0],pw=field(f,'input[type=password]');const r=await api('/api/login','POST',{email:id,id,password:pw});localStorage.setItem('mtp_token',r.token);toast('Welcome '+r.user.name);location.href=r.user.role==='admin'?'/pages/08-admin-dashboard/':r.user.role==='supplier'?'/pages/07-supplier-dashboard/':'/pages/06-customer-dashboard/';}
+  else if(path.includes('register')){const email=field(f,'input[type=email]'),pw=field(f,'input[type=password]'),name=field(f,'input[type=text]');const r=await api('/api/register','POST',{name,email,password:pw,company:path.includes('supplier')?name:'',role:path.includes('supplier')?'supplier':'customer'});localStorage.setItem('mtp_token',r.token);toast('Account created');location.href='/';}
   else if(path.includes('add-product')){const r=await api('/api/products','POST',{name:v[0],category:v[1],price:parseFloat(v.find(x=>/^\d/.test(x)))||0,description:v.join(' ')});toast('Product added: '+r.product.name);}
   else if(path.includes('rfq')){await api('/api/rfq','POST',{text:v.join(' | ')});toast('RFQ posted');}
   else if(path.includes('inquiry')){await api('/api/inquiry','POST',{text:v.join(' | ')});toast('Inquiry sent');}

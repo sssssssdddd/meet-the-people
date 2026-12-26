@@ -107,10 +107,11 @@ function createServer(pool) {
     }
     if (p === '/api/login' && req.method === 'POST') {
       if (rateLimited(req)) return send(res, 429, { error: 'too many attempts' });
-      if (ADMIN_ID && ADMIN_PW && b.email === ADMIN_ID &&
+      const loginId = clean(b.email || b.id || b.username, 200).trim();
+      if (ADMIN_ID && ADMIN_PW && loginId.toLowerCase() === ADMIN_ID.trim().toLowerCase() &&
           crypto.timingSafeEqual(Buffer.from(sha(b.password || '')), Buffer.from(sha(ADMIN_PW))))
         return send(res, 200, { token: await makeSession('admin'), user: { id: 'admin', role: 'admin', name: 'Admin' } });
-      const u = await getUserByEmail(clean(b.email, 200).trim().toLowerCase());
+      const u = await getUserByEmail(loginId.toLowerCase());
       if (!u || !verifyPw(b.password || '', u.pass)) return send(res, 401, { error: 'invalid login' });
       return send(res, 200, { token: await makeSession(u.id), user: pub(u) });
     }
@@ -195,7 +196,9 @@ function createServer(pool) {
       res.setHeader('X-Frame-Options', 'SAMEORIGIN');
       if (p === '/app.js') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(fs.readFileSync(path.join(ROOT, 'app.js'))); }
       if (p === '/' || p === '/index.html') {
-        let html = fs.readFileSync(path.join(ROOT, 'pages/01-homepage/index.html'), 'utf8');
+        const homeFile = path.join(ROOT, 'pages/01-homepage/index.html');
+        if (!fs.existsSync(homeFile)) { res.writeHead(404); return res.end('404'); }
+        let html = fs.readFileSync(homeFile, 'utf8');
         html = html.replaceAll('../../assets/', '/assets/').replaceAll('"../', '"/pages/').replaceAll('"images/', '"/pages/01-homepage/images/');
         res.writeHead(200, { 'Content-Type': 'text/html' });
         return res.end(html.replace('</body>', '<script src="/app.js"></script></body>'));
